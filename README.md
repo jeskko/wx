@@ -38,6 +38,7 @@ Once per loop:
 | `warnings` | FMI warnings for the whole country, own places first (scrolls when long) |
 | `radar` | Radar loop of Finland, last hour, with lightning |
 | `cloudmap` | HARMONIE clouds and precipitation, next 24 h, 5 km |
+| `sounding` | Luotaukset / Soundings: the latest radiosonde ascents at Jokioinen and Sodankylä as skew-T diagrams (surface to 300 hPa) with moist layers and inversions marked; T850/T500, freezing level, the lowest inversion and moist layers |
 | `hf` | HF band conditions (160–10 m; 160 m is just below VOACAP's specified 2–30 MHz) for the next 24 h from central Finland to 8 world regions: best mode per band (SSB/CW/FT8/closed) and MUF, from VOACAP (vendored DVOACAP-Python), with sunspot number, Kp and D-RAP blackout warnings |
 | `vhf` | Special VHF propagation, computed in the browser: sporadic-E chance on 6/4/2 m from Finland to Central Europe (ITU-R P.534-6 attenuation formula + its European foEs climatology, Fig. 7; statistics, not a forecast), meteor scatter (sporadic diurnal/seasonal cycle per ITU-R P.843 + IMO shower profiles weighted by radiant altitude) and radio aurora (Kp rule of thumb); see `frontend/src/lib/vhf.ts` |
 | `tropo` | VHF/UHF tropospheric propagation (ducting) over the Nordics, next 48 h: an index computed from refractivity on HARMONIE's lowest 26 model levels |
@@ -166,6 +167,7 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | airquality | 30 min | `airquality/fi.json`: FMI hourly air quality index + PM2.5/PM10/NO2/O3 per station |
 | daily | 60 min | `daily/fi.json`: FMI daily observations: yesterday's mean / min / max temperature and precipitation, this morning's snow depth (FMI's convention kept: −1 none, 0 trace / patchy) |
 | lakes | 3 h | `lakes/fi.json`: SYKE hydrology OData (CC BY 4.0): latest surface water temperature per site (7 days) and the latest ice measurement per site (21 days: total and clear ice, snow on the ice, weak ice) |
+| sounding | 60 min | `sounding/fi.json`: FMI radiosonde soundings of the last 26 h, latest per station, thinned to 10 hPa levels, with T850/700/500, 0 °C crossings, inversions (≥ 1 °C, below 5 km) and moist layers (T − Td ≤ 2 °C, ≥ 200 m). FMI's open data has positions, pressure and wind only for the first 35 minutes (7–12 km); the later rows without height are ignored |
 | uv | 20 min | `uv/obs.json`: FMI UV index (`UVB_U`) at its UV stations today, 10-min slots from local midnight, latest value and the day's max |
 | uvfc | 3 h | `uv/fc.json`: MET Norway clear-sky UV index (locationforecast `complete`), hourly for ~2.5 days, per Finnish place and UV station; today's earlier hours are kept from the previous run |
 | radiation | 20 min | `radiation/fi.json`: STUK (via FMI open data, CC BY 4.0) latest 10-min dose rate per station, its 24 h median and max from hourly values, and the network's hourly median |

@@ -305,6 +305,29 @@ export interface DailyFile {
   stations: DailyStation[];
 }
 
+export interface Sounding {
+  name: string;
+  lat: number;
+  lon: number;
+  /** nominal launch time (00/06/12/18 UTC) */
+  time: string;
+  /** [p hPa, z m, t °C, td °C, ws m/s, wd °], surface first, then every 10 hPa */
+  levels: [number, number, number, number | null, number | null, number | null][];
+  t850: number | null;
+  t700: number | null;
+  t500: number | null;
+  /** heights (m) where the temperature crosses 0 °C, lowest first */
+  zero: number[];
+  inversions: { base: number; top: number; dt: number }[];
+  moist: { base: number; top: number }[];
+  top: { p: number; z: number };
+}
+
+export interface SoundingFile {
+  updated: string;
+  soundings: Sounding[];
+}
+
 export interface LakeSite {
   id: number;
   name: string;

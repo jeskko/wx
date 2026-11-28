@@ -617,3 +617,14 @@ def daily_obs() -> dict:
         parameters=",".join(DAILY_PARAMS),
     )
     return {"source": "fmi", "updated": iso(now), **summarize_daily(parse_multipointcoverage(xml))}
+
+
+# ---------------------------------------------------------------- soundings
+
+
+def soundings() -> dict:
+    from . import sounding
+
+    now = datetime.now(timezone.utc)
+    xml = _wfs("fmi::observations::weather::sounding::multipointcoverage", starttime=_fmt(now - timedelta(hours=26)))
+    return {"source": "fmi", "updated": iso(now), "soundings": sounding.soundings(xml)}
