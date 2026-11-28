@@ -305,6 +305,23 @@ export interface DailyFile {
   stations: DailyStation[];
 }
 
+export interface WinterNavFile {
+  updated: string;
+  /** ports with an assistance restriction or suspension in force now */
+  ports: { name: string; nat: string | null; lat: number; lon: number; restriction: string | null; since: string | null; closed: boolean; suspension: string | null }[];
+  icebreakers: {
+    mmsi: number;
+    name: string;
+    nat: string;
+    lat: number;
+    lon: number;
+    sog: number | null;
+    time: string;
+    activity: { type: string | null; assisted: string | null; comment: string | null } | null;
+  }[];
+  dirways: { name: string | null; line: [number, number][] }[];
+}
+
 export interface Sounding {
   name: string;
   lat: number;

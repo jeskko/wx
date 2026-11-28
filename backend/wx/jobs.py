@@ -30,6 +30,7 @@ Output layout (all JSON, relative to DATA_DIR):
   daily/fi.json          yesterday's tmin/tmax/mean/precipitation + this morning's snow depth per station (FMI)
   lakes/fi.json          lake / river surface water temperature and ice thickness (SYKE)
   sounding/fi.json       latest radiosonde ascent per station (Jokioinen, Sodankylä), thinned + derived values
+  marine/winter.json     winter navigation: ports with assistance restrictions / suspensions, icebreakers (Digitraffic)
   uv/obs.json            today's measured UV index at FMI's UV stations, 10-min slots
   uv/fc.json             MET Norway clear-sky UV index, hourly ~2.5 days, per Finnish place + UV station
   radiation/fi.json      external dose rate per station, 24 h median/max + network median (STUK via FMI)
@@ -50,7 +51,7 @@ from . import daily as daily_mod
 from . import places as places_mod
 from . import net, settings
 from .proj import EXTENTS
-from .sources import syke
+from .sources import marine, syke
 from .sources import aviation, cap, digitraffic, elections, fields, fmi, geonames, grid, hf, metno, nordic, radar, satellites, space, swpc, tropo, world
 from .store import iso, utcnow, write_bytes, write_json
 
@@ -708,6 +709,12 @@ def job_sounding() -> dict:
     return {s["name"]: s["time"] for s in data["soundings"]}
 
 
+def job_winternav() -> dict:
+    data = marine.winter_navigation()
+    write_json("marine/winter.json", data)  # empty outside the ice season
+    return {"ports": len(data["ports"]), "icebreakers": len(data["icebreakers"]), "dirways": len(data["dirways"])}
+
+
 def job_uv() -> dict:
     data = fmi.uv_obs()
     write_json("uv/obs.json", data)  # may be empty at night or in winter
@@ -767,6 +774,7 @@ JOBS: list[Job] = [
     Job("daily", 60 * 60, job_daily),
     Job("lakes", 3 * 3600, job_lakes),
     Job("sounding", 60 * 60, job_sounding),
+    Job("winternav", 15 * 60, job_winternav),
     Job("uv", 20 * 60, job_uv),
     Job("uvfc", 3 * 3600, job_uvfc),
     Job("tropo", 5 * 60, job_tropo),
