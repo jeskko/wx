@@ -43,6 +43,8 @@ Once per loop:
 | `tropo` | VHF/UHF tropospheric propagation (ducting) over the Nordics, next 48 h: an index computed from refractivity on HARMONIE's lowest 26 model levels |
 | `tempmap` | Observed temperatures over a 5 km model temperature field |
 | `regional` | Regional observations table |
+| `yesterday` | Eilisen sää / Yesterday's Weather: FMI daily observations: mean temperature on a map, the warmest, coldest and wettest station, min / max / precipitation for the places |
+| `snow` | Lumitilanne / Snow Depth: this morning's snow depth at FMI's stations on a map, the places' nearest stations and the deepest snow; skipped while there's no snow anywhere |
 | `windmap` | Wind particles (50 km HARMONIE grid) |
 | `roadmap` | Digitraffic driving conditions per road section, now → +12 h |
 | `traffic` | Liikennetiedotteet / Traffic Announcements: active Digitraffic announcements (accidents, closures, congestion …) on a map + list; recent accidents and closures also run in the ticker. The feed is Finnish only; English uses our own translations of the fixed feature vocabulary |
@@ -161,6 +163,7 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | sea | 30 min | `sea/fi.json`: FMI wave buoys (Hs, direction, water temp) + mareographs (sea level vs. theoretical mean, trend, FMI's 48 h sea level forecast with its max/min) |
 | lightning | 5 min | `lightning/fi.json`: FMI lightning strikes of the last hour |
 | airquality | 30 min | `airquality/fi.json`: FMI hourly air quality index + PM2.5/PM10/NO2/O3 per station |
+| daily | 60 min | `daily/fi.json`: FMI daily observations: yesterday's mean / min / max temperature and precipitation, this morning's snow depth (FMI's convention kept: −1 none, 0 trace / patchy) |
 | uv | 20 min | `uv/obs.json`: FMI UV index (`UVB_U`) at its UV stations today, 10-min slots from local midnight, latest value and the day's max |
 | uvfc | 3 h | `uv/fc.json`: MET Norway clear-sky UV index (locationforecast `complete`), hourly for ~2.5 days, per Finnish place and UV station; today's earlier hours are kept from the previous run |
 | radiation | 20 min | `radiation/fi.json`: STUK (via FMI open data, CC BY 4.0) latest 10-min dose rate per station, its 24 h median and max from hourly values, and the network's hourly median |

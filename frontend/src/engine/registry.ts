@@ -48,6 +48,9 @@ import { loadWorldGrid } from '../map/raster';
 import { laea } from '../map/laea';
 import AirQuality, { type AirQualityData, type AqRow } from '../slides/AirQuality.svelte';
 import Radiation, { type RadiationData, type RadRow } from '../slides/Radiation.svelte';
+import Snow, { type SnowData, type SnowRow } from '../slides/Snow.svelte';
+import Yesterday, { type YesterdayData, type YesterdayRow } from '../slides/Yesterday.svelte';
+import type { DailyStation } from '../lib/types';
 import Uv, { type UvData, type UvRow, type UvStationRow } from '../slides/Uv.svelte';
 import { localDate, uvDays, uvTodayCurve } from '../lib/uv';
 import { loadBasemap, loadWorldBasemap } from '../map/basemap';
@@ -906,6 +909,63 @@ const radiation: SlideDef<RadiationData> = {
   },
 };
 
+/** Places for the daily-observation slides: the configured Finnish ones, then defaults; the nearest
+ *  station within 30 km that has a value. */
+function dailyRows<T>(
+  places: Place[],
+  all: Place[],
+  stations: DailyStation[],
+  has: (s: DailyStation) => boolean,
+  make: (p: Place, s: DailyStation) => T,
+  max = 8,
+): T[] {
+  const fi = places.filter((p) => p.country === 'FI');
+  const extra = AQ_DEFAULT.map((id) => all.find((p) => p.id === id)).filter((p): p is Place => !!p && !fi.some((q) => q.id === p.id));
+  const rows: T[] = [];
+  for (const p of [...fi, ...extra]) {
+    let best: { d: number; s: DailyStation } | null = null;
+    for (const s of stations) {
+      if (!has(s)) continue;
+      const d = haversineKm(p.lat, p.lon, s.lat, s.lon);
+      if (d < 30 && (!best || d < best.d)) best = { d, s };
+    }
+    if (best) rows.push(make(p, best.s));
+    if (rows.length >= max) break;
+  }
+  return rows;
+}
+
+const daysOld = (date: string, now: Date) => (now.getTime() - Date.parse(`${date}T00:00:00Z`)) / 86400_000;
+
+const yesterdaySlide: SlideDef<YesterdayData> = {
+  id: 'yesterday',
+  title: 'slide.yesterday',
+  scope: 'global',
+  component: Yesterday,
+  async prepare({ lang, places, now }) {
+    const [base, d, pf] = await Promise.all([loadBasemap('fi'), soft(api.daily()), soft(api.places())]);
+    if (!d?.date || !pf || daysOld(d.date, now) > 3) return null;
+    const rows = dailyRows<YesterdayRow>(places, pf.places, d.stations, (s) => s.tmax != null, (p, s) => ({ id: p.id, name: p.name[lang], station: s }));
+    if (d.stations.filter((s) => s.tday != null).length < 50) return null;
+    return { base, stations: d.stations, rows, date: d.date };
+  },
+};
+
+const snowSlide: SlideDef<SnowData> = {
+  id: 'snow',
+  title: 'slide.snow',
+  scope: 'global',
+  component: Snow,
+  async prepare({ lang, places, now }) {
+    const [base, d, pf] = await Promise.all([loadBasemap('fi'), soft(api.daily()), soft(api.places())]);
+    if (!d?.snowDate || !pf || daysOld(d.snowDate, now) > 2) return null;
+    // nothing to show in the summer: no station with even patchy snow
+    if (!d.stations.some((s) => s.snow != null && s.snow >= 0)) return null;
+    const rows = dailyRows<SnowRow>(places, pf.places, d.stations, (s) => s.snow != null, (p, s) => ({ id: p.id, name: p.name[lang], snow: s.snow! }));
+    return { base, stations: d.stations, rows, date: d.snowDate };
+  },
+};
+
 // short names for FMI's UV stations
 const UV_SHORT: Record<string, string> = {
   '100908': 'Utö',
@@ -1022,7 +1082,7 @@ const capital: SlideDef<CapitalData> = {
 };
 
 export const SLIDES: Record<string, SlideDef<any>> = Object.fromEntries(
-  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
+  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, yesterdaySlide, snowSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
     (s) => [s.id, s],
   ),
 );

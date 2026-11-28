@@ -119,3 +119,13 @@ def test_sealevel_forecast(fixture_bytes):
     assert len(f["cm"]) >= 24
     assert f["min"]["cm"] <= f["cm"][0] <= f["max"]["cm"]
     assert all(isinstance(v, int) for v in f["cm"])
+
+
+def test_daily(fixture_bytes):
+    d = fmi.summarize_daily(parse_multipointcoverage(fixture_bytes("fmi_daily.xml")))
+    assert d["date"] == "2026-11-27" and d["snowDate"] == "2026-11-28"
+    by = {s["name"]: s for s in d["stations"]}
+    k = by["Helsinki Kaisaniemi"]
+    assert (k["tmin"], k["tmax"], k["rr"], k["snow"]) == (-4.1, -2.4, -1.0, -1)
+    assert len(d["stations"]) > 150
+    assert any(s["snow"] and s["snow"] > 0 for s in d["stations"])

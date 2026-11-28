@@ -284,6 +284,27 @@ export interface RadiationFile {
   series: [string, number][];
 }
 
+/** FMI daily observation; rr / snow use FMI's convention: −1 = none, 0 = trace / patchy snow */
+export interface DailyStation {
+  name: string;
+  lat: number;
+  lon: number;
+  tday: number | null;
+  tmin: number | null;
+  tmax: number | null;
+  rr: number | null;
+  snow: number | null;
+}
+
+export interface DailyFile {
+  updated: string;
+  /** the day of tday/tmin/tmax/rr (yesterday) */
+  date: string | null;
+  /** the morning of the snow depths */
+  snowDate: string | null;
+  stations: DailyStation[];
+}
+
 export interface UvObsStation {
   id: string;
   name: string;

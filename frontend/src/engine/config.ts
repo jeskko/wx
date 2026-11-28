@@ -51,6 +51,8 @@ export const DEFAULT_SLIDES: SlideConf[] = [
   { id: 'cloudmap', enabled: true, duration: 13 },
   { id: 'tempmap', enabled: true, duration: 12 },
   { id: 'regional', enabled: true, duration: 14 },
+  { id: 'yesterday', enabled: true, duration: 12 },
+  { id: 'snow', enabled: true, duration: 12 },
   { id: 'windmap', enabled: true, duration: 12 },
   { id: 'roadmap', enabled: true, duration: 12 },
   { id: 'traffic', enabled: true, duration: 14 },

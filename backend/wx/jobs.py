@@ -27,6 +27,7 @@ Output layout (all JSON, relative to DATA_DIR):
   sea/fi.json            wave buoys + sea level / water temperature (FMI)
   lightning/fi.json      lightning strikes in the last hour (FMI)
   airquality/fi.json     hourly air quality index per station (FMI)
+  daily/fi.json          yesterday's tmin/tmax/mean/precipitation + this morning's snow depth per station (FMI)
   uv/obs.json            today's measured UV index at FMI's UV stations, 10-min slots
   uv/fc.json             MET Norway clear-sky UV index, hourly ~2.5 days, per Finnish place + UV station
   radiation/fi.json      external dose rate per station, 24 h median/max + network median (STUK via FMI)
@@ -680,6 +681,14 @@ def job_radiation() -> dict:
     return {"stations": len(data["stations"]), "time": data["time"]}
 
 
+def job_daily() -> dict:
+    data = fmi.daily_obs()
+    if len(data["stations"]) < 50:
+        raise RuntimeError(f"only {len(data['stations'])} daily stations")
+    write_json("daily/fi.json", data)
+    return {"stations": len(data["stations"]), "date": data["date"], "snowDate": data["snowDate"]}
+
+
 def job_uv() -> dict:
     data = fmi.uv_obs()
     write_json("uv/obs.json", data)  # may be empty at night or in winter
@@ -736,6 +745,7 @@ JOBS: list[Job] = [
     Job("lightning", 5 * 60, job_lightning),
     Job("airquality", 30 * 60, job_airquality),
     Job("radiation", 20 * 60, job_radiation),
+    Job("daily", 60 * 60, job_daily),
     Job("uv", 20 * 60, job_uv),
     Job("uvfc", 3 * 3600, job_uvfc),
     Job("tropo", 5 * 60, job_tropo),

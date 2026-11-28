@@ -570,3 +570,50 @@ def uv_obs() -> dict:
     )
     stations = summarize_uv(parse_multipointcoverage(xml), start, now)
     return {"source": "fmi", "updated": iso(now), "start": iso(start), "step": UV_STEP_MIN, "stations": stations}
+
+
+# ---------------------------------------------------------------- daily observations
+
+DAILY_PARAMS = ["tday", "tmin", "tmax", "rrday", "snow"]
+
+
+def summarize_daily(series: list[Series]) -> dict:
+    """Yesterday's temperatures and precipitation (the latest date with tmax values) and the
+    latest morning snow depth per station. FMI's daily convention is kept: rr/snow -1 = none,
+    0 = trace / patchy snow."""
+    temp_dates = sorted({t for s in series for t, r in s.rows if r.get("tmax") is not None})
+    snow_dates = sorted({t for s in series for t, r in s.rows if r.get("snow") is not None})
+    day = temp_dates[-1] if temp_dates else None
+    sday = snow_dates[-1] if snow_dates else None
+    out = []
+    for s in series:
+        rows = dict(s.rows)
+        d = rows.get(day, {}) if day else {}
+        sn = rows.get(sday, {}).get("snow") if sday else None
+        if all(d.get(k) is None for k in ("tmin", "tmax", "rrday")) and sn is None:
+            continue
+        out.append(
+            {
+                "name": s.name,
+                "lat": round(s.lat, 4),
+                "lon": round(s.lon, 4),
+                "tday": _r(d.get("tday")),
+                "tmin": _r(d.get("tmin")),
+                "tmax": _r(d.get("tmax")),
+                "rr": _r(d.get("rrday")),
+                "snow": None if sn is None else int(round(sn)),
+            }
+        )
+    out.sort(key=lambda x: -x["lat"])
+    return {"date": day.date().isoformat() if day else None, "snowDate": sday.date().isoformat() if sday else None, "stations": out}
+
+
+def daily_obs() -> dict:
+    now = datetime.now(timezone.utc)
+    xml = _wfs(
+        "fmi::observations::weather::daily::multipointcoverage",
+        bbox=FI_BBOX,
+        starttime=_fmt((now - timedelta(days=3)).replace(hour=0, minute=0)),
+        parameters=",".join(DAILY_PARAMS),
+    )
+    return {"source": "fmi", "updated": iso(now), **summarize_daily(parse_multipointcoverage(xml))}
