@@ -28,6 +28,7 @@ Output layout (all JSON, relative to DATA_DIR):
   lightning/fi.json      lightning strikes in the last hour (FMI)
   airquality/fi.json     hourly air quality index per station (FMI)
   daily/fi.json          yesterday's tmin/tmax/mean/precipitation + this morning's snow depth per station (FMI)
+  lakes/fi.json          lake / river surface water temperature and ice thickness (SYKE)
   uv/obs.json            today's measured UV index at FMI's UV stations, 10-min slots
   uv/fc.json             MET Norway clear-sky UV index, hourly ~2.5 days, per Finnish place + UV station
   radiation/fi.json      external dose rate per station, 24 h median/max + network median (STUK via FMI)
@@ -48,6 +49,7 @@ from . import daily as daily_mod
 from . import places as places_mod
 from . import net, settings
 from .proj import EXTENTS
+from .sources import syke
 from .sources import aviation, cap, digitraffic, elections, fields, fmi, geonames, grid, hf, metno, nordic, radar, satellites, space, swpc, tropo, world
 from .store import iso, utcnow, write_bytes, write_json
 
@@ -689,6 +691,14 @@ def job_daily() -> dict:
     return {"stations": len(data["stations"]), "date": data["date"], "snowDate": data["snowDate"]}
 
 
+def job_lakes() -> dict:
+    data = syke.lakes()
+    if not data["temps"] and not data["ice"]:
+        raise RuntimeError("no lake observations")
+    write_json("lakes/fi.json", data)
+    return {"temps": len(data["temps"]), "ice": len(data["ice"])}
+
+
 def job_uv() -> dict:
     data = fmi.uv_obs()
     write_json("uv/obs.json", data)  # may be empty at night or in winter
@@ -746,6 +756,7 @@ JOBS: list[Job] = [
     Job("airquality", 30 * 60, job_airquality),
     Job("radiation", 20 * 60, job_radiation),
     Job("daily", 60 * 60, job_daily),
+    Job("lakes", 3 * 3600, job_lakes),
     Job("uv", 20 * 60, job_uv),
     Job("uvfc", 3 * 3600, job_uvfc),
     Job("tropo", 5 * 60, job_tropo),

@@ -305,6 +305,23 @@ export interface DailyFile {
   stations: DailyStation[];
 }
 
+export interface LakeSite {
+  id: number;
+  name: string;
+  lake: string | null;
+  mun: string | null;
+  lat: number;
+  lon: number;
+  date: string;
+}
+
+export interface LakesFile {
+  updated: string;
+  temps: (LakeSite & { t: number })[];
+  /** total / clear ice and snow on the ice, cm; weak = ice too weak to measure */
+  ice: (LakeSite & { ice: number | null; clear: number | null; snow: number | null; weak: boolean })[];
+}
+
 export interface UvObsStation {
   id: string;
   name: string;

@@ -1,6 +1,6 @@
 # wx.fi
 
-A cable-TV style weather info-screen built only on open data (FMI, Fintraffic, MET Norway,
+A cable-TV style weather info-screen built only on open data (FMI, SYKE, Fintraffic, MET Norway,
 SMHI, DMI, the Estonian and Icelandic weather services, ECMWF and STUK via FMI, aviationweather.gov,
 NOAA SWPC, NASA SDO, NMDB (Oulu neutron monitor), GeoNames, Natural Earth). An auto-advancing loop of
 slides with background music, in Finnish and English, with a retro and a modern theme and a
@@ -49,6 +49,7 @@ Once per loop:
 | `roadmap` | Digitraffic driving conditions per road section, now → +12 h |
 | `traffic` | Liikennetiedotteet / Traffic Announcements: active Digitraffic announcements (accidents, closures, congestion …) on a map + list; recent accidents and closures also run in the ticker. The feed is Finnish only; English uses our own translations of the fixed feature vocabulary |
 | `sea` | Merisää / Sea Conditions: coastal winds, wave buoys, sea level now and its 48 h forecast maximum, water temperature |
+| `lakes` | Järvet ja joet / Lakes and Rivers: SYKE's surface water temperatures (last 4 days) and ice thickness measurements (last 3 weeks) on a map and in lists; a reading above 4 °C next to measured ice is dropped as a logger out of the water |
 | `airquality` | FMI air quality index on a map + table |
 | `uv` | UV-indeksi / UV Index: MET Norway's clear-sky UV index per place (daily max today, tomorrow and the day after when the forecast covers its midday; hours at index 3+ today) and FMI's measured UV index today at its UV stations against the clear-sky curve; WHO colours. Skipped while every value rounds to 0 (roughly October to February) |
 | `radiation` | Säteilytilanne / Radiation: STUK's external dose rate network (~250 stations) on a map, nearest station to each place with its 24 h max, network median for 24 h; a ring marks a station more than 0.1 µSv/h above its own 24 h median |
@@ -164,6 +165,7 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | lightning | 5 min | `lightning/fi.json`: FMI lightning strikes of the last hour |
 | airquality | 30 min | `airquality/fi.json`: FMI hourly air quality index + PM2.5/PM10/NO2/O3 per station |
 | daily | 60 min | `daily/fi.json`: FMI daily observations: yesterday's mean / min / max temperature and precipitation, this morning's snow depth (FMI's convention kept: −1 none, 0 trace / patchy) |
+| lakes | 3 h | `lakes/fi.json`: SYKE hydrology OData (CC BY 4.0): latest surface water temperature per site (7 days) and the latest ice measurement per site (21 days: total and clear ice, snow on the ice, weak ice) |
 | uv | 20 min | `uv/obs.json`: FMI UV index (`UVB_U`) at its UV stations today, 10-min slots from local midnight, latest value and the day's max |
 | uvfc | 3 h | `uv/fc.json`: MET Norway clear-sky UV index (locationforecast `complete`), hourly for ~2.5 days, per Finnish place and UV station; today's earlier hours are kept from the previous run |
 | radiation | 20 min | `radiation/fi.json`: STUK (via FMI open data, CC BY 4.0) latest 10-min dose rate per station, its 24 h median and max from hourly values, and the network's hourly median |

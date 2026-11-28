@@ -24,6 +24,7 @@
     { name: 'GeoNames', what: { fi: 'paikkahaku', en: 'place search' }, lic: 'CC BY 4.0' },
     { name: 'Ilmatieteen laitos / Finnish Meteorological Institute', what: { fi: 'havainnot, lumensyvyys, ennusteet, tutka, salamat, merisää, ilmanlaatu, UV-indeksi, varoitukset, magnetometrit, VHF/UHF-radiokeli (mallista laskettu)', en: 'observations, snow depth, forecasts, radar, lightning, sea, air quality, UV index, warnings, magnetometers, VHF/UHF propagation (computed from the model)' }, lic: 'CC BY 4.0' },
     { name: 'Säteilyturvakeskus / STUK', what: { fi: 'ulkoisen säteilyn annosnopeus (Ilmatieteen laitoksen avoimen datan kautta)', en: 'external dose rate (via FMI open data)' }, lic: 'CC BY 4.0' },
+    { name: 'Suomen ympäristökeskus (Syke) / Finnish Environment Institute', what: { fi: 'järvien ja jokien veden lämpötila ja jäänpaksuus', en: 'lake and river water temperature and ice thickness' }, lic: 'CC BY 4.0' },
     { name: 'SMHI', what: { fi: 'havainnot Ruotsista', en: 'observations in Sweden' }, lic: 'CC BY 4.0' },
     { name: 'DMI', what: { fi: 'havainnot Tanskasta ja Färsaarilta', en: 'observations in Denmark and the Faroe Islands' }, lic: 'CC BY 4.0' },
     { name: 'Keskkonnaagentuur / Estonian Environment Agency', what: { fi: 'havainnot Virosta', en: 'observations in Estonia' }, lic: L === 'fi' ? 'avoin data' : 'open data' },

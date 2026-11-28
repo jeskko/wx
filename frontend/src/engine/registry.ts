@@ -48,6 +48,7 @@ import { loadWorldGrid } from '../map/raster';
 import { laea } from '../map/laea';
 import AirQuality, { type AirQualityData, type AqRow } from '../slides/AirQuality.svelte';
 import Radiation, { type RadiationData, type RadRow } from '../slides/Radiation.svelte';
+import Lakes, { type LakesData } from '../slides/Lakes.svelte';
 import Snow, { type SnowData, type SnowRow } from '../slides/Snow.svelte';
 import Yesterday, { type YesterdayData, type YesterdayRow } from '../slides/Yesterday.svelte';
 import type { DailyStation } from '../lib/types';
@@ -935,6 +936,23 @@ function dailyRows<T>(
   return rows;
 }
 
+const lakesSlide: SlideDef<LakesData> = {
+  id: 'lakes',
+  title: 'slide.lakes',
+  scope: 'global',
+  component: Lakes,
+  async prepare({ now }) {
+    const [base, lk] = await Promise.all([loadBasemap('fi'), soft(api.lakes())]);
+    if (!lk) return null;
+    // recent enough: water temperatures within 4 days, ice measurements within 3 weeks
+    const recent = (d: string, days: number) => now.getTime() - Date.parse(`${d}T12:00:00Z`) < days * 86400_000;
+    const temps = lk.temps.filter((s) => recent(s.date, 4));
+    const ice = lk.ice.filter((s) => recent(s.date, 21));
+    if (!temps.length && !ice.length) return null;
+    return { base, lakes: { ...lk, temps, ice } };
+  },
+};
+
 const daysOld = (date: string, now: Date) => (now.getTime() - Date.parse(`${date}T00:00:00Z`)) / 86400_000;
 
 const yesterdaySlide: SlideDef<YesterdayData> = {
@@ -1082,7 +1100,7 @@ const capital: SlideDef<CapitalData> = {
 };
 
 export const SLIDES: Record<string, SlideDef<any>> = Object.fromEntries(
-  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, yesterdaySlide, snowSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
+  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, yesterdaySlide, snowSlide, lakesSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
     (s) => [s.id, s],
   ),
 );
