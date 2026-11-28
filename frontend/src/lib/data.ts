@@ -7,7 +7,7 @@ import type { Place } from './types';
 import type { PassesFile } from './types';
 import type { TrafficFile } from './traffic';
 import type { ElectionsFile } from './flagdays';
-import type { CamsFile, CapitalsFile, AirQualityFile, AuroraFile, AviationFile, ForecastFile, LightningFile, ObsFile, PlacesFile, SeaFile, WarningsFile } from './types';
+import type { CamsFile, CapitalsFile, AirQualityFile, RadiationFile, AuroraFile, AviationFile, ForecastFile, LightningFile, ObsFile, PlacesFile, SeaFile, WarningsFile } from './types';
 import type { NowcastFile } from './nowcast';
 import type { GridFile } from '../map/grid';
 import type { FieldsIndex, TropoIndex, WorldIndex } from '../map/raster';
@@ -103,4 +103,5 @@ export const api = {
   elections: () => load<ElectionsFile>('calendar/elections.json', 86400),
   passes: () => load<PassesFile>('sky/passes.json', 3600),
   airquality: () => load<AirQualityFile>('airquality/fi.json', 900),
+  radiation: () => load<RadiationFile>('radiation/fi.json', 600),
 };

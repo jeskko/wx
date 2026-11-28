@@ -47,6 +47,7 @@ import { allWorldCities, capitalById, REGIONS, regionCities, type WorldRegion } 
 import { loadWorldGrid } from '../map/raster';
 import { laea } from '../map/laea';
 import AirQuality, { type AirQualityData, type AqRow } from '../slides/AirQuality.svelte';
+import Radiation, { type RadiationData, type RadRow } from '../slides/Radiation.svelte';
 import { loadBasemap, loadWorldBasemap } from '../map/basemap';
 import { Grid, type GridFile } from '../map/grid';
 import { loadFields, loadTropo } from '../map/raster';
@@ -878,6 +879,31 @@ const airQuality: SlideDef<AirQualityData> = {
   },
 };
 
+const radiation: SlideDef<RadiationData> = {
+  id: 'radiation',
+  title: 'slide.radiation',
+  scope: 'global',
+  component: Radiation,
+  async prepare({ lang, places, now }) {
+    const [base, rad, pf] = await Promise.all([loadBasemap('fi'), soft(api.radiation()), soft(api.places())]);
+    if (!rad?.time || rad.stations.length < 50 || !pf) return null;
+    if (now.getTime() - Date.parse(rad.time) > 3 * 3600_000) return null;
+    const fi = places.filter((p) => p.country === 'FI');
+    const extra = AQ_DEFAULT.map((id) => pf.places.find((p) => p.id === id)).filter((p): p is Place => !!p && !fi.some((q) => q.id === p.id));
+    const rows: RadRow[] = [];
+    for (const p of [...fi, ...extra]) {
+      let best: { d: number; s: (typeof rad.stations)[number] } | null = null;
+      for (const s of rad.stations) {
+        const d = haversineKm(p.lat, p.lon, s.lat, s.lon);
+        if (d < 25 && (!best || d < best.d)) best = { d, s };
+      }
+      if (best) rows.push({ id: p.id, name: p.name[lang], station: best.s });
+      if (rows.length >= 8) break;
+    }
+    return { base, stations: rad.stations, rows, series: rad.series, time: rad.time };
+  },
+};
+
 /** A world region map: ECMWF fields for the next 48 h. Skipped while the data is stale. */
 function regionSlide(r: WorldRegion): SlideDef<WorldMapData> {
   return {
@@ -936,7 +962,7 @@ const capital: SlideDef<CapitalData> = {
 };
 
 export const SLIDES: Record<string, SlideDef<any>> = Object.fromEntries(
-  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
+  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
     (s) => [s.id, s],
   ),
 );

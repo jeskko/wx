@@ -251,6 +251,28 @@ export interface AirQualityFile {
   stations: AirQualityStation[];
 }
 
+export interface RadiationStation {
+  name: string;
+  /** municipality, when it differs from the station name */
+  mun?: string;
+  lat: number;
+  lon: number;
+  time: string;
+  /** dose rate, 10-min mean, µSv/h */
+  dr: number;
+  /** the station's own 24 h median and max (hourly values) */
+  med: number | null;
+  max: number;
+}
+
+export interface RadiationFile {
+  updated: string;
+  time: string | null;
+  stations: RadiationStation[];
+  /** network median per hour: [iso, µSv/h] */
+  series: [string, number][];
+}
+
 export interface CapitalsFile {
   updated: string;
   capitals: Record<string, { metar: Metar | null; daily: Day[]; now: Step | null }>;

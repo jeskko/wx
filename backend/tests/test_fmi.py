@@ -75,3 +75,22 @@ def test_airquality(fixture_bytes):
     st = fmi.summarize_airquality(parse_multipointcoverage(fixture_bytes("fmi_airquality.xml")), now=_now())
     assert len(st) > 30
     assert all(1 <= s["aqi"] <= 5 for s in st)
+
+
+def test_radiation(fixture_bytes):
+    from datetime import datetime, timezone
+
+    now = datetime(2026, 11, 28, 17, 0, tzinfo=timezone.utc)
+    r = fmi.summarize_radiation(
+        parse_multipointcoverage(fixture_bytes("stuk_radiation_latest.xml")),
+        parse_multipointcoverage(fixture_bytes("stuk_radiation_24h.xml")),
+        now=now,
+    )
+    st = r["stations"]
+    assert len(st) > 30
+    assert all(0.01 < s["dr"] < 1 and s["name"] for s in st)
+    assert sum(s["med"] is not None for s in st) > 0.9 * len(st)
+    assert all(s["max"] >= s["dr"] for s in st)
+    assert any(s["name"] == "Kotka" for s in st)
+    assert 20 <= len(r["series"]) <= 25
+    assert r["time"].startswith("2026-11-28T16")

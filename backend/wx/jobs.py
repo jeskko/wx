@@ -26,6 +26,7 @@ Output layout (all JSON, relative to DATA_DIR):
   sea/fi.json            wave buoys + sea level / water temperature (FMI)
   lightning/fi.json      lightning strikes in the last hour (FMI)
   airquality/fi.json     hourly air quality index per station (FMI)
+  radiation/fi.json      external dose rate per station, 24 h median/max + network median (STUK via FMI)
   geo/<letter>.json      GeoNames cities for the place search, by first letter of the folded name
   sky/passes.json        visible ISS / Tiangong passes for 21 days, per Finnish place + central Finland
   calendar/elections.json upcoming Finnish elections and referendums (Wikidata) for flag days
@@ -666,6 +667,14 @@ def job_airquality() -> dict:
     return {"stations": len(data["stations"])}
 
 
+def job_radiation() -> dict:
+    data = fmi.radiation()
+    if len(data["stations"]) < 50:
+        raise RuntimeError(f"only {len(data['stations'])} radiation stations")
+    write_json("radiation/fi.json", data)
+    return {"stations": len(data["stations"]), "time": data["time"]}
+
+
 JOBS: list[Job] = [
     Job("places", 24 * 3600, job_places),
     Job("geonames", 7 * 24 * 3600, job_geonames),
@@ -690,6 +699,7 @@ JOBS: list[Job] = [
     Job("sea", 30 * 60, job_sea),
     Job("lightning", 5 * 60, job_lightning),
     Job("airquality", 30 * 60, job_airquality),
+    Job("radiation", 20 * 60, job_radiation),
     Job("tropo", 5 * 60, job_tropo),
     Job("hf", 60 * 60, job_hf),
 ]

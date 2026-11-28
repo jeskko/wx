@@ -1,7 +1,7 @@
 # wx.fi
 
 A cable-TV style weather info-screen built only on open data (FMI, Fintraffic, MET Norway,
-SMHI, DMI, the Estonian and Icelandic weather services, ECMWF via FMI, aviationweather.gov,
+SMHI, DMI, the Estonian and Icelandic weather services, ECMWF and STUK via FMI, aviationweather.gov,
 NOAA SWPC, NASA SDO, GeoNames, Natural Earth). An auto-advancing loop of
 slides with background music, in Finnish and English, with a retro and a modern theme and a
 Teksti-TV (teletext) mode.
@@ -48,6 +48,7 @@ Once per loop:
 | `traffic` | Liikennetiedotteet / Traffic Announcements: active Digitraffic announcements (accidents, closures, congestion …) on a map + list; recent accidents and closures also run in the ticker. The feed is Finnish only; English uses our own translations of the fixed feature vocabulary |
 | `sea` | Merisää / Sea Conditions: coastal winds, wave buoys, sea level and water temperature |
 | `airquality` | FMI air quality index on a map + table |
+| `radiation` | Säteilytilanne / Radiation: STUK's external dose rate network (~250 stations) on a map, nearest station to each place with its 24 h max, network median for 24 h; a ring marks a station more than 0.1 µSv/h above its own 24 h median |
 | `aurora` | Aurora summary: Kp now/forecast, solar wind, FMI magnetometer traffic lights, chance per city |
 | `auroramap` | OVATION auroral oval over the Nordics |
 | `auroraglobe` | Revontulet maapallolla / Aurora Worldwide: both auroral ovals on polar maps with the night side shaded, Kp now and in 24 h |
@@ -159,6 +160,7 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | sea | 30 min | `sea/fi.json`: FMI wave buoys (Hs, direction, water temp) + mareographs (sea level vs. theoretical mean, trend) |
 | lightning | 5 min | `lightning/fi.json`: FMI lightning strikes of the last hour |
 | airquality | 30 min | `airquality/fi.json`: FMI hourly air quality index + PM2.5/PM10/NO2/O3 per station |
+| radiation | 20 min | `radiation/fi.json`: STUK (via FMI open data, CC BY 4.0) latest 10-min dose rate per station, its 24 h median and max from hourly values, and the network's hourly median |
 | grid | 60 min | `grid/fi.json`: 24 h of HARMONIE wind/cloud/precip/temperature on a 50 km map-space grid |
 | fields | 30 min (re-bakes only on a new model run, every 3 h) | `fields/fi/index.json` + hourly PNGs: HARMONIE cloud/precipitation/temperature at 5 km from FMI's download service (NetCDF, read with `wx/netcdf3.py`), packed in RGB |
 | tropo | 5 min (builds only on a new model run: ~100 s of work per tick until all 17 frames are done, then published at once) | `tropo/nordic/index.json` + 3-hourly PNGs for 48 h: from FMI's `harmonie_scandinavia_hybrid` (temperature, humidity, pressure, height on model levels 40–65, ~100 MB per frame) the radio refractivity N and modified refractivity M per column, the steepest dN/dh and the trapping-layer M-deficit, combined into a 0–10 index (5+ = duct) on the Nordic 5 km grid; see `wx/sources/tropo.py` |

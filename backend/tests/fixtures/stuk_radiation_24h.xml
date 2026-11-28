@@ -1,0 +1,3578 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wfs:FeatureCollection
+  timeStamp="2026-11-28T16:57:04Z"
+  numberMatched="1"
+  numberReturned="1"
+  xmlns:wfs="http://www.opengis.net/wfs/2.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:om="http://www.opengis.net/om/2.0"
+  xmlns:ompr="http://inspire.ec.europa.eu/schemas/ompr/3.0"
+  xmlns:omso="http://inspire.ec.europa.eu/schemas/omso/3.0"
+  xmlns:gml="http://www.opengis.net/gml/3.2"
+  xmlns:gmd="http://www.isotc211.org/2005/gmd"
+  xmlns:gco="http://www.isotc211.org/2005/gco"
+  xmlns:swe="http://www.opengis.net/swe/2.0"
+  xmlns:gmlcov="http://www.opengis.net/gmlcov/1.0"
+  xmlns:sam="http://www.opengis.net/sampling/2.0"
+  xmlns:sams="http://www.opengis.net/samplingSpatial/2.0"
+  xmlns:target="http://xml.fmi.fi/namespace/om/atmosphericfeatures/1.1"
+  xsi:schemaLocation="http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd
+  http://www.opengis.net/gmlcov/1.0 http://schemas.opengis.net/gmlcov/1.0/gmlcovAll.xsd
+  http://www.opengis.net/sampling/2.0 http://schemas.opengis.net/sampling/2.0/samplingFeature.xsd
+  http://www.opengis.net/samplingSpatial/2.0 http://schemas.opengis.net/samplingSpatial/2.0/spatialSamplingFeature.xsd
+  http://www.opengis.net/swe/2.0 http://schemas.opengis.net/sweCommon/2.0/swe.xsd
+  http://inspire.ec.europa.eu/schemas/ompr/3.0 https://inspire.ec.europa.eu/schemas/ompr/3.0/Processes.xsd
+  http://inspire.ec.europa.eu/schemas/omso/3.0 https://inspire.ec.europa.eu/schemas/omso/3.0/SpecialisedObservations.xsd
+  http://xml.fmi.fi/namespace/om/atmosphericfeatures/1.1 https://xml.fmi.fi/schema/om/atmosphericfeatures/1.1/atmosphericfeatures.xsd">
+
+  <wfs:member>
+    <omso:GridSeriesObservation gml:id="WFS-0xMiNmpR77vFl.osk8kz6NR_sXCJTowuoXPp11unW_Fzy8u2Hpp37ubp1l8dMvLdh2LeWHJpw9NO_c6dbeuzpp4b9O7pj39svLDnywtLFlz6d1TTty2qv4Vbtgo4hNbFv67smndnhb_GMcIGTkDHiBcBOQDGx8udakWhTjunTRk1cM7LuyVNO3Laq_hVvHiXuEzteXz338sldHPp1138vjpyw5NOHpp37r.bS6NeXz338sl_f2y8u_LT0w4tmWNmbMPTLz6RMzZvx4dmWtTNpvxpK7r0zOGttw.Imnn0w7seWlauhAaW3D4i8N.PRznh9Cb23L0y76GHlh25emXlzrYiUr9CoxYTb.HtnrciUqbG_QqMWE2_h7Z2tt08.endnqZfHSsadhnNrd12z81Pph6ad.7nOE1uPXDs09PMndm3xNbn0w9NO_dU88MtcmXx0y8t2HZf5YcmnD0079zc59N_LLk49cvLzf05K9QufTrrdOt.Lnl5dsPTTv3c3TrL46ZeW7DsW8sOTTh6ad.50629dnTTw36d3THv7ZeWHPlaHTTty0.mXhPyE0Omnbltb92WsarUhgA-">
+
+                 <om:phenomenonTime>
+        <gml:TimePeriod gml:id="time1-1-1">
+          <gml:beginPosition>2026-11-27T16:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-11-28T16:50:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </om:phenomenonTime>
+      <om:resultTime>
+        <gml:TimeInstant gml:id="time2-1-1">
+          <gml:timePosition>2026-11-28T16:50:00Z</gml:timePosition>
+        </gml:TimeInstant>
+      </om:resultTime>
+
+     <om:procedure xlink:href="http://xml.fmi.fi/inspire/process/external_radiation"/>
+     
+
+     <om:observedProperty  xlink:href="https://opendata.fmi.fi/meta?observableProperty=observation&amp;param=DR_PT10M_avg,DRS1_PT10M_avg&amp;language=eng"/>
+     	<om:featureOfInterest>
+        <sams:SF_SpatialSamplingFeature gml:id="sampling-feature-1-1-fmisid">
+
+          <sam:sampledFeature>
+		<target:LocationCollection gml:id="sampled-target-1-1">
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103170-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103170</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Helsinki Vuosaaren Satama</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103170</gml:name>
+			<target:representativePoint xlink:href="#point-103170"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Helsinki</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103171-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103171</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Helsinki Suomenlinna</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103171</gml:name>
+			<target:representativePoint xlink:href="#point-103171"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Helsinki</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103172-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103172</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Espoo</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103172</gml:name>
+			<target:representativePoint xlink:href="#point-103172"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Espoo</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103174-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103174</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Helsinki Töölö</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103174</gml:name>
+			<target:representativePoint xlink:href="#point-103174"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Helsinki</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103175-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103175</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Kirkkonummi</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103175</gml:name>
+			<target:representativePoint xlink:href="#point-103175"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kirkkonummi</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103176-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103176</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Sipoo</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103176</gml:name>
+			<target:representativePoint xlink:href="#point-103176"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Sipoo</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103177-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103177</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Helsinki Kumpula</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103177</gml:name>
+			<target:representativePoint xlink:href="#point-103177"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Helsinki</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103178-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103178</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Vantaa</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103178</gml:name>
+			<target:representativePoint xlink:href="#point-103178"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Vantaa</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103179-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103179</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Kerava</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103179</gml:name>
+			<target:representativePoint xlink:href="#point-103179"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kerava</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103180-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103180</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Nurmijärvi</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103180</gml:name>
+			<target:representativePoint xlink:href="#point-103180"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Nurmijärvi</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103181-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103181</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Loviisa</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103181</gml:name>
+			<target:representativePoint xlink:href="#point-103181"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Loviisa</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103182-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103182</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Pernaja</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103182</gml:name>
+			<target:representativePoint xlink:href="#point-103182"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Loviisa</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103183-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103183</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Ruotsinpyhtää</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103183</gml:name>
+			<target:representativePoint xlink:href="#point-103183"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Loviisa</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103184-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103184</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Lapinjärvi</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103184</gml:name>
+			<target:representativePoint xlink:href="#point-103184"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Lapinjärvi</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103185-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103185</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Orrengrund</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103185</gml:name>
+			<target:representativePoint xlink:href="#point-103185"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Loviisa</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103186-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103186</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Heinola</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103186</gml:name>
+			<target:representativePoint xlink:href="#point-103186"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Heinola</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103191-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103191</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Inkoo</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103191</gml:name>
+			<target:representativePoint xlink:href="#point-103191"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Inkoo</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103193-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103193</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Lohja</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103193</gml:name>
+			<target:representativePoint xlink:href="#point-103193"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Lohja</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103194-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103194</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Nummela</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103194</gml:name>
+			<target:representativePoint xlink:href="#point-103194"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Vihti</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103195-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103195</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Espoonlahti</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103195</gml:name>
+			<target:representativePoint xlink:href="#point-103195"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Espoo</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103196-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103196</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Karkkila</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103196</gml:name>
+			<target:representativePoint xlink:href="#point-103196"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Karkkila</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103197-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103197</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Riihimäki</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103197</gml:name>
+			<target:representativePoint xlink:href="#point-103197"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Riihimäki</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103198-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103198</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Porvoo</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103198</gml:name>
+			<target:representativePoint xlink:href="#point-103198"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Porvoo</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103201-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103201</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Hämeenlinna</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103201</gml:name>
+			<target:representativePoint xlink:href="#point-103201"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Hämeenlinna</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103202-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103202</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Lammi</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103202</gml:name>
+			<target:representativePoint xlink:href="#point-103202"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Hämeenlinna</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103203-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103203</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Hauho</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103203</gml:name>
+			<target:representativePoint xlink:href="#point-103203"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Hämeenlinna</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103204-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103204</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Renko</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103204</gml:name>
+			<target:representativePoint xlink:href="#point-103204"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Hämeenlinna</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103205-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103205</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Lahti</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103205</gml:name>
+			<target:representativePoint xlink:href="#point-103205"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Lahti</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103207-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103207</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Kärkölä</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103207</gml:name>
+			<target:representativePoint xlink:href="#point-103207"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kärkölä</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103208-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103208</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Orimattila</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103208</gml:name>
+			<target:representativePoint xlink:href="#point-103208"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Orimattila</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103209-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103209</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Artjärvi</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103209</gml:name>
+			<target:representativePoint xlink:href="#point-103209"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Orimattila</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103210-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103210</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Padasjoki</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103210</gml:name>
+			<target:representativePoint xlink:href="#point-103210"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Padasjoki</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103211-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103211</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Nastola</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103211</gml:name>
+			<target:representativePoint xlink:href="#point-103211"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Lahti</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103230-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103230</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Rautajärvi</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103230</gml:name>
+			<target:representativePoint xlink:href="#point-103230"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Pälkäne</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103266-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103266</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Kouvola</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103266</gml:name>
+			<target:representativePoint xlink:href="#point-103266"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kouvola</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103267-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103267</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Iitti</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103267</gml:name>
+			<target:representativePoint xlink:href="#point-103267"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Iitti</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103268-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103268</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Anjalankoski</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103268</gml:name>
+			<target:representativePoint xlink:href="#point-103268"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kouvola</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103269-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103269</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Elimäki</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103269</gml:name>
+			<target:representativePoint xlink:href="#point-103269"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kouvola</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103270-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103270</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Tuohikotti</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103270</gml:name>
+			<target:representativePoint xlink:href="#point-103270"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kouvola</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103271-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103271</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Kotka</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103271</gml:name>
+			<target:representativePoint xlink:href="#point-103271"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kotka</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103272-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103272</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Hamina</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103272</gml:name>
+			<target:representativePoint xlink:href="#point-103272"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Hamina</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103273-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103273</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Miehikkälä</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103273</gml:name>
+			<target:representativePoint xlink:href="#point-103273"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Miehikkälä</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103275-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103275</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Virolahti</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103275</gml:name>
+			<target:representativePoint xlink:href="#point-103275"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Virolahti</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103276-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103276</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Haapasaari</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103276</gml:name>
+			<target:representativePoint xlink:href="#point-103276"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Kotka</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103277-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103277</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Klamila</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103277</gml:name>
+			<target:representativePoint xlink:href="#point-103277"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Virolahti</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103278-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103278</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Pyhältö</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103278</gml:name>
+			<target:representativePoint xlink:href="#point-103278"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Hamina</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103279-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103279</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Hurppu</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103279</gml:name>
+			<target:representativePoint xlink:href="#point-103279"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Virolahti</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103281-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103281</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Savitaipale</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103281</gml:name>
+			<target:representativePoint xlink:href="#point-103281"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Savitaipale</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103282-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103282</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Luumäki</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103282</gml:name>
+			<target:representativePoint xlink:href="#point-103282"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Luumäki</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103284-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103284</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Ylämaa</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103284</gml:name>
+			<target:representativePoint xlink:href="#point-103284"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Lappeenranta</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-103285-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">103285</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Lemi</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-103285</gml:name>
+			<target:representativePoint xlink:href="#point-103285"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Lemi</target:region>
+			
+		    </target:Location></target:member>
+		    <target:member>
+		    <target:Location gml:id="obsloc-fmisid-108122-pos">
+		        <gml:identifier codeSpace="http://xml.fmi.fi/namespace/stationcode/fmisid">108122</gml:identifier>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/name">Vantaa STUK</gml:name>
+			<gml:name codeSpace="http://xml.fmi.fi/namespace/locationcode/geoid">-108122</gml:name>
+			<target:representativePoint xlink:href="#point-108122"/>
+			
+			
+			<target:region codeSpace="http://xml.fmi.fi/namespace/location/region">Vantaa</target:region>
+			
+		    </target:Location></target:member>
+		</target:LocationCollection>
+ 	   </sam:sampledFeature>
+          <sams:shape>
+            <gml:MultiPoint gml:id="mp-1-1-fmisid">
+              <gml:pointMember>
+              <gml:Point gml:id="point-103170" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Helsinki Vuosaaren Satama</gml:name>
+                <gml:pos>60.22290 25.17880 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103171" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Helsinki Suomenlinna</gml:name>
+                <gml:pos>60.14640 24.99030 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103172" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Espoo</gml:name>
+                <gml:pos>60.20780 24.74090 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103174" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Helsinki Töölö</gml:name>
+                <gml:pos>60.17210 24.93220 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103175" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Kirkkonummi</gml:name>
+                <gml:pos>60.11050 24.44660 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103176" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Sipoo</gml:name>
+                <gml:pos>60.37910 25.26450 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103177" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Helsinki Kumpula</gml:name>
+                <gml:pos>60.20400 24.96120 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103178" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Vantaa</gml:name>
+                <gml:pos>60.30790 24.95930 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103179" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Kerava</gml:name>
+                <gml:pos>60.40690 25.11210 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103180" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Nurmijärvi</gml:name>
+                <gml:pos>60.46100 24.81330 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103181" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Loviisa</gml:name>
+                <gml:pos>60.45470 26.22410 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103182" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Pernaja</gml:name>
+                <gml:pos>60.49600 25.93720 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103183" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Ruotsinpyhtää</gml:name>
+                <gml:pos>60.52300 26.45900 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103184" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Lapinjärvi</gml:name>
+                <gml:pos>60.62700 26.20340 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103185" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Orrengrund</gml:name>
+                <gml:pos>60.27490 26.44440 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103186" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Heinola</gml:name>
+                <gml:pos>61.19500 26.02080 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103191" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Inkoo</gml:name>
+                <gml:pos>60.05410 24.00410 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103193" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Lohja</gml:name>
+                <gml:pos>60.22330 24.02370 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103194" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Nummela</gml:name>
+                <gml:pos>60.32500 24.28300 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103195" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Espoonlahti</gml:name>
+                <gml:pos>60.14620 24.66810 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103196" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Karkkila</gml:name>
+                <gml:pos>60.52880 24.23790 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103197" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Riihimäki</gml:name>
+                <gml:pos>60.74820 24.74490 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103198" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Porvoo</gml:name>
+                <gml:pos>60.39180 25.60870 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103201" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Hämeenlinna</gml:name>
+                <gml:pos>60.99890 24.49300 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103202" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Lammi</gml:name>
+                <gml:pos>61.07430 25.01210 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103203" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Hauho</gml:name>
+                <gml:pos>61.16810 24.57100 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103204" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Renko</gml:name>
+                <gml:pos>60.89230 24.30220 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103205" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Lahti</gml:name>
+                <gml:pos>60.97780 25.67220 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103207" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Kärkölä</gml:name>
+                <gml:pos>60.86590 25.26100 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103208" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Orimattila</gml:name>
+                <gml:pos>60.79810 25.72080 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103209" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Artjärvi</gml:name>
+                <gml:pos>60.74550 26.05340 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103210" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Padasjoki</gml:name>
+                <gml:pos>61.34870 25.26990 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103211" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Nastola</gml:name>
+                <gml:pos>60.93310 25.97120 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103230" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Rautajärvi</gml:name>
+                <gml:pos>61.40870 24.72460 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103266" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Kouvola</gml:name>
+                <gml:pos>60.87910 26.70370 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103267" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Iitti</gml:name>
+                <gml:pos>60.88900 26.35860 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103268" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Anjalankoski</gml:name>
+                <gml:pos>60.69660 26.84430 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103269" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Elimäki</gml:name>
+                <gml:pos>60.72060 26.45310 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103270" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Tuohikotti</gml:name>
+                <gml:pos>61.08910 27.05800 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103271" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Kotka</gml:name>
+                <gml:pos>60.48520 26.91750 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103272" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Hamina</gml:name>
+                <gml:pos>60.56420 27.11990 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103273" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Miehikkälä</gml:name>
+                <gml:pos>60.66790 27.69590 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103275" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Virolahti</gml:name>
+                <gml:pos>60.58330 27.70270 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103276" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Haapasaari</gml:name>
+                <gml:pos>60.28720 27.18470 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103277" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Klamila</gml:name>
+                <gml:pos>60.51680 27.46060 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103278" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Pyhältö</gml:name>
+                <gml:pos>60.76680 27.30530 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103279" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Hurppu</gml:name>
+                <gml:pos>60.48970 27.73930 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103281" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Savitaipale</gml:name>
+                <gml:pos>61.19880 27.68340 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103282" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Luumäki</gml:name>
+                <gml:pos>60.92160 27.55630 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103284" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Ylämaa</gml:name>
+                <gml:pos>60.79920 27.99940 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-103285" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Lemi</gml:name>
+                <gml:pos>61.05990 27.80720 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+              <gml:pointMember>
+              <gml:Point gml:id="point-108122" srsName="http://www.opengis.net/def/crs/EPSG/0/4258" srsDimension="2">
+                <gml:name>Vantaa STUK</gml:name>
+                <gml:pos>60.29040 25.05350 </gml:pos>
+            </gml:Point>
+	    </gml:pointMember>
+	    </gml:MultiPoint>
+          </sams:shape>
+        </sams:SF_SpatialSamplingFeature>
+      </om:featureOfInterest>
+
+           <om:result>
+        <gmlcov:MultiPointCoverage gml:id="mpcv1-1-1">
+          <gml:domainSet>
+            <gmlcov:SimpleMultiPoint gml:id="mp1-1-1" srsName="http://xml.fmi.fi/gml/crs/compoundCRS.php?crs=4258&amp;time=unixtime" srsDimension="3">
+              <gmlcov:positions>
+                60.22290 25.17880  1795795200
+                60.22290 25.17880  1795798800
+                60.22290 25.17880  1795802400
+                60.22290 25.17880  1795806000
+                60.22290 25.17880  1795809600
+                60.22290 25.17880  1795813200
+                60.22290 25.17880  1795816800
+                60.22290 25.17880  1795820400
+                60.22290 25.17880  1795824000
+                60.22290 25.17880  1795827600
+                60.22290 25.17880  1795831200
+                60.22290 25.17880  1795834800
+                60.22290 25.17880  1795838400
+                60.22290 25.17880  1795842000
+                60.22290 25.17880  1795845600
+                60.22290 25.17880  1795849200
+                60.22290 25.17880  1795852800
+                60.22290 25.17880  1795856400
+                60.22290 25.17880  1795860000
+                60.22290 25.17880  1795863600
+                60.22290 25.17880  1795867200
+                60.22290 25.17880  1795870800
+                60.22290 25.17880  1795874400
+                60.22290 25.17880  1795878000
+                60.22290 25.17880  1795881600
+                60.14640 24.99030  1795795200
+                60.14640 24.99030  1795798800
+                60.14640 24.99030  1795802400
+                60.14640 24.99030  1795806000
+                60.14640 24.99030  1795809600
+                60.14640 24.99030  1795813200
+                60.14640 24.99030  1795816800
+                60.14640 24.99030  1795820400
+                60.14640 24.99030  1795824000
+                60.14640 24.99030  1795827600
+                60.14640 24.99030  1795831200
+                60.14640 24.99030  1795834800
+                60.14640 24.99030  1795838400
+                60.14640 24.99030  1795842000
+                60.14640 24.99030  1795845600
+                60.14640 24.99030  1795849200
+                60.14640 24.99030  1795852800
+                60.14640 24.99030  1795856400
+                60.14640 24.99030  1795860000
+                60.14640 24.99030  1795863600
+                60.14640 24.99030  1795867200
+                60.14640 24.99030  1795870800
+                60.14640 24.99030  1795874400
+                60.14640 24.99030  1795878000
+                60.14640 24.99030  1795881600
+                60.20780 24.74090  1795795200
+                60.20780 24.74090  1795798800
+                60.20780 24.74090  1795802400
+                60.20780 24.74090  1795806000
+                60.20780 24.74090  1795809600
+                60.20780 24.74090  1795813200
+                60.20780 24.74090  1795816800
+                60.20780 24.74090  1795820400
+                60.20780 24.74090  1795824000
+                60.20780 24.74090  1795827600
+                60.20780 24.74090  1795831200
+                60.20780 24.74090  1795834800
+                60.20780 24.74090  1795838400
+                60.20780 24.74090  1795842000
+                60.20780 24.74090  1795845600
+                60.20780 24.74090  1795849200
+                60.20780 24.74090  1795852800
+                60.20780 24.74090  1795856400
+                60.20780 24.74090  1795860000
+                60.20780 24.74090  1795863600
+                60.20780 24.74090  1795867200
+                60.20780 24.74090  1795870800
+                60.20780 24.74090  1795874400
+                60.20780 24.74090  1795878000
+                60.20780 24.74090  1795881600
+                60.17210 24.93220  1795795200
+                60.17210 24.93220  1795798800
+                60.17210 24.93220  1795802400
+                60.17210 24.93220  1795806000
+                60.17210 24.93220  1795809600
+                60.17210 24.93220  1795813200
+                60.17210 24.93220  1795816800
+                60.17210 24.93220  1795820400
+                60.17210 24.93220  1795824000
+                60.17210 24.93220  1795827600
+                60.17210 24.93220  1795831200
+                60.17210 24.93220  1795834800
+                60.17210 24.93220  1795838400
+                60.17210 24.93220  1795842000
+                60.17210 24.93220  1795845600
+                60.17210 24.93220  1795849200
+                60.17210 24.93220  1795852800
+                60.17210 24.93220  1795856400
+                60.17210 24.93220  1795860000
+                60.17210 24.93220  1795863600
+                60.17210 24.93220  1795867200
+                60.17210 24.93220  1795870800
+                60.17210 24.93220  1795874400
+                60.17210 24.93220  1795878000
+                60.17210 24.93220  1795881600
+                60.11050 24.44660  1795795200
+                60.11050 24.44660  1795798800
+                60.11050 24.44660  1795802400
+                60.11050 24.44660  1795806000
+                60.11050 24.44660  1795809600
+                60.11050 24.44660  1795813200
+                60.11050 24.44660  1795816800
+                60.11050 24.44660  1795820400
+                60.11050 24.44660  1795824000
+                60.11050 24.44660  1795827600
+                60.11050 24.44660  1795831200
+                60.11050 24.44660  1795834800
+                60.11050 24.44660  1795838400
+                60.11050 24.44660  1795842000
+                60.11050 24.44660  1795845600
+                60.11050 24.44660  1795849200
+                60.11050 24.44660  1795852800
+                60.11050 24.44660  1795856400
+                60.11050 24.44660  1795860000
+                60.11050 24.44660  1795863600
+                60.11050 24.44660  1795867200
+                60.11050 24.44660  1795870800
+                60.11050 24.44660  1795874400
+                60.11050 24.44660  1795878000
+                60.11050 24.44660  1795881600
+                60.37910 25.26450  1795795200
+                60.37910 25.26450  1795798800
+                60.37910 25.26450  1795802400
+                60.37910 25.26450  1795806000
+                60.37910 25.26450  1795809600
+                60.37910 25.26450  1795813200
+                60.37910 25.26450  1795816800
+                60.37910 25.26450  1795820400
+                60.37910 25.26450  1795824000
+                60.37910 25.26450  1795827600
+                60.37910 25.26450  1795831200
+                60.37910 25.26450  1795834800
+                60.37910 25.26450  1795838400
+                60.37910 25.26450  1795842000
+                60.37910 25.26450  1795845600
+                60.37910 25.26450  1795849200
+                60.37910 25.26450  1795852800
+                60.37910 25.26450  1795856400
+                60.37910 25.26450  1795860000
+                60.37910 25.26450  1795863600
+                60.37910 25.26450  1795867200
+                60.37910 25.26450  1795870800
+                60.37910 25.26450  1795874400
+                60.37910 25.26450  1795878000
+                60.37910 25.26450  1795881600
+                60.20400 24.96120  1795795200
+                60.20400 24.96120  1795798800
+                60.20400 24.96120  1795802400
+                60.20400 24.96120  1795806000
+                60.20400 24.96120  1795809600
+                60.20400 24.96120  1795813200
+                60.20400 24.96120  1795816800
+                60.20400 24.96120  1795820400
+                60.20400 24.96120  1795824000
+                60.20400 24.96120  1795827600
+                60.20400 24.96120  1795831200
+                60.20400 24.96120  1795834800
+                60.20400 24.96120  1795838400
+                60.20400 24.96120  1795842000
+                60.20400 24.96120  1795845600
+                60.20400 24.96120  1795849200
+                60.20400 24.96120  1795852800
+                60.20400 24.96120  1795856400
+                60.20400 24.96120  1795860000
+                60.20400 24.96120  1795863600
+                60.20400 24.96120  1795867200
+                60.20400 24.96120  1795870800
+                60.20400 24.96120  1795874400
+                60.20400 24.96120  1795878000
+                60.20400 24.96120  1795881600
+                60.30790 24.95930  1795795200
+                60.30790 24.95930  1795798800
+                60.30790 24.95930  1795802400
+                60.30790 24.95930  1795806000
+                60.30790 24.95930  1795809600
+                60.30790 24.95930  1795813200
+                60.30790 24.95930  1795816800
+                60.30790 24.95930  1795820400
+                60.30790 24.95930  1795824000
+                60.30790 24.95930  1795827600
+                60.30790 24.95930  1795831200
+                60.30790 24.95930  1795834800
+                60.30790 24.95930  1795838400
+                60.30790 24.95930  1795842000
+                60.30790 24.95930  1795845600
+                60.30790 24.95930  1795849200
+                60.30790 24.95930  1795852800
+                60.30790 24.95930  1795856400
+                60.30790 24.95930  1795860000
+                60.30790 24.95930  1795863600
+                60.30790 24.95930  1795867200
+                60.30790 24.95930  1795870800
+                60.30790 24.95930  1795874400
+                60.30790 24.95930  1795878000
+                60.30790 24.95930  1795881600
+                60.40690 25.11210  1795795200
+                60.40690 25.11210  1795798800
+                60.40690 25.11210  1795802400
+                60.40690 25.11210  1795806000
+                60.40690 25.11210  1795809600
+                60.40690 25.11210  1795813200
+                60.40690 25.11210  1795816800
+                60.40690 25.11210  1795820400
+                60.40690 25.11210  1795824000
+                60.40690 25.11210  1795827600
+                60.40690 25.11210  1795831200
+                60.40690 25.11210  1795834800
+                60.40690 25.11210  1795838400
+                60.40690 25.11210  1795842000
+                60.40690 25.11210  1795845600
+                60.40690 25.11210  1795849200
+                60.40690 25.11210  1795852800
+                60.40690 25.11210  1795856400
+                60.40690 25.11210  1795860000
+                60.40690 25.11210  1795863600
+                60.40690 25.11210  1795867200
+                60.40690 25.11210  1795870800
+                60.40690 25.11210  1795874400
+                60.40690 25.11210  1795878000
+                60.40690 25.11210  1795881600
+                60.46100 24.81330  1795795200
+                60.46100 24.81330  1795798800
+                60.46100 24.81330  1795802400
+                60.46100 24.81330  1795806000
+                60.46100 24.81330  1795809600
+                60.46100 24.81330  1795813200
+                60.46100 24.81330  1795816800
+                60.46100 24.81330  1795820400
+                60.46100 24.81330  1795824000
+                60.46100 24.81330  1795827600
+                60.46100 24.81330  1795831200
+                60.46100 24.81330  1795834800
+                60.46100 24.81330  1795838400
+                60.46100 24.81330  1795842000
+                60.46100 24.81330  1795845600
+                60.46100 24.81330  1795849200
+                60.46100 24.81330  1795852800
+                60.46100 24.81330  1795856400
+                60.46100 24.81330  1795860000
+                60.46100 24.81330  1795863600
+                60.46100 24.81330  1795867200
+                60.46100 24.81330  1795870800
+                60.46100 24.81330  1795874400
+                60.46100 24.81330  1795878000
+                60.46100 24.81330  1795881600
+                60.45470 26.22410  1795795200
+                60.45470 26.22410  1795798800
+                60.45470 26.22410  1795802400
+                60.45470 26.22410  1795806000
+                60.45470 26.22410  1795809600
+                60.45470 26.22410  1795813200
+                60.45470 26.22410  1795816800
+                60.45470 26.22410  1795820400
+                60.45470 26.22410  1795824000
+                60.45470 26.22410  1795827600
+                60.45470 26.22410  1795831200
+                60.45470 26.22410  1795834800
+                60.45470 26.22410  1795838400
+                60.45470 26.22410  1795842000
+                60.45470 26.22410  1795845600
+                60.45470 26.22410  1795849200
+                60.45470 26.22410  1795852800
+                60.45470 26.22410  1795856400
+                60.45470 26.22410  1795860000
+                60.45470 26.22410  1795863600
+                60.45470 26.22410  1795867200
+                60.45470 26.22410  1795870800
+                60.45470 26.22410  1795874400
+                60.45470 26.22410  1795878000
+                60.45470 26.22410  1795881600
+                60.49600 25.93720  1795795200
+                60.49600 25.93720  1795798800
+                60.49600 25.93720  1795802400
+                60.49600 25.93720  1795806000
+                60.49600 25.93720  1795809600
+                60.49600 25.93720  1795813200
+                60.49600 25.93720  1795816800
+                60.49600 25.93720  1795820400
+                60.49600 25.93720  1795824000
+                60.49600 25.93720  1795827600
+                60.49600 25.93720  1795831200
+                60.49600 25.93720  1795834800
+                60.49600 25.93720  1795838400
+                60.49600 25.93720  1795842000
+                60.49600 25.93720  1795845600
+                60.49600 25.93720  1795849200
+                60.49600 25.93720  1795852800
+                60.49600 25.93720  1795856400
+                60.49600 25.93720  1795860000
+                60.49600 25.93720  1795863600
+                60.49600 25.93720  1795867200
+                60.49600 25.93720  1795870800
+                60.49600 25.93720  1795874400
+                60.49600 25.93720  1795878000
+                60.49600 25.93720  1795881600
+                60.52300 26.45900  1795795200
+                60.52300 26.45900  1795798800
+                60.52300 26.45900  1795802400
+                60.52300 26.45900  1795806000
+                60.52300 26.45900  1795809600
+                60.52300 26.45900  1795813200
+                60.52300 26.45900  1795816800
+                60.52300 26.45900  1795820400
+                60.52300 26.45900  1795824000
+                60.52300 26.45900  1795827600
+                60.52300 26.45900  1795831200
+                60.52300 26.45900  1795834800
+                60.52300 26.45900  1795838400
+                60.52300 26.45900  1795842000
+                60.52300 26.45900  1795845600
+                60.52300 26.45900  1795849200
+                60.52300 26.45900  1795852800
+                60.52300 26.45900  1795856400
+                60.52300 26.45900  1795860000
+                60.52300 26.45900  1795863600
+                60.52300 26.45900  1795867200
+                60.52300 26.45900  1795870800
+                60.52300 26.45900  1795874400
+                60.52300 26.45900  1795878000
+                60.52300 26.45900  1795881600
+                60.62700 26.20340  1795795200
+                60.62700 26.20340  1795798800
+                60.62700 26.20340  1795802400
+                60.62700 26.20340  1795806000
+                60.62700 26.20340  1795809600
+                60.62700 26.20340  1795813200
+                60.62700 26.20340  1795816800
+                60.62700 26.20340  1795820400
+                60.62700 26.20340  1795824000
+                60.62700 26.20340  1795827600
+                60.62700 26.20340  1795831200
+                60.62700 26.20340  1795834800
+                60.62700 26.20340  1795838400
+                60.62700 26.20340  1795842000
+                60.62700 26.20340  1795845600
+                60.62700 26.20340  1795849200
+                60.62700 26.20340  1795852800
+                60.62700 26.20340  1795856400
+                60.62700 26.20340  1795860000
+                60.62700 26.20340  1795863600
+                60.62700 26.20340  1795867200
+                60.62700 26.20340  1795870800
+                60.62700 26.20340  1795874400
+                60.62700 26.20340  1795878000
+                60.62700 26.20340  1795881600
+                60.27490 26.44440  1795795200
+                60.27490 26.44440  1795798800
+                60.27490 26.44440  1795802400
+                60.27490 26.44440  1795806000
+                60.27490 26.44440  1795809600
+                60.27490 26.44440  1795813200
+                60.27490 26.44440  1795816800
+                60.27490 26.44440  1795820400
+                60.27490 26.44440  1795824000
+                60.27490 26.44440  1795827600
+                60.27490 26.44440  1795831200
+                60.27490 26.44440  1795834800
+                60.27490 26.44440  1795838400
+                60.27490 26.44440  1795842000
+                60.27490 26.44440  1795845600
+                60.27490 26.44440  1795849200
+                60.27490 26.44440  1795852800
+                60.27490 26.44440  1795856400
+                60.27490 26.44440  1795860000
+                60.27490 26.44440  1795863600
+                60.27490 26.44440  1795867200
+                60.27490 26.44440  1795870800
+                60.27490 26.44440  1795874400
+                60.27490 26.44440  1795878000
+                60.27490 26.44440  1795881600
+                61.19500 26.02080  1795795200
+                61.19500 26.02080  1795798800
+                61.19500 26.02080  1795802400
+                61.19500 26.02080  1795806000
+                61.19500 26.02080  1795809600
+                61.19500 26.02080  1795813200
+                61.19500 26.02080  1795816800
+                61.19500 26.02080  1795820400
+                61.19500 26.02080  1795824000
+                61.19500 26.02080  1795827600
+                61.19500 26.02080  1795831200
+                61.19500 26.02080  1795834800
+                61.19500 26.02080  1795838400
+                61.19500 26.02080  1795842000
+                61.19500 26.02080  1795845600
+                61.19500 26.02080  1795849200
+                61.19500 26.02080  1795852800
+                61.19500 26.02080  1795856400
+                61.19500 26.02080  1795860000
+                61.19500 26.02080  1795863600
+                61.19500 26.02080  1795867200
+                61.19500 26.02080  1795870800
+                61.19500 26.02080  1795874400
+                61.19500 26.02080  1795878000
+                61.19500 26.02080  1795881600
+                60.05410 24.00410  1795795200
+                60.05410 24.00410  1795798800
+                60.05410 24.00410  1795802400
+                60.05410 24.00410  1795806000
+                60.05410 24.00410  1795809600
+                60.05410 24.00410  1795813200
+                60.05410 24.00410  1795816800
+                60.05410 24.00410  1795820400
+                60.05410 24.00410  1795824000
+                60.05410 24.00410  1795827600
+                60.05410 24.00410  1795831200
+                60.05410 24.00410  1795834800
+                60.05410 24.00410  1795838400
+                60.05410 24.00410  1795842000
+                60.05410 24.00410  1795845600
+                60.05410 24.00410  1795849200
+                60.05410 24.00410  1795852800
+                60.05410 24.00410  1795856400
+                60.05410 24.00410  1795860000
+                60.05410 24.00410  1795863600
+                60.05410 24.00410  1795867200
+                60.05410 24.00410  1795870800
+                60.05410 24.00410  1795874400
+                60.05410 24.00410  1795878000
+                60.05410 24.00410  1795881600
+                60.22330 24.02370  1795795200
+                60.22330 24.02370  1795798800
+                60.22330 24.02370  1795802400
+                60.22330 24.02370  1795806000
+                60.22330 24.02370  1795809600
+                60.22330 24.02370  1795813200
+                60.22330 24.02370  1795816800
+                60.22330 24.02370  1795820400
+                60.22330 24.02370  1795824000
+                60.22330 24.02370  1795827600
+                60.22330 24.02370  1795831200
+                60.22330 24.02370  1795834800
+                60.22330 24.02370  1795838400
+                60.22330 24.02370  1795842000
+                60.22330 24.02370  1795845600
+                60.22330 24.02370  1795849200
+                60.22330 24.02370  1795852800
+                60.22330 24.02370  1795856400
+                60.22330 24.02370  1795860000
+                60.22330 24.02370  1795863600
+                60.22330 24.02370  1795867200
+                60.22330 24.02370  1795870800
+                60.22330 24.02370  1795874400
+                60.22330 24.02370  1795878000
+                60.22330 24.02370  1795881600
+                60.32500 24.28300  1795795200
+                60.32500 24.28300  1795798800
+                60.32500 24.28300  1795802400
+                60.32500 24.28300  1795806000
+                60.32500 24.28300  1795809600
+                60.32500 24.28300  1795813200
+                60.32500 24.28300  1795816800
+                60.32500 24.28300  1795820400
+                60.32500 24.28300  1795824000
+                60.32500 24.28300  1795827600
+                60.32500 24.28300  1795831200
+                60.32500 24.28300  1795834800
+                60.32500 24.28300  1795838400
+                60.32500 24.28300  1795842000
+                60.32500 24.28300  1795845600
+                60.32500 24.28300  1795849200
+                60.32500 24.28300  1795852800
+                60.32500 24.28300  1795856400
+                60.32500 24.28300  1795860000
+                60.32500 24.28300  1795863600
+                60.32500 24.28300  1795867200
+                60.32500 24.28300  1795870800
+                60.32500 24.28300  1795874400
+                60.32500 24.28300  1795878000
+                60.32500 24.28300  1795881600
+                60.14620 24.66810  1795795200
+                60.14620 24.66810  1795798800
+                60.14620 24.66810  1795802400
+                60.14620 24.66810  1795806000
+                60.14620 24.66810  1795809600
+                60.14620 24.66810  1795813200
+                60.14620 24.66810  1795816800
+                60.14620 24.66810  1795820400
+                60.14620 24.66810  1795824000
+                60.14620 24.66810  1795827600
+                60.14620 24.66810  1795831200
+                60.14620 24.66810  1795834800
+                60.14620 24.66810  1795838400
+                60.14620 24.66810  1795842000
+                60.14620 24.66810  1795845600
+                60.14620 24.66810  1795849200
+                60.14620 24.66810  1795852800
+                60.14620 24.66810  1795856400
+                60.14620 24.66810  1795860000
+                60.14620 24.66810  1795863600
+                60.14620 24.66810  1795867200
+                60.14620 24.66810  1795870800
+                60.14620 24.66810  1795874400
+                60.14620 24.66810  1795878000
+                60.14620 24.66810  1795881600
+                60.52880 24.23790  1795795200
+                60.52880 24.23790  1795798800
+                60.52880 24.23790  1795802400
+                60.52880 24.23790  1795806000
+                60.52880 24.23790  1795809600
+                60.52880 24.23790  1795813200
+                60.52880 24.23790  1795816800
+                60.52880 24.23790  1795820400
+                60.52880 24.23790  1795824000
+                60.52880 24.23790  1795827600
+                60.52880 24.23790  1795831200
+                60.52880 24.23790  1795834800
+                60.52880 24.23790  1795838400
+                60.52880 24.23790  1795842000
+                60.52880 24.23790  1795845600
+                60.52880 24.23790  1795849200
+                60.52880 24.23790  1795852800
+                60.52880 24.23790  1795856400
+                60.52880 24.23790  1795860000
+                60.52880 24.23790  1795863600
+                60.52880 24.23790  1795867200
+                60.52880 24.23790  1795870800
+                60.52880 24.23790  1795874400
+                60.52880 24.23790  1795878000
+                60.52880 24.23790  1795881600
+                60.74820 24.74490  1795795200
+                60.74820 24.74490  1795798800
+                60.74820 24.74490  1795802400
+                60.74820 24.74490  1795806000
+                60.74820 24.74490  1795809600
+                60.74820 24.74490  1795813200
+                60.74820 24.74490  1795816800
+                60.74820 24.74490  1795820400
+                60.74820 24.74490  1795824000
+                60.74820 24.74490  1795827600
+                60.74820 24.74490  1795831200
+                60.74820 24.74490  1795834800
+                60.74820 24.74490  1795838400
+                60.74820 24.74490  1795842000
+                60.74820 24.74490  1795845600
+                60.74820 24.74490  1795849200
+                60.74820 24.74490  1795852800
+                60.74820 24.74490  1795856400
+                60.74820 24.74490  1795860000
+                60.74820 24.74490  1795863600
+                60.74820 24.74490  1795867200
+                60.74820 24.74490  1795870800
+                60.74820 24.74490  1795874400
+                60.74820 24.74490  1795878000
+                60.74820 24.74490  1795881600
+                60.39180 25.60870  1795795200
+                60.39180 25.60870  1795798800
+                60.39180 25.60870  1795802400
+                60.39180 25.60870  1795806000
+                60.39180 25.60870  1795809600
+                60.39180 25.60870  1795813200
+                60.39180 25.60870  1795816800
+                60.39180 25.60870  1795820400
+                60.39180 25.60870  1795824000
+                60.39180 25.60870  1795827600
+                60.39180 25.60870  1795831200
+                60.39180 25.60870  1795834800
+                60.39180 25.60870  1795838400
+                60.39180 25.60870  1795842000
+                60.39180 25.60870  1795845600
+                60.39180 25.60870  1795849200
+                60.39180 25.60870  1795852800
+                60.39180 25.60870  1795856400
+                60.39180 25.60870  1795860000
+                60.39180 25.60870  1795863600
+                60.39180 25.60870  1795867200
+                60.39180 25.60870  1795870800
+                60.39180 25.60870  1795874400
+                60.39180 25.60870  1795878000
+                60.39180 25.60870  1795881600
+                60.99890 24.49300  1795795200
+                60.99890 24.49300  1795798800
+                60.99890 24.49300  1795802400
+                60.99890 24.49300  1795806000
+                60.99890 24.49300  1795809600
+                60.99890 24.49300  1795813200
+                60.99890 24.49300  1795816800
+                60.99890 24.49300  1795820400
+                60.99890 24.49300  1795824000
+                60.99890 24.49300  1795827600
+                60.99890 24.49300  1795831200
+                60.99890 24.49300  1795834800
+                60.99890 24.49300  1795838400
+                60.99890 24.49300  1795842000
+                60.99890 24.49300  1795845600
+                60.99890 24.49300  1795849200
+                60.99890 24.49300  1795852800
+                60.99890 24.49300  1795856400
+                60.99890 24.49300  1795860000
+                60.99890 24.49300  1795863600
+                60.99890 24.49300  1795867200
+                60.99890 24.49300  1795870800
+                60.99890 24.49300  1795874400
+                60.99890 24.49300  1795878000
+                60.99890 24.49300  1795881600
+                61.07430 25.01210  1795795200
+                61.07430 25.01210  1795798800
+                61.07430 25.01210  1795802400
+                61.07430 25.01210  1795806000
+                61.07430 25.01210  1795809600
+                61.07430 25.01210  1795813200
+                61.07430 25.01210  1795816800
+                61.07430 25.01210  1795820400
+                61.07430 25.01210  1795824000
+                61.07430 25.01210  1795827600
+                61.07430 25.01210  1795831200
+                61.07430 25.01210  1795834800
+                61.07430 25.01210  1795838400
+                61.07430 25.01210  1795842000
+                61.07430 25.01210  1795845600
+                61.07430 25.01210  1795849200
+                61.07430 25.01210  1795852800
+                61.07430 25.01210  1795856400
+                61.07430 25.01210  1795860000
+                61.07430 25.01210  1795863600
+                61.07430 25.01210  1795867200
+                61.07430 25.01210  1795870800
+                61.07430 25.01210  1795874400
+                61.07430 25.01210  1795878000
+                61.07430 25.01210  1795881600
+                61.16810 24.57100  1795795200
+                61.16810 24.57100  1795798800
+                61.16810 24.57100  1795802400
+                61.16810 24.57100  1795806000
+                61.16810 24.57100  1795809600
+                61.16810 24.57100  1795813200
+                61.16810 24.57100  1795816800
+                61.16810 24.57100  1795820400
+                61.16810 24.57100  1795824000
+                61.16810 24.57100  1795827600
+                61.16810 24.57100  1795831200
+                61.16810 24.57100  1795834800
+                61.16810 24.57100  1795838400
+                61.16810 24.57100  1795842000
+                61.16810 24.57100  1795845600
+                61.16810 24.57100  1795849200
+                61.16810 24.57100  1795852800
+                61.16810 24.57100  1795856400
+                61.16810 24.57100  1795860000
+                61.16810 24.57100  1795863600
+                61.16810 24.57100  1795867200
+                61.16810 24.57100  1795870800
+                61.16810 24.57100  1795874400
+                61.16810 24.57100  1795878000
+                61.16810 24.57100  1795881600
+                60.89230 24.30220  1795795200
+                60.89230 24.30220  1795798800
+                60.89230 24.30220  1795802400
+                60.89230 24.30220  1795806000
+                60.89230 24.30220  1795809600
+                60.89230 24.30220  1795813200
+                60.89230 24.30220  1795816800
+                60.89230 24.30220  1795820400
+                60.89230 24.30220  1795824000
+                60.89230 24.30220  1795827600
+                60.89230 24.30220  1795831200
+                60.89230 24.30220  1795834800
+                60.89230 24.30220  1795838400
+                60.89230 24.30220  1795842000
+                60.89230 24.30220  1795845600
+                60.89230 24.30220  1795849200
+                60.89230 24.30220  1795852800
+                60.89230 24.30220  1795856400
+                60.89230 24.30220  1795860000
+                60.89230 24.30220  1795863600
+                60.89230 24.30220  1795867200
+                60.89230 24.30220  1795870800
+                60.89230 24.30220  1795874400
+                60.89230 24.30220  1795878000
+                60.89230 24.30220  1795881600
+                60.97780 25.67220  1795795200
+                60.97780 25.67220  1795798800
+                60.97780 25.67220  1795802400
+                60.97780 25.67220  1795806000
+                60.97780 25.67220  1795809600
+                60.97780 25.67220  1795813200
+                60.97780 25.67220  1795816800
+                60.97780 25.67220  1795820400
+                60.97780 25.67220  1795824000
+                60.97780 25.67220  1795827600
+                60.97780 25.67220  1795831200
+                60.97780 25.67220  1795834800
+                60.97780 25.67220  1795838400
+                60.97780 25.67220  1795842000
+                60.97780 25.67220  1795845600
+                60.97780 25.67220  1795849200
+                60.97780 25.67220  1795852800
+                60.97780 25.67220  1795856400
+                60.97780 25.67220  1795860000
+                60.97780 25.67220  1795863600
+                60.97780 25.67220  1795867200
+                60.97780 25.67220  1795870800
+                60.97780 25.67220  1795874400
+                60.97780 25.67220  1795878000
+                60.97780 25.67220  1795881600
+                60.86590 25.26100  1795795200
+                60.86590 25.26100  1795798800
+                60.86590 25.26100  1795802400
+                60.86590 25.26100  1795806000
+                60.86590 25.26100  1795809600
+                60.86590 25.26100  1795813200
+                60.86590 25.26100  1795816800
+                60.86590 25.26100  1795820400
+                60.86590 25.26100  1795824000
+                60.86590 25.26100  1795827600
+                60.86590 25.26100  1795831200
+                60.86590 25.26100  1795834800
+                60.86590 25.26100  1795838400
+                60.86590 25.26100  1795842000
+                60.86590 25.26100  1795845600
+                60.86590 25.26100  1795849200
+                60.86590 25.26100  1795852800
+                60.86590 25.26100  1795856400
+                60.86590 25.26100  1795860000
+                60.86590 25.26100  1795863600
+                60.86590 25.26100  1795867200
+                60.86590 25.26100  1795870800
+                60.86590 25.26100  1795874400
+                60.86590 25.26100  1795878000
+                60.86590 25.26100  1795881600
+                60.79810 25.72080  1795795200
+                60.79810 25.72080  1795798800
+                60.79810 25.72080  1795802400
+                60.79810 25.72080  1795806000
+                60.79810 25.72080  1795809600
+                60.79810 25.72080  1795813200
+                60.79810 25.72080  1795816800
+                60.79810 25.72080  1795820400
+                60.79810 25.72080  1795824000
+                60.79810 25.72080  1795827600
+                60.79810 25.72080  1795831200
+                60.79810 25.72080  1795834800
+                60.79810 25.72080  1795838400
+                60.79810 25.72080  1795842000
+                60.79810 25.72080  1795845600
+                60.79810 25.72080  1795849200
+                60.79810 25.72080  1795852800
+                60.79810 25.72080  1795856400
+                60.79810 25.72080  1795860000
+                60.79810 25.72080  1795863600
+                60.79810 25.72080  1795867200
+                60.79810 25.72080  1795870800
+                60.79810 25.72080  1795874400
+                60.79810 25.72080  1795878000
+                60.79810 25.72080  1795881600
+                60.74550 26.05340  1795795200
+                60.74550 26.05340  1795798800
+                60.74550 26.05340  1795802400
+                60.74550 26.05340  1795806000
+                60.74550 26.05340  1795809600
+                60.74550 26.05340  1795813200
+                60.74550 26.05340  1795816800
+                60.74550 26.05340  1795820400
+                60.74550 26.05340  1795824000
+                60.74550 26.05340  1795827600
+                60.74550 26.05340  1795831200
+                60.74550 26.05340  1795834800
+                60.74550 26.05340  1795838400
+                60.74550 26.05340  1795842000
+                60.74550 26.05340  1795845600
+                60.74550 26.05340  1795849200
+                60.74550 26.05340  1795852800
+                60.74550 26.05340  1795856400
+                60.74550 26.05340  1795860000
+                60.74550 26.05340  1795863600
+                60.74550 26.05340  1795867200
+                60.74550 26.05340  1795870800
+                60.74550 26.05340  1795874400
+                60.74550 26.05340  1795878000
+                60.74550 26.05340  1795881600
+                61.34870 25.26990  1795795200
+                61.34870 25.26990  1795798800
+                61.34870 25.26990  1795802400
+                61.34870 25.26990  1795806000
+                61.34870 25.26990  1795809600
+                61.34870 25.26990  1795813200
+                61.34870 25.26990  1795816800
+                61.34870 25.26990  1795820400
+                61.34870 25.26990  1795824000
+                61.34870 25.26990  1795827600
+                61.34870 25.26990  1795831200
+                61.34870 25.26990  1795834800
+                61.34870 25.26990  1795838400
+                61.34870 25.26990  1795842000
+                61.34870 25.26990  1795845600
+                61.34870 25.26990  1795849200
+                61.34870 25.26990  1795852800
+                61.34870 25.26990  1795856400
+                61.34870 25.26990  1795860000
+                61.34870 25.26990  1795863600
+                61.34870 25.26990  1795867200
+                61.34870 25.26990  1795870800
+                61.34870 25.26990  1795874400
+                61.34870 25.26990  1795878000
+                61.34870 25.26990  1795881600
+                60.93310 25.97120  1795795200
+                60.93310 25.97120  1795798800
+                60.93310 25.97120  1795802400
+                60.93310 25.97120  1795806000
+                60.93310 25.97120  1795809600
+                60.93310 25.97120  1795813200
+                60.93310 25.97120  1795816800
+                60.93310 25.97120  1795820400
+                60.93310 25.97120  1795824000
+                60.93310 25.97120  1795827600
+                60.93310 25.97120  1795831200
+                60.93310 25.97120  1795834800
+                60.93310 25.97120  1795838400
+                60.93310 25.97120  1795842000
+                60.93310 25.97120  1795845600
+                60.93310 25.97120  1795849200
+                60.93310 25.97120  1795852800
+                60.93310 25.97120  1795856400
+                60.93310 25.97120  1795860000
+                60.93310 25.97120  1795863600
+                60.93310 25.97120  1795867200
+                60.93310 25.97120  1795870800
+                60.93310 25.97120  1795874400
+                60.93310 25.97120  1795878000
+                60.93310 25.97120  1795881600
+                61.40870 24.72460  1795795200
+                61.40870 24.72460  1795798800
+                61.40870 24.72460  1795802400
+                61.40870 24.72460  1795806000
+                61.40870 24.72460  1795809600
+                61.40870 24.72460  1795813200
+                61.40870 24.72460  1795816800
+                61.40870 24.72460  1795820400
+                61.40870 24.72460  1795824000
+                61.40870 24.72460  1795827600
+                61.40870 24.72460  1795831200
+                61.40870 24.72460  1795834800
+                61.40870 24.72460  1795838400
+                61.40870 24.72460  1795842000
+                61.40870 24.72460  1795845600
+                61.40870 24.72460  1795849200
+                61.40870 24.72460  1795852800
+                61.40870 24.72460  1795856400
+                61.40870 24.72460  1795860000
+                61.40870 24.72460  1795863600
+                61.40870 24.72460  1795867200
+                61.40870 24.72460  1795870800
+                61.40870 24.72460  1795874400
+                61.40870 24.72460  1795878000
+                61.40870 24.72460  1795881600
+                60.87910 26.70370  1795795200
+                60.87910 26.70370  1795798800
+                60.87910 26.70370  1795802400
+                60.87910 26.70370  1795806000
+                60.87910 26.70370  1795809600
+                60.87910 26.70370  1795813200
+                60.87910 26.70370  1795816800
+                60.87910 26.70370  1795820400
+                60.87910 26.70370  1795824000
+                60.87910 26.70370  1795827600
+                60.87910 26.70370  1795831200
+                60.87910 26.70370  1795834800
+                60.87910 26.70370  1795838400
+                60.87910 26.70370  1795842000
+                60.87910 26.70370  1795845600
+                60.87910 26.70370  1795849200
+                60.87910 26.70370  1795852800
+                60.87910 26.70370  1795856400
+                60.87910 26.70370  1795860000
+                60.87910 26.70370  1795863600
+                60.87910 26.70370  1795867200
+                60.87910 26.70370  1795870800
+                60.87910 26.70370  1795874400
+                60.87910 26.70370  1795878000
+                60.87910 26.70370  1795881600
+                60.88900 26.35860  1795795200
+                60.88900 26.35860  1795798800
+                60.88900 26.35860  1795802400
+                60.88900 26.35860  1795806000
+                60.88900 26.35860  1795809600
+                60.88900 26.35860  1795813200
+                60.88900 26.35860  1795816800
+                60.88900 26.35860  1795820400
+                60.88900 26.35860  1795824000
+                60.88900 26.35860  1795827600
+                60.88900 26.35860  1795831200
+                60.88900 26.35860  1795834800
+                60.88900 26.35860  1795838400
+                60.88900 26.35860  1795842000
+                60.88900 26.35860  1795845600
+                60.88900 26.35860  1795849200
+                60.88900 26.35860  1795852800
+                60.88900 26.35860  1795856400
+                60.88900 26.35860  1795860000
+                60.88900 26.35860  1795863600
+                60.88900 26.35860  1795867200
+                60.88900 26.35860  1795870800
+                60.88900 26.35860  1795874400
+                60.88900 26.35860  1795878000
+                60.88900 26.35860  1795881600
+                60.69660 26.84430  1795795200
+                60.69660 26.84430  1795798800
+                60.69660 26.84430  1795802400
+                60.69660 26.84430  1795806000
+                60.69660 26.84430  1795809600
+                60.69660 26.84430  1795813200
+                60.69660 26.84430  1795816800
+                60.69660 26.84430  1795820400
+                60.69660 26.84430  1795824000
+                60.69660 26.84430  1795827600
+                60.69660 26.84430  1795831200
+                60.69660 26.84430  1795834800
+                60.69660 26.84430  1795838400
+                60.69660 26.84430  1795842000
+                60.69660 26.84430  1795845600
+                60.69660 26.84430  1795849200
+                60.69660 26.84430  1795852800
+                60.69660 26.84430  1795856400
+                60.69660 26.84430  1795860000
+                60.69660 26.84430  1795863600
+                60.69660 26.84430  1795867200
+                60.69660 26.84430  1795870800
+                60.69660 26.84430  1795874400
+                60.69660 26.84430  1795878000
+                60.69660 26.84430  1795881600
+                60.72060 26.45310  1795795200
+                60.72060 26.45310  1795798800
+                60.72060 26.45310  1795802400
+                60.72060 26.45310  1795806000
+                60.72060 26.45310  1795809600
+                60.72060 26.45310  1795813200
+                60.72060 26.45310  1795816800
+                60.72060 26.45310  1795820400
+                60.72060 26.45310  1795824000
+                60.72060 26.45310  1795827600
+                60.72060 26.45310  1795831200
+                60.72060 26.45310  1795834800
+                60.72060 26.45310  1795838400
+                60.72060 26.45310  1795842000
+                60.72060 26.45310  1795845600
+                60.72060 26.45310  1795849200
+                60.72060 26.45310  1795852800
+                60.72060 26.45310  1795856400
+                60.72060 26.45310  1795860000
+                60.72060 26.45310  1795863600
+                60.72060 26.45310  1795867200
+                60.72060 26.45310  1795870800
+                60.72060 26.45310  1795874400
+                60.72060 26.45310  1795878000
+                60.72060 26.45310  1795881600
+                61.08910 27.05800  1795795200
+                61.08910 27.05800  1795798800
+                61.08910 27.05800  1795802400
+                61.08910 27.05800  1795806000
+                61.08910 27.05800  1795809600
+                61.08910 27.05800  1795813200
+                61.08910 27.05800  1795816800
+                61.08910 27.05800  1795820400
+                61.08910 27.05800  1795824000
+                61.08910 27.05800  1795827600
+                61.08910 27.05800  1795831200
+                61.08910 27.05800  1795834800
+                61.08910 27.05800  1795838400
+                61.08910 27.05800  1795842000
+                61.08910 27.05800  1795845600
+                61.08910 27.05800  1795849200
+                61.08910 27.05800  1795852800
+                61.08910 27.05800  1795856400
+                61.08910 27.05800  1795860000
+                61.08910 27.05800  1795863600
+                61.08910 27.05800  1795867200
+                61.08910 27.05800  1795870800
+                61.08910 27.05800  1795874400
+                61.08910 27.05800  1795878000
+                61.08910 27.05800  1795881600
+                60.48520 26.91750  1795795200
+                60.48520 26.91750  1795798800
+                60.48520 26.91750  1795802400
+                60.48520 26.91750  1795806000
+                60.48520 26.91750  1795809600
+                60.48520 26.91750  1795813200
+                60.48520 26.91750  1795816800
+                60.48520 26.91750  1795820400
+                60.48520 26.91750  1795824000
+                60.48520 26.91750  1795827600
+                60.48520 26.91750  1795831200
+                60.48520 26.91750  1795834800
+                60.48520 26.91750  1795838400
+                60.48520 26.91750  1795842000
+                60.48520 26.91750  1795845600
+                60.48520 26.91750  1795849200
+                60.48520 26.91750  1795852800
+                60.48520 26.91750  1795856400
+                60.48520 26.91750  1795860000
+                60.48520 26.91750  1795863600
+                60.48520 26.91750  1795867200
+                60.48520 26.91750  1795870800
+                60.48520 26.91750  1795874400
+                60.48520 26.91750  1795878000
+                60.48520 26.91750  1795881600
+                60.56420 27.11990  1795795200
+                60.56420 27.11990  1795798800
+                60.56420 27.11990  1795802400
+                60.56420 27.11990  1795806000
+                60.56420 27.11990  1795809600
+                60.56420 27.11990  1795813200
+                60.56420 27.11990  1795816800
+                60.56420 27.11990  1795820400
+                60.56420 27.11990  1795824000
+                60.56420 27.11990  1795827600
+                60.56420 27.11990  1795831200
+                60.56420 27.11990  1795834800
+                60.56420 27.11990  1795838400
+                60.56420 27.11990  1795842000
+                60.56420 27.11990  1795845600
+                60.56420 27.11990  1795849200
+                60.56420 27.11990  1795852800
+                60.56420 27.11990  1795856400
+                60.56420 27.11990  1795860000
+                60.56420 27.11990  1795863600
+                60.56420 27.11990  1795867200
+                60.56420 27.11990  1795870800
+                60.56420 27.11990  1795874400
+                60.56420 27.11990  1795878000
+                60.56420 27.11990  1795881600
+                60.66790 27.69590  1795795200
+                60.66790 27.69590  1795798800
+                60.66790 27.69590  1795802400
+                60.66790 27.69590  1795806000
+                60.66790 27.69590  1795809600
+                60.66790 27.69590  1795813200
+                60.66790 27.69590  1795816800
+                60.66790 27.69590  1795820400
+                60.66790 27.69590  1795824000
+                60.66790 27.69590  1795827600
+                60.66790 27.69590  1795831200
+                60.66790 27.69590  1795834800
+                60.66790 27.69590  1795838400
+                60.66790 27.69590  1795842000
+                60.66790 27.69590  1795845600
+                60.66790 27.69590  1795849200
+                60.66790 27.69590  1795852800
+                60.66790 27.69590  1795856400
+                60.66790 27.69590  1795860000
+                60.66790 27.69590  1795863600
+                60.66790 27.69590  1795867200
+                60.66790 27.69590  1795870800
+                60.66790 27.69590  1795874400
+                60.66790 27.69590  1795878000
+                60.66790 27.69590  1795881600
+                60.58330 27.70270  1795795200
+                60.58330 27.70270  1795798800
+                60.58330 27.70270  1795802400
+                60.58330 27.70270  1795806000
+                60.58330 27.70270  1795809600
+                60.58330 27.70270  1795813200
+                60.58330 27.70270  1795816800
+                60.58330 27.70270  1795820400
+                60.58330 27.70270  1795824000
+                60.58330 27.70270  1795827600
+                60.58330 27.70270  1795831200
+                60.58330 27.70270  1795834800
+                60.58330 27.70270  1795838400
+                60.58330 27.70270  1795842000
+                60.58330 27.70270  1795845600
+                60.58330 27.70270  1795849200
+                60.58330 27.70270  1795852800
+                60.58330 27.70270  1795856400
+                60.58330 27.70270  1795860000
+                60.58330 27.70270  1795863600
+                60.58330 27.70270  1795867200
+                60.58330 27.70270  1795870800
+                60.58330 27.70270  1795874400
+                60.58330 27.70270  1795878000
+                60.58330 27.70270  1795881600
+                60.28720 27.18470  1795795200
+                60.28720 27.18470  1795798800
+                60.28720 27.18470  1795802400
+                60.28720 27.18470  1795806000
+                60.28720 27.18470  1795809600
+                60.28720 27.18470  1795813200
+                60.28720 27.18470  1795816800
+                60.28720 27.18470  1795820400
+                60.28720 27.18470  1795824000
+                60.28720 27.18470  1795827600
+                60.28720 27.18470  1795831200
+                60.28720 27.18470  1795834800
+                60.28720 27.18470  1795838400
+                60.28720 27.18470  1795842000
+                60.28720 27.18470  1795845600
+                60.28720 27.18470  1795849200
+                60.28720 27.18470  1795852800
+                60.28720 27.18470  1795856400
+                60.28720 27.18470  1795860000
+                60.28720 27.18470  1795863600
+                60.28720 27.18470  1795867200
+                60.28720 27.18470  1795870800
+                60.28720 27.18470  1795874400
+                60.28720 27.18470  1795878000
+                60.28720 27.18470  1795881600
+                60.51680 27.46060  1795795200
+                60.51680 27.46060  1795798800
+                60.51680 27.46060  1795802400
+                60.51680 27.46060  1795806000
+                60.51680 27.46060  1795809600
+                60.51680 27.46060  1795813200
+                60.51680 27.46060  1795816800
+                60.51680 27.46060  1795820400
+                60.51680 27.46060  1795824000
+                60.51680 27.46060  1795827600
+                60.51680 27.46060  1795831200
+                60.51680 27.46060  1795834800
+                60.51680 27.46060  1795838400
+                60.51680 27.46060  1795842000
+                60.51680 27.46060  1795845600
+                60.51680 27.46060  1795849200
+                60.51680 27.46060  1795852800
+                60.51680 27.46060  1795856400
+                60.51680 27.46060  1795860000
+                60.51680 27.46060  1795863600
+                60.51680 27.46060  1795867200
+                60.51680 27.46060  1795870800
+                60.51680 27.46060  1795874400
+                60.51680 27.46060  1795878000
+                60.51680 27.46060  1795881600
+                60.76680 27.30530  1795795200
+                60.76680 27.30530  1795798800
+                60.76680 27.30530  1795802400
+                60.76680 27.30530  1795806000
+                60.76680 27.30530  1795809600
+                60.76680 27.30530  1795813200
+                60.76680 27.30530  1795816800
+                60.76680 27.30530  1795820400
+                60.76680 27.30530  1795824000
+                60.76680 27.30530  1795827600
+                60.76680 27.30530  1795831200
+                60.76680 27.30530  1795834800
+                60.76680 27.30530  1795838400
+                60.76680 27.30530  1795842000
+                60.76680 27.30530  1795845600
+                60.76680 27.30530  1795849200
+                60.76680 27.30530  1795852800
+                60.76680 27.30530  1795856400
+                60.76680 27.30530  1795860000
+                60.76680 27.30530  1795863600
+                60.76680 27.30530  1795867200
+                60.76680 27.30530  1795870800
+                60.76680 27.30530  1795874400
+                60.76680 27.30530  1795878000
+                60.76680 27.30530  1795881600
+                60.48970 27.73930  1795795200
+                60.48970 27.73930  1795798800
+                60.48970 27.73930  1795802400
+                60.48970 27.73930  1795806000
+                60.48970 27.73930  1795809600
+                60.48970 27.73930  1795813200
+                60.48970 27.73930  1795816800
+                60.48970 27.73930  1795820400
+                60.48970 27.73930  1795824000
+                60.48970 27.73930  1795827600
+                60.48970 27.73930  1795831200
+                60.48970 27.73930  1795834800
+                60.48970 27.73930  1795838400
+                60.48970 27.73930  1795842000
+                60.48970 27.73930  1795845600
+                60.48970 27.73930  1795849200
+                60.48970 27.73930  1795852800
+                60.48970 27.73930  1795856400
+                60.48970 27.73930  1795860000
+                60.48970 27.73930  1795863600
+                60.48970 27.73930  1795867200
+                60.48970 27.73930  1795870800
+                60.48970 27.73930  1795874400
+                60.48970 27.73930  1795878000
+                60.48970 27.73930  1795881600
+                61.19880 27.68340  1795795200
+                61.19880 27.68340  1795798800
+                61.19880 27.68340  1795802400
+                61.19880 27.68340  1795806000
+                61.19880 27.68340  1795809600
+                61.19880 27.68340  1795813200
+                61.19880 27.68340  1795816800
+                61.19880 27.68340  1795820400
+                61.19880 27.68340  1795824000
+                61.19880 27.68340  1795827600
+                61.19880 27.68340  1795831200
+                61.19880 27.68340  1795834800
+                61.19880 27.68340  1795838400
+                61.19880 27.68340  1795842000
+                61.19880 27.68340  1795845600
+                61.19880 27.68340  1795849200
+                61.19880 27.68340  1795852800
+                61.19880 27.68340  1795856400
+                61.19880 27.68340  1795860000
+                61.19880 27.68340  1795863600
+                61.19880 27.68340  1795867200
+                61.19880 27.68340  1795870800
+                61.19880 27.68340  1795874400
+                61.19880 27.68340  1795878000
+                61.19880 27.68340  1795881600
+                60.92160 27.55630  1795795200
+                60.92160 27.55630  1795798800
+                60.92160 27.55630  1795802400
+                60.92160 27.55630  1795806000
+                60.92160 27.55630  1795809600
+                60.92160 27.55630  1795813200
+                60.92160 27.55630  1795816800
+                60.92160 27.55630  1795820400
+                60.92160 27.55630  1795824000
+                60.92160 27.55630  1795827600
+                60.92160 27.55630  1795831200
+                60.92160 27.55630  1795834800
+                60.92160 27.55630  1795838400
+                60.92160 27.55630  1795842000
+                60.92160 27.55630  1795845600
+                60.92160 27.55630  1795849200
+                60.92160 27.55630  1795852800
+                60.92160 27.55630  1795856400
+                60.92160 27.55630  1795860000
+                60.92160 27.55630  1795863600
+                60.92160 27.55630  1795867200
+                60.92160 27.55630  1795870800
+                60.92160 27.55630  1795874400
+                60.92160 27.55630  1795878000
+                60.92160 27.55630  1795881600
+                60.79920 27.99940  1795795200
+                60.79920 27.99940  1795798800
+                60.79920 27.99940  1795802400
+                60.79920 27.99940  1795806000
+                60.79920 27.99940  1795809600
+                60.79920 27.99940  1795813200
+                60.79920 27.99940  1795816800
+                60.79920 27.99940  1795820400
+                60.79920 27.99940  1795824000
+                60.79920 27.99940  1795827600
+                60.79920 27.99940  1795831200
+                60.79920 27.99940  1795834800
+                60.79920 27.99940  1795838400
+                60.79920 27.99940  1795842000
+                60.79920 27.99940  1795845600
+                60.79920 27.99940  1795849200
+                60.79920 27.99940  1795852800
+                60.79920 27.99940  1795856400
+                60.79920 27.99940  1795860000
+                60.79920 27.99940  1795863600
+                60.79920 27.99940  1795867200
+                60.79920 27.99940  1795870800
+                60.79920 27.99940  1795874400
+                60.79920 27.99940  1795878000
+                60.79920 27.99940  1795881600
+                61.05990 27.80720  1795795200
+                61.05990 27.80720  1795798800
+                61.05990 27.80720  1795802400
+                61.05990 27.80720  1795806000
+                61.05990 27.80720  1795809600
+                61.05990 27.80720  1795813200
+                61.05990 27.80720  1795816800
+                61.05990 27.80720  1795820400
+                61.05990 27.80720  1795824000
+                61.05990 27.80720  1795827600
+                61.05990 27.80720  1795831200
+                61.05990 27.80720  1795834800
+                61.05990 27.80720  1795838400
+                61.05990 27.80720  1795842000
+                61.05990 27.80720  1795845600
+                61.05990 27.80720  1795849200
+                61.05990 27.80720  1795852800
+                61.05990 27.80720  1795856400
+                61.05990 27.80720  1795860000
+                61.05990 27.80720  1795863600
+                61.05990 27.80720  1795867200
+                61.05990 27.80720  1795870800
+                61.05990 27.80720  1795874400
+                61.05990 27.80720  1795878000
+                61.05990 27.80720  1795881600
+                60.29040 25.05350  1795795200
+                60.29040 25.05350  1795798800
+                60.29040 25.05350  1795802400
+                60.29040 25.05350  1795806000
+                60.29040 25.05350  1795809600
+                60.29040 25.05350  1795813200
+                60.29040 25.05350  1795816800
+                60.29040 25.05350  1795820400
+                60.29040 25.05350  1795824000
+                60.29040 25.05350  1795827600
+                60.29040 25.05350  1795831200
+                60.29040 25.05350  1795834800
+                60.29040 25.05350  1795838400
+                60.29040 25.05350  1795842000
+                60.29040 25.05350  1795845600
+                60.29040 25.05350  1795849200
+                60.29040 25.05350  1795852800
+                60.29040 25.05350  1795856400
+                60.29040 25.05350  1795860000
+                60.29040 25.05350  1795863600
+                60.29040 25.05350  1795867200
+                60.29040 25.05350  1795870800
+                60.29040 25.05350  1795874400
+                60.29040 25.05350  1795878000
+                60.29040 25.05350  1795881600
+                </gmlcov:positions>
+            </gmlcov:SimpleMultiPoint>
+          </gml:domainSet>
+          <gml:rangeSet>
+            <gml:DataBlock>
+              <gml:rangeParameters/>
+              <gml:doubleOrNilReasonTupleList>
+                0.109 0.012 
+                0.113 0.014 
+                0.107 0.011 
+                0.110 0.006 
+                0.110 0.011 
+                0.109 0.009 
+                0.108 0.014 
+                0.110 0.008 
+                0.117 0.009 
+                0.109 0.006 
+                0.109 0.011 
+                0.105 0.007 
+                0.105 0.007 
+                0.110 0.009 
+                0.101 0.008 
+                0.110 0.008 
+                0.115 0.006 
+                0.108 0.009 
+                0.108 0.006 
+                0.106 0.008 
+                0.114 0.011 
+                0.106 0.012 
+                0.105 0.010 
+                0.114 0.008 
+                0.112 0.007 
+                0.160 0.010 
+                0.164 0.006 
+                0.164 0.008 
+                0.160 0.012 
+                0.163 0.009 
+                0.158 0.011 
+                0.163 0.009 
+                0.169 0.006 
+                0.158 0.007 
+                0.169 0.009 
+                0.167 0.008 
+                0.171 0.011 
+                0.166 0.011 
+                0.161 0.010 
+                0.164 0.011 
+                0.168 0.008 
+                0.160 0.011 
+                0.171 0.013 
+                0.166 0.007 
+                0.166 0.012 
+                0.167 0.011 
+                0.167 0.008 
+                0.167 0.010 
+                0.159 0.014 
+                0.163 0.009 
+                0.111 0.008 
+                0.109 0.012 
+                0.112 0.006 
+                0.106 0.007 
+                0.110 0.014 
+                0.106 0.010 
+                0.109 0.005 
+                0.103 0.009 
+                0.109 0.013 
+                0.106 0.010 
+                0.103 0.009 
+                0.104 0.006 
+                0.104 0.008 
+                0.107 0.008 
+                0.107 0.010 
+                0.104 0.008 
+                0.108 0.009 
+                0.106 0.007 
+                0.106 0.006 
+                0.103 0.008 
+                0.117 0.010 
+                0.109 0.010 
+                0.101 0.004 
+                0.101 0.008 
+                0.109 0.007 
+                0.126 0.010 
+                0.119 0.010 
+                0.126 0.011 
+                0.116 0.010 
+                0.119 0.011 
+                0.121 0.009 
+                0.129 0.009 
+                0.117 0.011 
+                0.121 0.012 
+                0.122 0.007 
+                0.123 0.008 
+                0.121 0.012 
+                0.121 0.010 
+                0.118 0.013 
+                0.126 0.008 
+                0.127 0.007 
+                0.116 0.010 
+                0.126 0.008 
+                0.127 0.007 
+                0.117 0.009 
+                0.125 0.010 
+                0.113 0.011 
+                0.120 0.009 
+                0.122 0.008 
+                0.124 0.013 
+                0.160 0.014 
+                0.161 0.010 
+                0.165 0.015 
+                0.158 0.016 
+                0.161 0.006 
+                0.156 0.015 
+                0.160 0.012 
+                0.154 0.011 
+                0.160 0.012 
+                0.162 0.010 
+                0.161 0.011 
+                0.160 0.010 
+                0.164 0.006 
+                0.154 0.010 
+                0.155 0.014 
+                0.160 0.011 
+                0.160 0.013 
+                0.158 0.009 
+                0.160 0.011 
+                0.163 0.011 
+                0.163 0.011 
+                0.160 0.015 
+                0.153 0.007 
+                0.157 0.009 
+                0.165 0.014 
+                0.129 0.008 
+                0.131 0.008 
+                0.135 0.008 
+                0.139 0.009 
+                0.129 0.006 
+                0.129 0.012 
+                0.130 0.006 
+                0.132 0.009 
+                0.129 0.009 
+                0.133 0.008 
+                0.131 0.012 
+                0.130 0.007 
+                0.126 0.009 
+                0.135 0.009 
+                0.138 0.012 
+                0.132 0.013 
+                0.136 0.010 
+                0.133 0.009 
+                0.135 0.008 
+                0.132 0.006 
+                0.131 0.007 
+                0.138 0.008 
+                0.133 0.008 
+                0.134 0.013 
+                0.133 0.012 
+                0.133 0.010 
+                0.135 0.011 
+                0.133 0.007 
+                0.135 0.013 
+                0.131 0.010 
+                0.138 0.008 
+                0.133 0.005 
+                0.130 0.009 
+                0.129 0.015 
+                0.131 0.011 
+                0.131 0.013 
+                0.129 0.008 
+                0.129 0.006 
+                0.135 0.007 
+                0.129 0.015 
+                0.131 0.008 
+                0.130 0.008 
+                0.130 0.007 
+                0.130 0.010 
+                0.128 0.009 
+                0.135 0.012 
+                0.126 0.011 
+                0.129 0.010 
+                0.132 0.010 
+                0.129 0.010 
+                0.127 0.010 
+                0.131 0.008 
+                0.130 0.011 
+                0.130 0.013 
+                0.132 0.009 
+                0.133 0.012 
+                0.134 0.009 
+                0.132 0.011 
+                0.126 0.008 
+                0.131 0.010 
+                0.129 0.015 
+                0.129 0.004 
+                0.130 0.003 
+                0.130 0.007 
+                0.132 0.008 
+                0.129 0.009 
+                0.132 0.006 
+                0.129 0.007 
+                0.129 0.012 
+                0.132 0.011 
+                0.127 0.008 
+                0.127 0.009 
+                0.129 0.013 
+                0.130 0.006 
+                0.136 0.010 
+                0.108 0.010 
+                0.103 0.007 
+                0.103 0.008 
+                0.101 0.009 
+                0.102 0.004 
+                0.104 0.006 
+                0.106 0.007 
+                0.111 0.008 
+                0.105 0.007 
+                0.101 0.005 
+                0.107 0.006 
+                0.106 0.011 
+                0.104 0.009 
+                0.105 0.010 
+                0.096 0.005 
+                0.105 0.007 
+                0.102 0.008 
+                0.107 0.016 
+                0.104 0.010 
+                0.103 0.009 
+                0.103 0.006 
+                0.103 0.009 
+                0.105 0.007 
+                0.101 0.009 
+                0.103 0.009 
+                0.119 0.008 
+                0.117 0.012 
+                0.115 0.008 
+                0.116 0.009 
+                0.115 0.014 
+                0.115 0.013 
+                0.124 0.006 
+                0.116 0.008 
+                0.121 0.006 
+                0.115 0.007 
+                0.115 0.009 
+                0.119 0.009 
+                0.112 0.010 
+                0.113 0.009 
+                0.125 0.012 
+                0.117 0.012 
+                0.122 0.007 
+                0.119 0.009 
+                0.118 0.012 
+                0.118 0.008 
+                0.120 0.010 
+                0.114 0.008 
+                0.122 0.008 
+                0.111 0.010 
+                0.113 0.010 
+                0.161 0.012 
+                0.159 0.010 
+                0.157 0.014 
+                0.159 0.010 
+                0.157 0.012 
+                0.156 0.008 
+                0.157 0.018 
+                0.161 0.020 
+                0.159 0.012 
+                0.168 0.015 
+                0.155 0.014 
+                0.154 0.009 
+                0.157 0.013 
+                0.154 0.018 
+                0.161 0.016 
+                0.157 0.007 
+                0.155 0.014 
+                0.158 0.012 
+                0.160 0.012 
+                0.160 0.021 
+                0.158 0.012 
+                0.156 0.013 
+                0.152 0.014 
+                0.152 0.015 
+                0.167 0.011 
+                0.187 0.017 
+                0.178 0.011 
+                0.187 0.009 
+                0.181 0.010 
+                0.182 0.011 
+                0.178 0.013 
+                0.188 0.011 
+                0.185 0.010 
+                0.183 0.006 
+                0.187 0.009 
+                0.180 0.014 
+                0.189 0.013 
+                0.181 0.007 
+                0.189 0.011 
+                0.191 0.016 
+                0.191 0.010 
+                0.188 0.012 
+                0.181 0.011 
+                0.187 0.013 
+                0.187 0.011 
+                0.186 0.005 
+                0.187 0.016 
+                0.191 0.007 
+                0.187 0.010 
+                0.182 0.011 
+                0.197 0.022 
+                0.197 0.007 
+                0.192 0.014 
+                0.197 0.009 
+                0.192 0.008 
+                0.191 0.009 
+                0.193 0.012 
+                0.199 0.008 
+                0.197 0.010 
+                0.194 0.012 
+                NaN NaN 
+                NaN NaN 
+                0.194 0.011 
+                0.194 0.015 
+                0.191 0.007 
+                0.197 0.008 
+                0.190 0.010 
+                0.193 0.013 
+                0.191 0.007 
+                0.193 0.012 
+                0.190 0.007 
+                0.195 0.008 
+                0.192 0.010 
+                0.198 0.016 
+                0.191 0.008 
+                0.144 0.011 
+                0.149 0.019 
+                0.144 0.012 
+                0.153 0.012 
+                0.154 0.015 
+                0.155 0.012 
+                0.144 0.017 
+                0.151 0.012 
+                0.145 0.012 
+                0.150 0.014 
+                0.142 0.012 
+                0.143 0.012 
+                0.160 0.011 
+                0.147 0.009 
+                0.150 0.014 
+                0.148 0.018 
+                0.141 0.016 
+                0.150 0.011 
+                0.151 0.013 
+                0.152 0.011 
+                0.152 0.009 
+                0.144 0.017 
+                0.148 0.010 
+                0.151 0.020 
+                0.152 0.017 
+                0.120 0.008 
+                0.118 0.006 
+                0.119 0.009 
+                0.125 0.009 
+                0.118 0.011 
+                0.113 0.007 
+                0.118 0.011 
+                0.120 0.010 
+                0.119 0.010 
+                0.115 0.009 
+                0.118 0.005 
+                0.116 0.011 
+                0.119 0.010 
+                0.118 0.007 
+                0.113 0.010 
+                0.123 0.013 
+                0.118 0.009 
+                0.116 0.008 
+                0.118 0.013 
+                0.118 0.007 
+                0.118 0.012 
+                0.117 0.006 
+                0.121 0.014 
+                0.117 0.010 
+                0.115 0.009 
+                0.115 0.010 
+                0.125 0.011 
+                0.114 0.012 
+                0.120 0.012 
+                0.114 0.007 
+                0.114 0.010 
+                0.116 0.012 
+                0.114 0.009 
+                0.116 0.007 
+                0.119 0.013 
+                0.112 0.011 
+                0.116 0.012 
+                0.115 0.010 
+                0.118 0.011 
+                0.114 0.011 
+                0.108 0.005 
+                0.117 0.011 
+                0.116 0.010 
+                0.118 0.012 
+                0.112 0.008 
+                0.120 0.008 
+                0.117 0.010 
+                0.116 0.005 
+                0.118 0.013 
+                0.120 0.010 
+                0.127 0.007 
+                0.127 0.006 
+                0.125 0.006 
+                0.130 0.010 
+                0.124 0.005 
+                0.128 0.010 
+                0.130 0.011 
+                0.135 0.006 
+                0.129 0.007 
+                0.134 0.009 
+                0.132 0.006 
+                0.126 0.010 
+                0.128 0.007 
+                0.134 0.011 
+                0.127 0.010 
+                0.136 0.009 
+                0.131 0.012 
+                0.134 0.008 
+                0.129 0.007 
+                0.133 0.012 
+                0.127 0.007 
+                0.132 0.008 
+                0.125 0.011 
+                0.128 0.009 
+                0.128 0.008 
+                0.100 0.009 
+                0.098 0.006 
+                0.096 0.014 
+                0.102 0.009 
+                0.104 0.011 
+                0.104 0.007 
+                0.104 0.011 
+                0.105 0.010 
+                0.105 0.010 
+                0.102 0.006 
+                0.099 0.012 
+                0.098 0.009 
+                0.104 0.007 
+                0.099 0.011 
+                0.098 0.009 
+                0.105 0.015 
+                0.103 0.012 
+                0.097 0.011 
+                0.107 0.011 
+                0.106 0.012 
+                0.097 0.010 
+                0.103 0.010 
+                0.095 0.007 
+                0.099 0.011 
+                0.100 0.007 
+                0.146 0.017 
+                0.140 0.010 
+                0.143 0.010 
+                0.138 0.013 
+                0.139 0.012 
+                0.135 0.010 
+                0.140 0.007 
+                0.141 0.013 
+                0.137 0.010 
+                0.143 0.010 
+                0.138 0.008 
+                0.141 0.011 
+                0.135 0.011 
+                0.141 0.011 
+                0.143 0.009 
+                0.141 0.006 
+                0.139 0.010 
+                0.139 0.012 
+                0.144 0.007 
+                0.143 0.008 
+                0.136 0.014 
+                0.137 0.013 
+                0.141 0.012 
+                0.138 0.008 
+                0.139 0.012 
+                0.122 0.015 
+                0.110 0.016 
+                0.109 0.009 
+                0.105 0.016 
+                0.134 0.015 
+                0.110 0.013 
+                0.121 0.017 
+                0.116 0.018 
+                0.109 0.011 
+                0.112 0.013 
+                0.108 0.011 
+                0.114 0.018 
+                0.102 0.011 
+                0.108 0.013 
+                0.106 0.007 
+                0.106 0.007 
+                0.124 0.011 
+                0.103 0.016 
+                0.106 0.010 
+                0.119 0.010 
+                0.103 0.007 
+                0.110 0.014 
+                0.105 0.015 
+                0.097 0.015 
+                0.096 0.010 
+                0.122 0.009 
+                0.122 0.012 
+                0.123 0.009 
+                0.123 0.009 
+                0.121 0.008 
+                0.121 0.010 
+                0.119 0.007 
+                0.121 0.011 
+                0.119 0.011 
+                0.118 0.006 
+                0.113 0.010 
+                0.117 0.007 
+                0.118 0.009 
+                0.119 0.012 
+                0.120 0.009 
+                0.124 0.010 
+                0.123 0.007 
+                0.124 0.007 
+                0.118 0.005 
+                0.113 0.008 
+                0.121 0.009 
+                0.118 0.008 
+                0.121 0.009 
+                0.121 0.009 
+                0.122 0.008 
+                0.093 0.008 
+                0.091 0.012 
+                0.090 0.011 
+                0.091 0.008 
+                0.092 0.008 
+                0.096 0.007 
+                0.097 0.006 
+                0.091 0.009 
+                0.095 0.008 
+                0.094 0.003 
+                0.096 0.009 
+                0.094 0.008 
+                0.097 0.006 
+                0.086 0.009 
+                0.093 0.009 
+                0.094 0.007 
+                0.091 0.012 
+                0.092 0.008 
+                0.094 0.006 
+                0.094 0.011 
+                0.086 0.011 
+                0.087 0.005 
+                0.091 0.007 
+                0.090 0.011 
+                0.095 0.008 
+                0.132 0.009 
+                0.131 0.010 
+                0.133 0.005 
+                0.129 0.012 
+                0.128 0.010 
+                0.130 0.008 
+                0.127 0.008 
+                0.130 0.010 
+                0.128 0.012 
+                0.130 0.012 
+                0.134 0.008 
+                0.135 0.012 
+                0.127 0.008 
+                0.138 0.007 
+                0.126 0.005 
+                0.130 0.013 
+                0.135 0.007 
+                0.128 0.014 
+                0.137 0.009 
+                0.137 0.008 
+                0.129 0.010 
+                0.129 0.009 
+                0.127 0.010 
+                0.126 0.012 
+                0.127 0.009 
+                0.117 0.008 
+                0.114 0.011 
+                0.116 0.010 
+                0.115 0.007 
+                0.114 0.013 
+                0.115 0.008 
+                0.110 0.012 
+                0.114 0.006 
+                0.115 0.007 
+                0.115 0.005 
+                0.112 0.011 
+                0.112 0.012 
+                0.110 0.009 
+                0.114 0.005 
+                0.119 0.010 
+                0.111 0.009 
+                0.111 0.011 
+                0.116 0.011 
+                0.116 0.010 
+                0.114 0.007 
+                0.116 0.007 
+                0.107 0.008 
+                0.112 0.009 
+                0.116 0.007 
+                0.114 0.009 
+                0.098 0.009 
+                0.100 0.011 
+                0.101 0.010 
+                0.099 0.010 
+                0.100 0.011 
+                0.107 0.010 
+                0.103 0.008 
+                0.099 0.008 
+                0.094 0.005 
+                0.097 0.006 
+                0.104 0.008 
+                0.107 0.007 
+                0.103 0.007 
+                0.102 0.010 
+                0.105 0.008 
+                0.103 0.010 
+                0.100 0.010 
+                0.103 0.011 
+                0.105 0.008 
+                0.111 0.008 
+                0.099 0.009 
+                0.100 0.007 
+                0.105 0.011 
+                0.103 0.013 
+                0.100 0.009 
+                0.126 0.014 
+                0.117 0.006 
+                0.119 0.008 
+                0.116 0.010 
+                0.124 0.012 
+                0.121 0.006 
+                0.124 0.008 
+                0.122 0.010 
+                0.119 0.008 
+                0.121 0.010 
+                0.124 0.009 
+                0.121 0.015 
+                0.123 0.009 
+                0.122 0.010 
+                0.124 0.009 
+                0.122 0.009 
+                0.120 0.009 
+                0.126 0.011 
+                0.128 0.012 
+                0.120 0.008 
+                0.125 0.013 
+                0.118 0.010 
+                0.117 0.007 
+                0.124 0.008 
+                0.123 0.010 
+                0.116 0.009 
+                0.120 0.010 
+                0.120 0.010 
+                0.111 0.009 
+                0.120 0.009 
+                0.121 0.009 
+                0.118 0.007 
+                0.119 0.009 
+                0.120 0.010 
+                0.112 0.007 
+                0.119 0.014 
+                0.117 0.006 
+                0.110 0.009 
+                0.121 0.009 
+                0.113 0.009 
+                0.117 0.012 
+                0.114 0.006 
+                0.119 0.008 
+                0.117 0.009 
+                0.116 0.006 
+                0.110 0.010 
+                0.113 0.011 
+                0.116 0.007 
+                0.111 0.008 
+                0.118 0.007 
+                0.095 0.008 
+                0.101 0.010 
+                0.098 0.009 
+                0.098 0.009 
+                0.100 0.011 
+                0.103 0.009 
+                0.101 0.007 
+                0.095 0.012 
+                0.099 0.008 
+                0.100 0.006 
+                0.101 0.009 
+                0.099 0.008 
+                0.095 0.005 
+                0.102 0.008 
+                0.099 0.012 
+                0.102 0.008 
+                0.098 0.010 
+                0.098 0.009 
+                0.100 0.010 
+                0.096 0.006 
+                0.105 0.007 
+                0.107 0.000 
+                0.100 0.012 
+                0.098 0.008 
+                0.097 0.006 
+                0.147 0.008 
+                0.140 0.009 
+                0.147 0.010 
+                0.145 0.013 
+                0.149 0.008 
+                0.142 0.015 
+                0.148 0.012 
+                0.143 0.013 
+                0.151 0.012 
+                0.145 0.018 
+                0.149 0.009 
+                0.143 0.010 
+                0.148 0.011 
+                0.148 0.009 
+                0.145 0.014 
+                0.145 0.006 
+                0.143 0.011 
+                0.138 0.009 
+                0.144 0.008 
+                0.145 0.012 
+                0.147 0.015 
+                0.142 0.011 
+                0.152 0.015 
+                0.147 0.009 
+                0.145 0.010 
+                0.131 0.007 
+                0.129 0.010 
+                0.128 0.007 
+                0.134 0.010 
+                0.128 0.010 
+                0.129 0.010 
+                0.130 0.014 
+                0.124 0.010 
+                0.131 0.003 
+                0.129 0.012 
+                0.129 0.007 
+                0.130 0.008 
+                0.129 0.014 
+                0.127 0.010 
+                0.127 0.010 
+                0.131 0.011 
+                0.129 0.013 
+                0.134 0.007 
+                0.133 0.009 
+                0.129 0.010 
+                0.132 0.011 
+                0.138 0.009 
+                0.135 0.011 
+                0.134 0.007 
+                0.123 0.014 
+                0.127 0.007 
+                0.128 0.005 
+                0.135 0.010 
+                0.136 0.010 
+                0.128 0.006 
+                0.137 0.010 
+                0.134 0.015 
+                0.133 0.010 
+                0.131 0.011 
+                0.141 0.009 
+                0.133 0.007 
+                0.134 0.013 
+                0.129 0.009 
+                0.126 0.010 
+                0.131 0.011 
+                0.127 0.009 
+                0.137 0.008 
+                0.132 0.011 
+                0.132 0.012 
+                0.134 0.008 
+                0.132 0.012 
+                0.134 0.011 
+                0.134 0.010 
+                0.135 0.013 
+                0.133 0.009 
+                0.121 0.011 
+                0.123 0.010 
+                0.125 0.010 
+                0.125 0.009 
+                0.126 0.012 
+                0.124 0.010 
+                0.123 0.011 
+                0.119 0.008 
+                0.126 0.010 
+                0.124 0.008 
+                0.125 0.010 
+                0.127 0.009 
+                0.118 0.008 
+                0.122 0.012 
+                0.122 0.009 
+                0.127 0.006 
+                0.120 0.006 
+                0.117 0.010 
+                0.123 0.011 
+                0.123 0.007 
+                0.121 0.011 
+                0.124 0.006 
+                0.122 0.008 
+                0.117 0.011 
+                0.123 0.011 
+                0.142 0.014 
+                0.141 0.011 
+                0.145 0.007 
+                0.141 0.009 
+                0.139 0.011 
+                0.142 0.008 
+                0.144 0.011 
+                0.144 0.010 
+                0.144 0.010 
+                0.145 0.009 
+                0.149 0.009 
+                0.141 0.009 
+                0.148 0.014 
+                0.143 0.008 
+                0.145 0.008 
+                0.150 0.009 
+                0.146 0.007 
+                0.137 0.011 
+                0.140 0.011 
+                0.147 0.014 
+                0.145 0.006 
+                0.148 0.008 
+                0.142 0.013 
+                0.144 0.008 
+                0.148 0.009 
+                0.096 0.014 
+                0.100 0.008 
+                0.101 0.007 
+                0.099 0.004 
+                0.102 0.007 
+                0.099 0.006 
+                0.098 0.007 
+                0.097 0.011 
+                0.097 0.008 
+                0.095 0.008 
+                0.097 0.008 
+                0.103 0.006 
+                0.102 0.009 
+                0.104 0.009 
+                0.099 0.007 
+                0.097 0.007 
+                0.102 0.008 
+                0.093 0.007 
+                0.101 0.013 
+                0.103 0.008 
+                0.100 0.006 
+                0.098 0.008 
+                0.102 0.005 
+                0.101 0.007 
+                0.093 0.010 
+                0.175 0.009 
+                0.177 0.012 
+                0.181 0.009 
+                0.182 0.012 
+                0.184 0.011 
+                0.184 0.010 
+                0.184 0.014 
+                0.176 0.013 
+                0.177 0.013 
+                0.185 0.012 
+                0.172 0.010 
+                0.178 0.009 
+                0.187 0.006 
+                0.179 0.012 
+                0.181 0.011 
+                0.178 0.012 
+                0.181 0.009 
+                0.174 0.009 
+                0.184 0.009 
+                0.179 0.013 
+                0.178 0.011 
+                0.185 0.013 
+                0.185 0.010 
+                0.184 0.006 
+                0.185 0.010 
+                0.168 0.012 
+                0.167 0.010 
+                0.162 0.012 
+                0.170 0.013 
+                0.170 0.011 
+                0.169 0.011 
+                0.172 0.009 
+                0.172 0.010 
+                0.165 0.008 
+                0.168 0.009 
+                0.166 0.009 
+                0.167 0.008 
+                0.172 0.007 
+                0.165 0.007 
+                0.169 0.010 
+                0.169 0.008 
+                0.169 0.007 
+                0.168 0.011 
+                0.172 0.011 
+                0.164 0.012 
+                0.173 0.006 
+                0.166 0.008 
+                0.171 0.011 
+                0.166 0.008 
+                0.177 0.012 
+                0.163 0.005 
+                0.167 0.014 
+                0.171 0.009 
+                0.172 0.011 
+                0.176 0.010 
+                0.162 0.014 
+                0.170 0.006 
+                0.166 0.008 
+                0.171 0.008 
+                0.168 0.008 
+                0.165 0.011 
+                0.172 0.008 
+                0.169 0.014 
+                0.167 0.012 
+                0.171 0.013 
+                0.170 0.012 
+                0.166 0.009 
+                0.173 0.009 
+                0.168 0.011 
+                0.167 0.009 
+                0.167 0.009 
+                0.171 0.011 
+                0.173 0.012 
+                0.169 0.011 
+                0.172 0.008 
+                0.162 0.011 
+                0.153 0.014 
+                0.158 0.007 
+                0.154 0.005 
+                0.155 0.007 
+                0.155 0.009 
+                0.155 0.011 
+                0.158 0.005 
+                0.158 0.013 
+                0.159 0.012 
+                0.147 0.013 
+                0.157 0.008 
+                0.154 0.009 
+                0.154 0.012 
+                0.149 0.013 
+                0.153 0.010 
+                0.149 0.008 
+                0.152 0.007 
+                0.151 0.005 
+                0.162 0.009 
+                0.155 0.008 
+                0.156 0.011 
+                0.153 0.012 
+                0.157 0.009 
+                0.158 0.013 
+                0.144 0.005 
+                0.141 0.009 
+                0.145 0.007 
+                0.140 0.012 
+                0.136 0.008 
+                0.144 0.009 
+                0.140 0.009 
+                0.143 0.011 
+                0.143 0.010 
+                0.143 0.004 
+                0.140 0.013 
+                0.139 0.008 
+                0.140 0.013 
+                0.137 0.007 
+                0.141 0.008 
+                0.140 0.005 
+                0.143 0.008 
+                0.137 0.008 
+                0.141 0.012 
+                0.144 0.006 
+                0.140 0.012 
+                0.145 0.012 
+                0.143 0.008 
+                0.145 0.012 
+                0.142 0.009 
+                0.242 0.016 
+                0.232 0.010 
+                0.238 0.021 
+                0.233 0.013 
+                0.242 0.015 
+                0.236 0.016 
+                0.231 0.018 
+                0.229 0.018 
+                0.229 0.020 
+                0.243 0.015 
+                0.235 0.024 
+                0.237 0.019 
+                0.237 0.015 
+                0.240 0.024 
+                0.238 0.017 
+                0.253 0.020 
+                0.229 0.015 
+                0.245 0.012 
+                0.227 0.014 
+                0.243 0.016 
+                0.229 0.016 
+                0.235 0.022 
+                0.240 0.018 
+                0.245 0.017 
+                0.238 0.013 
+                0.230 0.008 
+                0.223 0.012 
+                0.230 0.013 
+                0.230 0.012 
+                0.228 0.018 
+                0.231 0.014 
+                0.231 0.012 
+                0.233 0.011 
+                0.229 0.013 
+                0.227 0.016 
+                0.225 0.009 
+                0.223 0.008 
+                0.218 0.015 
+                0.230 0.010 
+                0.222 0.013 
+                0.230 0.017 
+                0.227 0.017 
+                0.228 0.009 
+                0.218 0.010 
+                0.231 0.006 
+                0.227 0.012 
+                0.231 0.011 
+                0.226 0.011 
+                0.234 0.014 
+                0.230 0.011 
+                0.183 0.006 
+                0.177 0.000 
+                0.189 0.008 
+                0.187 0.009 
+                0.190 0.011 
+                0.184 0.008 
+                0.186 0.018 
+                0.189 0.013 
+                0.183 0.013 
+                0.186 0.010 
+                0.184 0.011 
+                0.185 0.007 
+                0.187 0.015 
+                0.189 0.008 
+                0.187 0.012 
+                0.187 0.007 
+                0.192 0.012 
+                0.185 0.010 
+                0.188 0.017 
+                0.185 0.012 
+                0.186 0.011 
+                0.187 0.014 
+                0.191 0.014 
+                0.191 0.011 
+                0.186 0.011 
+                0.194 0.013 
+                0.194 0.015 
+                0.191 0.011 
+                0.194 0.014 
+                0.196 0.014 
+                0.189 0.013 
+                0.196 0.009 
+                0.192 0.018 
+                0.192 0.013 
+                0.194 0.018 
+                0.189 0.016 
+                0.189 0.017 
+                0.195 0.018 
+                0.191 0.019 
+                0.183 0.008 
+                0.194 0.016 
+                0.192 0.012 
+                0.187 0.015 
+                0.186 0.015 
+                0.190 0.013 
+                0.192 0.028 
+                0.190 0.016 
+                0.206 0.014 
+                0.199 0.018 
+                0.198 0.012 
+                0.166 0.013 
+                0.171 0.015 
+                0.166 0.011 
+                0.168 0.009 
+                0.166 0.008 
+                0.163 0.008 
+                0.159 0.013 
+                0.168 0.013 
+                0.162 0.012 
+                0.166 0.013 
+                0.175 0.011 
+                0.166 0.009 
+                0.161 0.010 
+                0.173 0.009 
+                0.166 0.010 
+                0.166 0.007 
+                0.167 0.007 
+                0.166 0.010 
+                0.170 0.013 
+                0.169 0.011 
+                0.169 0.011 
+                0.170 0.009 
+                0.160 0.016 
+                0.165 0.014 
+                0.160 0.009 
+                0.165 0.010 
+                0.163 0.012 
+                0.167 0.010 
+                0.161 0.011 
+                0.163 0.013 
+                0.164 0.012 
+                0.158 0.008 
+                0.163 0.008 
+                0.163 0.007 
+                0.162 0.011 
+                0.160 0.008 
+                0.164 0.010 
+                0.169 0.007 
+                0.164 0.010 
+                0.167 0.011 
+                0.165 0.008 
+                0.161 0.009 
+                0.165 0.009 
+                0.165 0.009 
+                0.162 0.007 
+                0.165 0.013 
+                0.168 0.010 
+                0.164 0.011 
+                0.165 0.011 
+                0.167 0.011 
+                0.160 0.010 
+                0.167 0.010 
+                0.162 0.007 
+                0.165 0.013 
+                0.161 0.009 
+                0.163 0.011 
+                0.161 0.011 
+                0.157 0.011 
+                0.161 0.011 
+                0.162 0.013 
+                0.159 0.010 
+                0.166 0.013 
+                0.157 0.012 
+                0.159 0.011 
+                0.162 0.012 
+                0.157 0.014 
+                0.167 0.012 
+                0.159 0.006 
+                0.155 0.007 
+                0.161 0.012 
+                0.156 0.012 
+                0.160 0.015 
+                0.161 0.010 
+                0.163 0.008 
+                0.156 0.011 
+                0.190 0.012 
+                0.185 0.009 
+                0.187 0.013 
+                0.182 0.010 
+                0.189 0.011 
+                0.183 0.007 
+                0.187 0.012 
+                0.185 0.015 
+                0.187 0.013 
+                0.194 0.010 
+                0.183 0.010 
+                0.186 0.014 
+                0.185 0.009 
+                0.192 0.008 
+                0.184 0.010 
+                0.188 0.014 
+                0.182 0.012 
+                0.190 0.008 
+                0.183 0.011 
+                0.183 0.016 
+                0.181 0.011 
+                0.181 0.012 
+                0.185 0.012 
+                0.181 0.010 
+                0.194 0.020 
+                0.131 0.008 
+                0.133 0.010 
+                0.134 0.013 
+                0.133 0.010 
+                0.128 0.011 
+                0.125 0.013 
+                0.131 0.013 
+                0.135 0.011 
+                0.137 0.012 
+                0.131 0.013 
+                0.128 0.011 
+                0.133 0.005 
+                0.132 0.009 
+                0.137 0.014 
+                0.132 0.006 
+                0.131 0.009 
+                0.129 0.013 
+                0.133 0.010 
+                0.127 0.011 
+                0.131 0.012 
+                0.131 0.010 
+                0.134 0.011 
+                0.136 0.012 
+                0.128 0.015 
+                0.134 0.011 
+                0.156 0.009 
+                0.164 0.008 
+                0.164 0.010 
+                0.164 0.013 
+                0.163 0.007 
+                0.154 0.011 
+                0.159 0.009 
+                0.156 0.013 
+                0.159 0.009 
+                0.161 0.015 
+                0.160 0.012 
+                0.158 0.011 
+                0.152 0.014 
+                0.160 0.012 
+                0.164 0.007 
+                0.160 0.009 
+                0.160 0.014 
+                0.164 0.011 
+                0.152 0.010 
+                0.152 0.014 
+                0.165 0.010 
+                0.161 0.013 
+                0.157 0.012 
+                0.157 0.010 
+                0.162 0.009 
+                0.132 0.014 
+                0.146 0.017 
+                0.130 0.015 
+                0.131 0.009 
+                0.127 0.013 
+                0.130 0.009 
+                0.141 0.011 
+                0.131 0.010 
+                0.132 0.011 
+                0.126 0.013 
+                0.130 0.014 
+                0.126 0.015 
+                0.135 0.019 
+                0.135 0.010 
+                0.130 0.006 
+                0.132 0.012 
+                0.133 0.007 
+                0.124 0.010 
+                0.124 0.014 
+                0.135 0.015 
+                0.127 0.011 
+                0.132 0.012 
+                0.128 0.013 
+                0.126 0.015 
+                0.123 0.014 
+                0.099 0.010 
+                0.100 0.012 
+                0.101 0.009 
+                0.100 0.009 
+                0.100 0.009 
+                0.101 0.008 
+                0.099 0.011 
+                0.099 0.012 
+                0.101 0.014 
+                0.099 0.008 
+                0.104 0.012 
+                0.103 0.008 
+                0.101 0.008 
+                0.096 0.011 
+                0.101 0.010 
+                0.104 0.008 
+                0.100 0.009 
+                0.092 0.008 
+                0.100 0.008 
+                0.100 0.012 
+                0.097 0.012 
+                0.102 0.006 
+                0.097 0.007 
+                0.102 0.009 
+                0.103 0.013 
+                0.143 0.015 
+                0.135 0.019 
+                0.140 0.014 
+                0.137 0.017 
+                0.148 0.013 
+                0.143 0.019 
+                0.144 0.011 
+                0.141 0.005 
+                0.148 0.013 
+                0.144 0.010 
+                0.135 0.010 
+                0.145 0.017 
+                0.149 0.008 
+                0.139 0.010 
+                0.145 0.012 
+                0.140 0.014 
+                0.145 0.013 
+                0.143 0.014 
+                0.138 0.013 
+                0.142 0.018 
+                0.149 0.015 
+                0.145 0.013 
+                0.147 0.011 
+                0.141 0.017 
+                0.143 0.014 
+                </gml:doubleOrNilReasonTupleList>
+            </gml:DataBlock>
+          </gml:rangeSet>
+          <gml:coverageFunction>
+            <gml:CoverageMappingRule>
+              <gml:ruleDefinition>Linear</gml:ruleDefinition>
+            </gml:CoverageMappingRule>
+          </gml:coverageFunction>
+          <gmlcov:rangeType>
+            <swe:DataRecord>
+              <swe:field name="DR_PT10M_avg"  xlink:href="https://opendata.fmi.fi/meta?observableProperty=observation&amp;param=DR_PT10M_avg&amp;language=eng"/>
+              <swe:field name="DRS1_PT10M_avg"  xlink:href="https://opendata.fmi.fi/meta?observableProperty=observation&amp;param=DRS1_PT10M_avg&amp;language=eng"/>
+              </swe:DataRecord>
+          </gmlcov:rangeType>
+        </gmlcov:MultiPointCoverage>
+      </om:result>
+
+    </omso:GridSeriesObservation>
+  </wfs:member>
+</wfs:FeatureCollection>

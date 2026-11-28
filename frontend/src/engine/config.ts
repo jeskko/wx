@@ -56,6 +56,7 @@ export const DEFAULT_SLIDES: SlideConf[] = [
   { id: 'traffic', enabled: true, duration: 14 },
   { id: 'sea', enabled: true, duration: 14 },
   { id: 'airquality', enabled: true, duration: 12 },
+  { id: 'radiation', enabled: true, duration: 12 },
   { id: 'aurora', enabled: true, duration: 14 },
   { id: 'auroramap', enabled: true, duration: 12 },
   { id: 'auroraglobe', enabled: true, duration: 12 },

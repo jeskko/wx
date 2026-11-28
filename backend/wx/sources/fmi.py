@@ -394,3 +394,68 @@ def airquality() -> dict:
         parameters=",".join(AQ_PARAMS),
     )
     return {"source": "fmi", "updated": iso(datetime.now(timezone.utc)), "stations": summarize_airquality(parse_multipointcoverage(xml))}
+
+
+# ---------------------------------------------------------------- external radiation (STUK)
+
+RAD_PARAM = "DR_PT10M_avg"  # ambient dose equivalent rate, 10-min mean, µSv/h
+
+
+def _median(xs: list[float]) -> float:
+    xs = sorted(xs)
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def summarize_radiation(latest: list[Series], hourly: list[Series], now: datetime | None = None) -> dict:
+    """Latest dose rate per station + its own 24 h median and max, and the network's hourly median.
+
+    Stations are matched by position (both queries report the same coordinates)."""
+    hist: dict[tuple[float, float], list[float]] = {}
+    by_hour: dict[datetime, list[float]] = {}
+    for s in hourly:
+        vals = [v for _, row in s.rows if (v := row.get(RAD_PARAM)) is not None]
+        hist[(round(s.lat, 4), round(s.lon, 4))] = vals
+        for ts, row in s.rows:
+            if (v := row.get(RAD_PARAM)) is not None:
+                by_hour.setdefault(ts, []).append(v)
+
+    stations = []
+    newest: datetime | None = None
+    for s in latest:
+        v, t = _latest(s, (RAD_PARAM,), max_age=timedelta(hours=3), now=now)
+        dr = v.get(RAD_PARAM)
+        if dr is None or t is None:
+            continue
+        newest = max(newest, t) if newest else t
+        h = hist.get((round(s.lat, 4), round(s.lon, 4))) or []
+        row = {
+            "name": s.name,
+            "lat": round(s.lat, 4),
+            "lon": round(s.lon, 4),
+            "time": iso(t),
+            "dr": round(dr, 3),
+            "med": round(_median(h), 3) if len(h) >= 6 else None,
+            "max": round(max(h + [dr]), 3),
+        }
+        if s.region and s.region != s.name:
+            row["mun"] = s.region
+        stations.append(row)
+    stations.sort(key=lambda x: -x["lat"])
+    # network median per hour, only hours most stations have reported
+    full = max((len(v) for v in by_hour.values()), default=0)
+    series = [[iso(ts), round(_median(v), 3)] for ts, v in sorted(by_hour.items()) if len(v) >= 0.8 * full]
+    return {"time": iso(newest) if newest else None, "stations": stations, "series": series}
+
+
+def radiation() -> dict:
+    now = datetime.now(timezone.utc)
+    latest = _wfs("stuk::observations::external-radiation::latest::multipointcoverage", parameters=RAD_PARAM)
+    hourly = _wfs(
+        "stuk::observations::external-radiation::multipointcoverage",
+        starttime=_fmt((now - timedelta(hours=24)).replace(minute=0)),
+        timestep="60",
+        parameters=RAD_PARAM,
+    )
+    out = summarize_radiation(parse_multipointcoverage(latest), parse_multipointcoverage(hourly), now=now)
+    return {"source": "stuk", "updated": iso(now), **out}
