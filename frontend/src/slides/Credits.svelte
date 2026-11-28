@@ -29,7 +29,7 @@
     { name: 'DMI', what: { fi: 'havainnot Tanskasta ja Färsaarilta', en: 'observations in Denmark and the Faroe Islands' }, lic: 'CC BY 4.0' },
     { name: 'Keskkonnaagentuur / Estonian Environment Agency', what: { fi: 'havainnot Virosta', en: 'observations in Estonia' }, lic: L === 'fi' ? 'avoin data' : 'open data' },
     { name: 'Veðurstofa Íslands / Icelandic Met Office', what: { fi: 'havainnot Islannista', en: 'observations in Iceland' }, lic: L === 'fi' ? 'avoin data' : 'open data' },
-    { name: 'Fintraffic / Digitraffic', what: { fi: 'ajokeli, tiesääasemat, kelikamerat, liikennetiedotteet ja talvimerenkulku', en: 'road conditions, road weather stations, weather cameras, traffic announcements and winter navigation' }, lic: 'CC BY 4.0' },
+    { name: 'Fintraffic / Digitraffic', what: { fi: 'ajokeli, tiesääasemat, kelikamerat, liikennetiedotteet, talvimerenkulku ja junaliikenne', en: 'road conditions, road weather stations, weather cameras, traffic announcements, winter navigation and trains' }, lic: 'CC BY 4.0' },
     { name: 'ECMWF', what: { fi: 'maailmankartat (Ilmatieteen laitoksen avoimen datan kautta)', en: 'world maps (via FMI open data)' }, lic: 'CC BY 4.0' },
     { name: 'MET Norway', what: { fi: 'sadetutkan lyhyt ennuste, UV-indeksin ennuste, ennusteet Suomen ulkopuolelle ja haetuille paikoille', en: 'precipitation nowcast, UV index forecast, forecasts outside Finland and for searched places' }, lic: 'CC BY 4.0' },
     { name: 'CelesTrak', what: { fi: 'avaruusasemien ratatiedot (ylilennot lasketaan SGP4-mallilla)', en: 'space station orbital elements (passes computed with SGP4)' }, lic: L === 'fi' ? 'avoin data' : 'open data' },

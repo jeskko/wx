@@ -305,6 +305,27 @@ export interface DailyFile {
   stations: DailyStation[];
 }
 
+export interface TrainsFile {
+  updated: string;
+  /** passenger trains running now, most delayed first */
+  trains: {
+    num: number;
+    type: string | null;
+    line: string | null;
+    commuter: boolean;
+    lat: number | null;
+    lon: number | null;
+    speed: number | null;
+    from: string | null;
+    to: string | null;
+    toTime: string | null;
+    /** minutes at the last station passed */
+    delay: number | null;
+    at: string | null;
+    cause: string | null;
+  }[];
+}
+
 export interface WinterNavFile {
   updated: string;
   /** ports with an assistance restriction or suspension in force now */

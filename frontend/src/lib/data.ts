@@ -7,7 +7,7 @@ import type { Place } from './types';
 import type { PassesFile } from './types';
 import type { TrafficFile } from './traffic';
 import type { ElectionsFile } from './flagdays';
-import type { CamsFile, CapitalsFile, AirQualityFile, RadiationFile, DailyFile, LakesFile, SoundingFile, WinterNavFile, UvFcFile, UvObsFile, AuroraFile, AviationFile, ForecastFile, LightningFile, ObsFile, PlacesFile, SeaFile, WarningsFile } from './types';
+import type { CamsFile, CapitalsFile, AirQualityFile, RadiationFile, DailyFile, LakesFile, SoundingFile, TrainsFile, WinterNavFile, UvFcFile, UvObsFile, AuroraFile, AviationFile, ForecastFile, LightningFile, ObsFile, PlacesFile, SeaFile, WarningsFile } from './types';
 import type { NowcastFile } from './nowcast';
 import type { GridFile } from '../map/grid';
 import type { FieldsIndex, TropoIndex, WorldIndex } from '../map/raster';
@@ -104,6 +104,7 @@ export const api = {
   passes: () => load<PassesFile>('sky/passes.json', 3600),
   airquality: () => load<AirQualityFile>('airquality/fi.json', 900),
   radiation: () => load<RadiationFile>('radiation/fi.json', 600),
+  trains: () => load<TrainsFile>('rail/trains.json', 240),
   winterNav: () => load<WinterNavFile>('marine/winter.json', 600),
   sounding: () => load<SoundingFile>('sounding/fi.json', 1800),
   lakes: () => load<LakesFile>('lakes/fi.json', 3600),

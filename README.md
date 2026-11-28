@@ -49,6 +49,7 @@ Once per loop:
 | `windmap` | Wind particles (50 km HARMONIE grid) |
 | `roadmap` | Digitraffic driving conditions per road section, now → +12 h |
 | `traffic` | Liikennetiedotteet / Traffic Announcements: active Digitraffic announcements (accidents, closures, congestion …) on a map + list; recent accidents and closures also run in the ticker. The feed is Finnish only; English uses our own translations of the fixed feature vocabulary |
+| `trains` | Junaliikenne / Trains: passenger trains running now on a map coloured by delay, share on time, the late long-distance and commuter trains (Digitraffic Rail); skipped when fewer than 10 trains run (at night) |
 | `sea` | Merisää / Sea Conditions: coastal winds, wave buoys, sea level now and its 48 h forecast maximum, water temperature |
 | `lakes` | Järvet ja joet / Lakes and Rivers: SYKE's surface water temperatures (last 4 days) and ice thickness measurements (last 3 weeks) on a map and in lists; a reading above 4 °C next to measured ice is dropped as a logger out of the water |
 | `winternav` | Talvimerenkulku / Winter Navigation: ports where icebreaker assistance is restricted (minimum ice class and deadweight) coloured by ice class, port closures, the icebreakers' dirways, the Finnish and Swedish state icebreakers (AIS) and their current activity; skipped outside the ice season |
@@ -170,6 +171,7 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | lakes | 3 h | `lakes/fi.json`: SYKE hydrology OData (CC BY 4.0): latest surface water temperature per site (7 days) and the latest ice measurement per site (21 days: total and clear ice, snow on the ice, weak ice) |
 | sounding | 60 min | `sounding/fi.json`: FMI radiosonde soundings of the last 26 h, latest per station, thinned to 10 hPa levels, with T850/700/500, 0 °C crossings, inversions (≥ 1 °C, below 5 km) and moist layers (T − Td ≤ 2 °C, ≥ 200 m). FMI's open data has positions, pressure and wind only for the first 35 minutes (7–12 km); the later rows without height are ignored |
 | winternav | 15 min | `marine/winter.json`: Digitraffic Marine winter navigation (restrictions and suspensions in force now — the API keeps old ones, so the time filter matters — icebreaker activities, dirways) + AIS positions of the state icebreakers by MMSI; empty outside the ice season |
+| trains | 5 min | `rail/trains.json`: Digitraffic Rail GraphQL `currentlyRunningTrains` (long-distance + commuter): position, origin, destination, delay at the last station passed |
 | uv | 20 min | `uv/obs.json`: FMI UV index (`UVB_U`) at its UV stations today, 10-min slots from local midnight, latest value and the day's max |
 | uvfc | 3 h | `uv/fc.json`: MET Norway clear-sky UV index (locationforecast `complete`), hourly for ~2.5 days, per Finnish place and UV station; today's earlier hours are kept from the previous run |
 | radiation | 20 min | `radiation/fi.json`: STUK (via FMI open data, CC BY 4.0) latest 10-min dose rate per station, its 24 h median and max from hourly values, and the network's hourly median |

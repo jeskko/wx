@@ -48,6 +48,7 @@ import { loadWorldGrid } from '../map/raster';
 import { laea } from '../map/laea';
 import AirQuality, { type AirQualityData, type AqRow } from '../slides/AirQuality.svelte';
 import Radiation, { type RadiationData, type RadRow } from '../slides/Radiation.svelte';
+import Trains, { type TrainsData } from '../slides/Trains.svelte';
 import WinterNav, { type WinterNavData } from '../slides/WinterNav.svelte';
 import SoundingSlide, { type SoundingData } from '../slides/Sounding.svelte';
 import Lakes, { type LakesData } from '../slides/Lakes.svelte';
@@ -938,6 +939,19 @@ function dailyRows<T>(
   return rows;
 }
 
+const trainsSlide: SlideDef<TrainsData> = {
+  id: 'trains',
+  title: 'slide.trains',
+  scope: 'global',
+  component: Trains,
+  async prepare({ now }) {
+    const [base, f] = await Promise.all([loadBasemap('fi'), soft(api.trains())]);
+    // fresh and enough traffic to be worth a slide (not at night)
+    if (!f || now.getTime() - Date.parse(f.updated) > 30 * 60_000 || f.trains.length < 10) return null;
+    return { base, file: f };
+  },
+};
+
 const winterNavSlide: SlideDef<WinterNavData> = {
   id: 'winternav',
   title: 'slide.winternav',
@@ -1128,7 +1142,7 @@ const capital: SlideDef<CapitalData> = {
 };
 
 export const SLIDES: Record<string, SlideDef<any>> = Object.fromEntries(
-  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, yesterdaySlide, snowSlide, lakesSlide, soundingSlide, winterNavSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
+  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, yesterdaySlide, snowSlide, lakesSlide, soundingSlide, winterNavSlide, trainsSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
     (s) => [s.id, s],
   ),
 );
