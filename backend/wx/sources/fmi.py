@@ -578,10 +578,11 @@ DAILY_PARAMS = ["tday", "tmin", "tmax", "rrday", "snow"]
 
 
 def summarize_daily(series: list[Series]) -> dict:
-    """Yesterday's temperatures and precipitation (the latest date with tmax values) and the
+    """Yesterday's temperatures and precipitation (the latest date with daily means: FMI publishes
+    tmin/tmax as soon as their 18-18 UTC period ends, the mean and precipitation only later) and the
     latest morning snow depth per station. FMI's daily convention is kept: rr/snow -1 = none,
     0 = trace / patchy snow."""
-    temp_dates = sorted({t for s in series for t, r in s.rows if r.get("tmax") is not None})
+    temp_dates = sorted({t for s in series for t, r in s.rows if r.get("tday") is not None})
     snow_dates = sorted({t for s in series for t, r in s.rows if r.get("snow") is not None})
     day = temp_dates[-1] if temp_dates else None
     sday = snow_dates[-1] if snow_dates else None

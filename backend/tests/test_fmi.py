@@ -129,3 +129,17 @@ def test_daily(fixture_bytes):
     assert (k["tmin"], k["tmax"], k["rr"], k["snow"]) == (-4.1, -2.4, -1.0, -1)
     assert len(d["stations"]) > 150
     assert any(s["snow"] and s["snow"] > 0 for s in d["stations"])
+
+
+def test_daily_skips_a_day_with_only_tmin_tmax():
+    from datetime import datetime, timezone
+
+    from wx.sources.fmi_xml import Series
+
+    d27, d28 = datetime(2026, 11, 27, tzinfo=timezone.utc), datetime(2026, 11, 28, tzinfo=timezone.utc)
+    s = Series(lat=60.2, lon=24.9, name="X")
+    s.rows = [(d27, {"tday": -3.5, "tmin": -4.1, "tmax": -2.4, "rrday": -1.0, "snow": -1.0}),
+              (d28, {"tday": None, "tmin": -6.0, "tmax": -3.0, "rrday": None, "snow": 2.0})]
+    d = fmi.summarize_daily([s])
+    assert d["date"] == "2026-11-27" and d["snowDate"] == "2026-11-28"
+    assert d["stations"][0]["tmax"] == -2.4 and d["stations"][0]["snow"] == 2
