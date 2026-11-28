@@ -95,3 +95,16 @@ def test_parse_scales():
     assert s["yesterday"]["r"] == 1 and s["now"]["g"] == 2
     assert s["forecast"][0] == {"date": "2026-11-07", "r": None, "s": None, "g": 1, "rMinor": 35, "rMajor": 10, "sProb": 5}
     assert s["forecast"][2]["g"] is None
+
+
+def test_nmdb_oulu(fixture_bytes):
+    from wx.sources import space
+
+    r = space.parse_nmdb(fixture_bytes("nmdb_oulu.txt").decode())
+    assert r["station"] == "OULU" and r["step"] == 60
+    assert len(r["cps"]) == 168
+    assert r["start"] == "2026-11-21T17:00:00Z"  # 7 days ending at the last value (16 UTC)
+    assert r["cps"][-1] == 103.02
+    assert 90 < r["base"] < 115
+    assert sum(v is not None for v in r["cps"]) > 150
+    assert space.parse_nmdb("<html>no data</html>") is None

@@ -64,6 +64,8 @@ export interface SpaceFile {
   flares: Flare[] | null;
   protons: SpaceSeries | null;
   scales: { yesterday: ScaleDay; now: ScaleDay; forecast: ScaleDay[] } | null;
+  /** Oulu neutron monitor (NMDB): hourly counts/s for 7 days from `start`, baseline = 30-day median */
+  neutron?: { station: string; start: string; step: number; base: number; cps: (number | null)[] } | null;
 }
 
 /** GOES 0.1–0.8 nm peak flux (log10 W/m²) -> flare class, e.g. -4.62 -> "M2.4". */

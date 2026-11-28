@@ -16,7 +16,8 @@ Output layout (all JSON, relative to DATA_DIR):
   fields/fi/index.json   24 h of HARMONIE cloud/precip/temperature at 5 km as hourly RGB PNGs
   tropo/nordic/index.json 48 h VHF/UHF tropo (ducting) index from HARMONIE model levels, 3-hourly PNGs
   space.json             the Sun (active regions on SDO images space/hmi.jpg + space/aia193.jpg), sunspot
-                         number, solar cycle, GOES X-rays/flares/protons, NOAA R/S/G scales
+                         number, solar cycle, GOES X-rays/flares/protons, NOAA R/S/G scales, Oulu neutron
+                         monitor (NMDB)
   hf.json                24 h HF band conditions (VOACAP) from central Finland to world regions + D-RAP
   world/index.json       ECMWF temperature/precip/wind rasters per world view (world/<view>/<time>.png)
   world/capitals.json    capitals: latest METAR + 3-day MET Norway forecast
@@ -219,7 +220,8 @@ def job_space() -> dict:
         return space.flares(net.get_json(f"{space.SWPC}/json/goes/primary/xray-flares-7-day.json"), now)
 
     for key, fn in (("sun", sun), ("ssn", space.daily_ssn), ("f107", space.f107), ("cycle", space.cycle), ("probabilities", space.probabilities),
-                    ("xray", space.xray), ("flares", flares), ("protons", space.protons), ("scales", space.scales)):
+                    ("xray", space.xray), ("flares", flares), ("protons", space.protons), ("scales", space.scales),
+                    ("neutron", space.neutron)):
         try:
             out[key] = fn()
         except Exception as e:

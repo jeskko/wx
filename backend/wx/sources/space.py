@@ -6,6 +6,7 @@ Sources: NASA SDO quick-look images (free to use with credit), NOAA SWPC JSON (p
 
 import io
 import math
+import re
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
@@ -369,3 +370,49 @@ def parse_scales(d: dict) -> dict:
 
 def scales() -> dict:
     return parse_scales(net.get_json(f"{SWPC}/products/noaa-scales.json"))
+
+
+# ---------------------------------------------------------------- Oulu neutron monitor (NMDB)
+
+NMDB = "https://www.nmdb.eu/nest/draw_graph.php"
+_NM_ROW = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d);\s*([-0-9.]+)\s*$", re.M)
+
+
+def parse_nmdb(text: str, keep_h: int = 7 * 24) -> dict | None:
+    """Hourly counts/s from NEST's ascii export (inside an HTML page; timestamps are interval starts, UTC).
+
+    Returns the last `keep_h` hours on a regular grid and the median of the whole period as the
+    baseline, so the slide can show the deviation in per cent (how Forbush decreases are quoted)."""
+    pts = [(datetime.strptime(t, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc), float(v)) for t, v in _NM_ROW.findall(text)]
+    pts = [(t, v) for t, v in pts if v > 0]
+    if len(pts) < 48:
+        return None
+    vals = sorted(v for _, v in pts)
+    base = vals[len(vals) // 2]
+    end = pts[-1][0]
+    start = end - timedelta(hours=keep_h - 1)
+    grid: list[float | None] = [None] * keep_h
+    for t, v in pts:
+        i = int((t - start).total_seconds() // 3600)
+        if 0 <= i < keep_h:
+            grid[i] = round(v, 2)
+    return {"station": "OULU", "start": start.strftime("%Y-%m-%dT%H:%M:%SZ"), "step": 60, "base": round(base, 2), "cps": grid}
+
+
+def neutron() -> dict | None:
+    text = net.get(
+        NMDB,
+        {
+            "formchk": "1",
+            "stations[]": "OULU",
+            "output": "ascii",
+            "tabchoice": "revori",
+            "dtype": "corr_for_efficiency",
+            "date_choice": "last",
+            "last_days": "30",
+            "last_label": "days_label",
+            "tresolution": "60",
+            "yunits": "0",
+        },
+    ).text
+    return parse_nmdb(text)

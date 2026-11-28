@@ -129,6 +129,14 @@ const spaceWeather: PageDef = {
       L.text(18, 3, `-24 h`, C.Cyan);
       L.right(18, 39, hm(e.lang, now, TZ), C.Cyan);
     }
+    // Oulu neutron monitor: latest hour vs the 30-day median
+    const nm = f.neutron;
+    const nmLast = nm ? [...nm.cps].reverse().find((v) => v != null) : null;
+    if (nm && nmLast != null && nm.base) {
+      const pc = (nmLast / nm.base - 1) * 100;
+      L.text(19, 1, fi(e) ? 'Kosminen säteily, Oulu' : 'Cosmic rays, Oulu', C.Cyan);
+      L.right(19, 39, `${pc >= 0 ? '+' : '-'}${dec(e.lang, Math.abs(pc), 1)} %`, pc <= -3 ? C.Yellow : C.White);
+    }
     const p = f.probabilities;
     if (p) {
       L.text(20, 1, fi(e) ? 'Purkaustodennäköisyys' : 'Flare probability', C.Cyan);
@@ -138,7 +146,7 @@ const spaceWeather: PageDef = {
     const ssn = f.ssn?.ssn;
     if (ssn != null) L.text(21, 26, `${fi(e) ? 'Auringonp.' : 'Sunspots'} ${ssn}`, C.White);
     if (f.f107) L.text(22, 26, `F10.7 ${Math.round(f.f107.flux)}`, C.White);
-    footer(L, 'NOAA SWPC', [fi(e) ? 'Avaruus' : 'Space', 600]);
+    footer(L, nm ? 'NOAA SWPC, NMDB' : 'NOAA SWPC', [fi(e) ? 'Avaruus' : 'Space', 600]);
     return [L];
   },
 };

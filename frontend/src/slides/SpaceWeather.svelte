@@ -32,7 +32,7 @@
 
   // X-ray chart: log10 flux −8 (A) … −3 (X10)
   const W = 760;
-  const H = 230;
+  const H = 160;
   const LO = -8.2;
   const HI = -3.3;
   const t1 = $derived(ctx.now.getTime());
@@ -74,6 +74,42 @@
   });
   const latest = $derived((data.file.flares ?? []).slice(0, 4));
   const pfu = $derived(pr ? Math.pow(10, pr.v) : null);
+
+  // Oulu neutron monitor: 7 days as % from the 30-day median (Forbush decreases are a few % down,
+  // ground level enhancements jump up); at least ±3 % tall so quiet days stay flat
+  const NH = 62;
+  const nm = $derived.by(() => {
+    const n = data.file.neutron;
+    if (!n || !n.base) return null;
+    const s = Date.parse(n.start);
+    const pts = n.cps.map((v, i) => (v == null ? null : { t: s + i * n.step * 60_000, p: (v / n.base - 1) * 100 }));
+    const ok = pts.filter((p): p is { t: number; p: number } => !!p);
+    if (ok.length < 24) return null;
+    const a = s,
+      b = s + (n.cps.length - 1) * n.step * 60_000;
+    const span = Math.max(3, ...ok.map((p) => Math.abs(p.p)) ) * 1.1;
+    const x = (t: number) => ((t - a) / (b - a)) * W;
+    const y = (p: number) => NH / 2 - (p / span) * (NH / 2);
+    let d = '';
+    let pen = false;
+    for (const p of pts) {
+      if (!p) {
+        pen = false;
+        continue;
+      }
+      d += `${pen ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.p).toFixed(1)}`;
+      pen = true;
+    }
+    // local midnights for day ticks
+    const days: { x: number; label: string }[] = [];
+    for (let t = a; t <= b; t += 3600_000) {
+      if (new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: tz }).format(t) === '00')
+        days.push({ x: x(t), label: weekday(L, new Date(t + 12 * 3600_000), tz) });
+    }
+    const last = ok[ok.length - 1];
+    return { d, days, now: last.p, y0: y(0), span };
+  });
+  const signed = (v: number) => `${v > 0.05 ? '+' : v < -0.05 ? '−' : '±'}${num(L, Math.abs(v), 1)}${L === 'fi' ? ' %' : '%'}`;
 </script>
 
 <div class="sw">
@@ -137,6 +173,22 @@
           <text x={Math.min(W - 40, m.x + 7)} y={Math.max(16, m.y - 8)} class="fl" style:fill={FLARE_COLOR[m.cls[0]]}>{m.cls}</text>
         {/each}
       </svg>
+      {#if nm}
+        <div class="ctitle nmt">
+          <span>{L === 'fi' ? 'Kosminen säteily, Oulun neutronimonitori, 7 vrk' : 'Cosmic rays, Oulu neutron monitor, 7 days'}</span>
+          <span class="nmnow">{L === 'fi' ? 'nyt' : 'now'} {signed(nm.now)}</span>
+        </div>
+        <svg class="nm" viewBox={`0 0 ${W + 34} ${NH + 4}`}>
+          <line x1="0" x2={W} y1={nm.y0} y2={nm.y0} class="grid" />
+          {#each nm.days as dd (dd.x)}
+            <line x1={dd.x} x2={dd.x} y1="0" y2={NH} class="grid v" />
+            <text x={dd.x + 3} y="14" class="gl">{dd.label}</text>
+          {/each}
+          <text x={W + 6} y="14" class="gl">+{num(L, nm.span, 0)}</text>
+          <text x={W + 6} y={NH} class="gl">−{num(L, nm.span, 0)}</text>
+          <path d={nm.d} class="nmline" />
+        </svg>
+      {/if}
     </div>
     <div class="panel flares">
       <div class="lbl">{L === 'fi' ? 'Purkauksia 24 h' : 'Flares in 24 h'}</div>
@@ -161,6 +213,11 @@
         {L === 'fi'
           ? 'M- ja X-purkaukset voivat katkaista HF-yhteydet päiväpuolella. NOAA SWPC, GOES.'
           : 'M and X flares can black out HF on the dayside. NOAA SWPC, GOES.'}
+        {#if nm}
+          {L === 'fi'
+            ? 'Neutronit: % 30 vrk mediaanista, alustava. NMDB, Oulu / SGO.'
+            : 'Neutrons: % from 30-day median, preliminary. NMDB, Oulu / SGO.'}
+        {/if}
       </p>
     </div>
   </div>
@@ -278,6 +335,22 @@
   .cl {
     font-size: 18px;
     font-weight: 700;
+  }
+  .nmt {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+  .nmnow {
+    color: var(--c-value);
+  }
+  .chart svg.nm {
+    flex: none;
+    height: 66px;
+  }
+  .nmline {
+    fill: none;
+    stroke: #7fd4ff;
+    stroke-width: 2;
   }
   .flux {
     fill: none;

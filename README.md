@@ -2,7 +2,7 @@
 
 A cable-TV style weather info-screen built only on open data (FMI, Fintraffic, MET Norway,
 SMHI, DMI, the Estonian and Icelandic weather services, ECMWF and STUK via FMI, aviationweather.gov,
-NOAA SWPC, NASA SDO, GeoNames, Natural Earth). An auto-advancing loop of
+NOAA SWPC, NASA SDO, NMDB (Oulu neutron monitor), GeoNames, Natural Earth). An auto-advancing loop of
 slides with background music, in Finnish and English, with a retro and a modern theme and a
 Teksti-TV (teletext) mode.
 Finland first, with Nordic, continental and world-capital views.
@@ -54,7 +54,7 @@ Once per loop:
 | `auroramap` | OVATION auroral oval over the Nordics |
 | `auroraglobe` | Revontulet maapallolla / Aurora Worldwide: both auroral ovals on polar maps with the night side shaded, Kp now and in 24 h |
 | `sun` | Aurinko / The Sun Today: SDO image (visible light, then extreme UV half-way) with NOAA's numbered active regions placed on the detected sunspot groups and coloured by M-flare chance; sunspot number, F10.7, flare chances, region table and the solar cycle since 2008 with SWPC's prediction |
-| `spaceweather` | Avaruussää / Space Weather: NOAA R/S/G scales now and forecast for 3 days, GOES X-ray flux for 24 h with flares marked, flare counts, biggest flare of the week, proton flux |
+| `spaceweather` | Avaruussää / Space Weather: NOAA R/S/G scales now and forecast for 3 days, GOES X-ray flux for 24 h with flares marked, flare counts, biggest flare of the week, proton flux; Oulu neutron monitor (NMDB) for 7 days as % from its 30-day median (Forbush decreases, ground level enhancements) |
 | `aviation`, `taf` | METAR and TAF for the configured airports (scroll when long); optionally decoded into plain Finnish/English (wind in m/s, cloud heights in metres, times in the airport's local time) |
 | `almanac` | Moon phase + sunrise/sunset/day length for chosen cities (handles polar night and midnight sun); flag days, holidays and other special days of the next two weeks |
 | `sky` | Taivaalla tänä yönä / Tonight's Sky: naked-eye planets, Moon, bright stars and constellations over central Finland; meteor showers; visible ISS / Tiangong passes for the first configured Finnish place (tracks drawn on the chart; else the next visible pass) |
@@ -151,7 +151,7 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | warnings | 10 min | `warnings/fi.json`: FMI CAP warnings, fi/sv/en text, polygons |
 | aviation | 10 min | `aviation.json`: METAR and TAF |
 | aurora | 15 min | `aurora.json`: Kp observed and forecast, OVATION Nordic grid, solar wind, FI magnetometers; `aurora/ovation.png`: OVATION for both polar caps (8-bit, 360 × 92) |
-| space | 15 min | `space.json` + `space/hmi.jpg`, `space/aia193.jpg`: SDO quick-look images recentred to a common geometry (disk radius 0.4 × 720 px), sunspot groups detected on the HMI continuum and matched to NOAA's active regions (their positions are valid ~00 UT the day after `observed_date`; rotated to image time), daily SWPC sunspot number, F10.7, monthly solar cycle + prediction, flare probabilities, 24 h of GOES X-rays and ≥10 MeV protons (5-min max, log10), C+ flares of the week, NOAA scales |
+| space | 15 min | `space.json` + `space/hmi.jpg`, `space/aia193.jpg`: SDO quick-look images recentred to a common geometry (disk radius 0.4 × 720 px), sunspot groups detected on the HMI continuum and matched to NOAA's active regions (their positions are valid ~00 UT the day after `observed_date`; rotated to image time), daily SWPC sunspot number, F10.7, monthly solar cycle + prediction, flare probabilities, 24 h of GOES X-rays and ≥10 MeV protons (5-min max, log10), C+ flares of the week, NOAA scales; Oulu neutron monitor hourly counts for 7 days + 30-day median from NMDB (NEST ascii export; free for non-commercial use, acknowledgement on the credits slide) |
 | forecast | 60 min | `fc/<place>.json`: hourly and daily (FMI edited forecast; MET Norway outside FMI's area) |
 | radar | 5 min | `radar/fi/index.json` + PNG frames: last hour of FMI radar in EPSG:3067, recoloured; fetched at the native 500 m, saved at 2 km nationally + 250 km windows at 500 m per Finnish place in `radar/local/<place>/` |
 | roads | 15 min | `roads/fi.json`: Digitraffic road condition forecast per road section (projected paths) + road weather stations |
