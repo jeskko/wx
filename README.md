@@ -46,7 +46,7 @@ Once per loop:
 | `windmap` | Wind particles (50 km HARMONIE grid) |
 | `roadmap` | Digitraffic driving conditions per road section, now → +12 h |
 | `traffic` | Liikennetiedotteet / Traffic Announcements: active Digitraffic announcements (accidents, closures, congestion …) on a map + list; recent accidents and closures also run in the ticker. The feed is Finnish only; English uses our own translations of the fixed feature vocabulary |
-| `sea` | Merisää / Sea Conditions: coastal winds, wave buoys, sea level and water temperature |
+| `sea` | Merisää / Sea Conditions: coastal winds, wave buoys, sea level now and its 48 h forecast maximum, water temperature |
 | `airquality` | FMI air quality index on a map + table |
 | `uv` | UV-indeksi / UV Index: MET Norway's clear-sky UV index per place (daily max today, tomorrow and the day after when the forecast covers its midday; hours at index 3+ today) and FMI's measured UV index today at its UV stations against the clear-sky curve; WHO colours. Skipped while every value rounds to 0 (roughly October to February) |
 | `radiation` | Säteilytilanne / Radiation: STUK's external dose rate network (~250 stations) on a map, nearest station to each place with its 24 h max, network median for 24 h; a ring marks a station more than 0.1 µSv/h above its own 24 h median |
@@ -158,7 +158,7 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | traffic | 5 min | `roads/messages.json`: active Digitraffic traffic announcements (title, features, location, kind: accident / closed / lane / other), accidents and the last 24 h first |
 | cams | 15 min | `cams/fi/index.json` + `cams/fi/<preset>.jpg`: up to 3 Digitraffic road weather cameras within 30 km of each Finnish place, 640 px; each run refreshes the oldest image per place |
 | nowcast | 10 min | `nowcast/<place>.json`: MET Norway radar nowcast, 5-min precipitation rate for ~90 min (Nordic coverage) |
-| sea | 30 min | `sea/fi.json`: FMI wave buoys (Hs, direction, water temp) + mareographs (sea level vs. theoretical mean, trend) |
+| sea | 30 min | `sea/fi.json`: FMI wave buoys (Hs, direction, water temp) + mareographs (sea level vs. theoretical mean, trend, FMI's 48 h sea level forecast with its max/min) |
 | lightning | 5 min | `lightning/fi.json`: FMI lightning strikes of the last hour |
 | airquality | 30 min | `airquality/fi.json`: FMI hourly air quality index + PM2.5/PM10/NO2/O3 per station |
 | uv | 20 min | `uv/obs.json`: FMI UV index (`UVB_U`) at its UV stations today, 10-min slots from local midnight, latest value and the day's max |

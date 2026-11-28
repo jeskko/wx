@@ -24,7 +24,7 @@
   import MapView from '../map/MapView.svelte';
   import WindDir from '../components/WindDir.svelte';
   import { pixel, type Extent } from '../map/proj';
-  import { num, temp, time } from '../lib/format';
+  import { num, temp, time, weekday } from '../lib/format';
   import type { SlideProps } from '../engine/types';
 
   let { ctx, data }: SlideProps<SeaData> = $props();
@@ -87,6 +87,7 @@
   const trendArrow = (v: number | null) => (v == null ? '' : v >= 3 ? '▲' : v <= -3 ? '▼' : '►');
   const levelColor = (v: number) => (v >= 60 ? '#ff9a1e' : v >= 30 ? '#ffe14a' : v <= -40 ? '#7fc4ff' : 'var(--c-value)');
 
+  const hasFc = $derived(data.sea.levels.some((s) => s.fc));
   const newest = $derived(
     [...data.sea.waves, ...data.sea.levels]
       .map((x) => x.time)
@@ -163,12 +164,22 @@
       <section>
         <h3>{L === 'fi' ? 'Vedenkorkeus' : 'Sea level'} <small>cm</small></h3>
         <table>
+          {#if hasFc}
+            <thead>
+              <tr><th></th><th>{L === 'fi' ? 'nyt' : 'now'}</th><th></th><th>{L === 'fi' ? 'max 48 h' : '48 h max'}</th><th>{L === 'fi' ? 'vesi' : 'water'}</th></tr>
+            </thead>
+          {/if}
           <tbody>
             {#each data.sea.levels as s (s.name)}
               <tr>
                 <td class="name">{levelName(s.name)}</td>
                 <td class="n" style:color={levelColor(s.level)}>{signed(s.level)}</td>
                 <td class="tr">{trendArrow(s.trend)}</td>
+                {#if hasFc}
+                  <td class="n fc">
+                    {#if s.fc}<span style:color={levelColor(s.fc.max.cm)}>{signed(s.fc.max.cm)}</span> <small>{weekday(L, s.fc.max.time, 'Europe/Helsinki')}</small>{:else}–{/if}
+                  </td>
+                {/if}
                 <td class="n">{temp(s.tw)}</td>
               </tr>
             {/each}
@@ -177,7 +188,7 @@
       </section>
     </div>
     <p class="note">
-      {L === 'fi' ? 'Vedenkorkeus teoreettiseen keskiveteen nähden' : 'Sea level relative to the theoretical mean'} ·
+      {L === 'fi' ? 'Vedenkorkeus teoreettiseen keskiveteen nähden, ennuste 48 h' : 'Sea level relative to the theoretical mean, 48 h forecast'} ·
       {time(L, newest, 'Europe/Helsinki')} · {L === 'fi' ? 'Ilmatieteen laitos' : 'Finnish Meteorological Institute'}
     </p>
   </div>
@@ -274,6 +285,10 @@
   td {
     padding: 0 4px;
     white-space: nowrap;
+  }
+  td.fc small {
+    font-size: 15px;
+    color: var(--c-label);
   }
   .name {
     color: var(--c-value);

@@ -224,7 +224,18 @@ export interface PassesFile {
 export interface SeaFile {
   updated: string;
   waves: { name: string; lat: number; lon: number; time: string; hs: number | null; dir: number | null; period: number | null; tw: number | null }[];
-  levels: { name: string; lat: number; lon: number; time: string; level: number; trend: number | null; tw: number | null }[];
+  levels: {
+    id?: string | null;
+    name: string;
+    lat: number;
+    lon: number;
+    time: string;
+    level: number;
+    trend: number | null;
+    tw: number | null;
+    /** FMI sea level forecast, hourly cm vs. the theoretical mean */
+    fc?: { start: string; cm: number[]; max: { cm: number; time: string }; min: { cm: number; time: string } };
+  }[];
 }
 
 /** strikes: [lat, lon, epoch seconds, cloud flash (1) / ground stroke (0), peak kA] */

@@ -110,3 +110,12 @@ def test_uv_midsummer(fixture_bytes):
     assert 4 < k["max"] < 9 and k["maxTime"] > "2026-06-21T08"
     assert by["Sodankylä Tähtelä"]["max"] < k["max"]
     assert [s["lat"] for s in st] == sorted(s["lat"] for s in st)
+
+
+def test_sealevel_forecast(fixture_bytes):
+    fc = fmi.summarize_sealevel_fc(parse_multipointcoverage(fixture_bytes("fmi_sealevel_fc.xml")))
+    assert len(fc) == 2
+    f = next(iter(fc.values()))
+    assert len(f["cm"]) >= 24
+    assert f["min"]["cm"] <= f["cm"][0] <= f["max"]["cm"]
+    assert all(isinstance(v, int) for v in f["cm"])

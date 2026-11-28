@@ -294,6 +294,7 @@ def summarize_levels(series: list[Series], now: datetime | None = None) -> list[
                 break
         out.append(
             {
+                "id": s.fmisid,
                 "name": s.name,
                 "lat": round(s.lat, 4),
                 "lon": round(s.lon, 4),
@@ -319,7 +320,44 @@ def sea() -> dict:
             _wfs("fmi::observations::mareograph::multipointcoverage", bbox="17,58,32,67", starttime=start, parameters=",".join(LEVEL_PARAMS))
         )
     )
+    try:
+        add_sealevel_forecast(levels)
+    except Exception as e:  # observations are still worth publishing
+        log.warning("sea level forecast failed: %s", e)
     return {"source": "fmi", "updated": iso(datetime.now(timezone.utc)), "waves": waves, "levels": levels}
+
+
+def summarize_sealevel_fc(series: list[Series]) -> dict[tuple[float, float], dict]:
+    """FMI's sea level forecast per point: hourly cm vs. the theoretical mean (same reference as WATLEV/10),
+    plus the highest and lowest value with their times."""
+    out = {}
+    for s in series:
+        pts = [(t, row["SeaLevel"]) for t, row in s.rows if row.get("SeaLevel") is not None]
+        if len(pts) < 6:
+            continue
+        hi = max(pts, key=lambda p: p[1])
+        lo = min(pts, key=lambda p: p[1])
+        out[(round(s.lat, 2), round(s.lon, 2))] = {
+            "start": iso(pts[0][0]),
+            "cm": [round(v) for _, v in pts],
+            "max": {"cm": round(hi[1]), "time": iso(hi[0])},
+            "min": {"cm": round(lo[1]), "time": iso(lo[0])},
+        }
+    return out
+
+
+def add_sealevel_forecast(levels: list[dict]) -> None:
+    ids = [lv["id"] for lv in levels if lv.get("id")]
+    if not ids:
+        return
+    xml = net.get_bytes(WFS, [("service", "WFS"), ("version", "2.0.0"), ("request", "getFeature"),
+                              ("storedquery_id", "fmi::forecast::sealevel::point::multipointcoverage"), ("timestep", "60")]
+                        + [("fmisid", i) for i in ids])
+    fc = summarize_sealevel_fc(parse_multipointcoverage(xml))
+    for lv in levels:
+        f = fc.get((round(lv["lat"], 2), round(lv["lon"], 2)))
+        if f:
+            lv["fc"] = f
 
 
 # ---------------------------------------------------------------- lightning
