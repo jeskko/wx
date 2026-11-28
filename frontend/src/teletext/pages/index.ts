@@ -6,6 +6,7 @@ import { C } from '../codes';
 import { dm, wd } from '../fmt';
 import { Bitmap, type Layout } from '../page';
 import { frame, type Env, type PageDef } from '../service';
+import { EXTRA_PAGES } from './extra';
 import { MISC_PAGES } from './misc';
 import { SPACE_PAGES } from './space';
 import { WEATHER_PAGES } from './weather';
@@ -83,7 +84,9 @@ function sectionIndex(num: number, title: { fi: string; en: string }, list: [num
     title,
     async build(e) {
       const L = frame({ title: title[e.lang], bar });
-      list.forEach(([n, name], i) => entry(L, 4 + i * 2, 3, 32, name[e.lang], n));
+      // double spacing while it fits, single rows for a long index
+      const step = list.length > 9 ? 1 : 2;
+      list.forEach(([n, name], i) => entry(L, 4 + i * step, 3, 32, name[e.lang], n));
       return [L];
     },
   };
@@ -95,10 +98,17 @@ const weatherIndex = sectionIndex(
   [
     [401, { fi: 'Sääennuste', en: 'Forecast' }],
     [402, { fi: 'Säähavainnot', en: 'Observations' }],
+    [403, { fi: 'Merisää ja vedenkorkeus', en: 'Sea and sea level' }],
     [404, { fi: 'Lämpötilakartta', en: 'Temperature map' }],
     [405, { fi: 'Ennuste 5 vuorokautta', en: '5-day forecast' }],
+    [406, { fi: 'Eilisen sää', en: "Yesterday's weather" }],
+    [407, { fi: 'Lumitilanne', en: 'Snow depth' }],
+    [408, { fi: 'Järvet ja joet', en: 'Lakes and rivers' }],
     [409, { fi: 'Säävaroitukset', en: 'Weather warnings' }],
+    [410, { fi: 'Luotaukset', en: 'Soundings' }],
+    [411, { fi: 'Talvimerenkulku', en: 'Winter navigation' }],
     [419, { fi: 'Lyhenteet', en: 'Abbreviations' }],
+    [426, { fi: 'Junaliikenne', en: 'Trains' }],
     [428, { fi: 'Lentosää METAR', en: 'METAR reports' }],
     [429, { fi: 'Lentopaikkaennusteet TAF', en: 'TAF forecasts' }],
     [430, { fi: 'Aurinko ja kuu', en: 'Sun and moon' }],
@@ -121,7 +131,7 @@ const spaceIndex0 = sectionIndex(
 
 const spaceIndex: PageDef = { ...spaceIndex0, short: { fi: 'Avaruus', en: 'Space' } };
 
-export const PAGES: PageDef[] = [front, weatherIndex, ...WEATHER_PAGES, ...MISC_PAGES, spaceIndex, ...SPACE_PAGES].sort((a, b) => a.num - b.num);
+export const PAGES: PageDef[] = [front, weatherIndex, ...WEATHER_PAGES, ...EXTRA_PAGES, ...MISC_PAGES, spaceIndex, ...SPACE_PAGES].sort((a, b) => a.num - b.num);
 
 export function pageDef(num: number): PageDef | undefined {
   return PAGES.find((p) => p.num === num);

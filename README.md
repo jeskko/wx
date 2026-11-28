@@ -107,14 +107,19 @@ explained on page 419) and the public-domain [Bedstead](https://bjh21.me.uk/beds
 
 | Page | | Page | |
 |---|---|---|---|
-| 100 | front page | 428 / 429 | METAR / TAF |
-| 400 | weather index | 430 | sun and moon, special days |
-| 401 | text forecast, a subpage per place | 600 | space and radio index |
-| 402 | observations (16 towns, own places) | 601 | aurora: Kp, solar wind, Kp bars, chance per city |
-| 404 | temperature map (Finland hollow, NOS style) | 603 | space weather: NOAA scales, X-ray flux plot |
-| 405 | 5-day table per place (NOS style) | 610 | HF bands per region, now/+6/+12/+18 h |
-| 409 | warnings | 611 | tropo map: now, +12, +24, +36 h |
-| 419 | abbreviations | 899 | data sources, music |
+| 100 | front page | 419 | abbreviations |
+| 400 | weather index | 426 | trains: running, on time, late trains |
+| 401 | text forecast, a subpage per place | 428 / 429 | METAR / TAF |
+| 402 | observations (16 towns, own places) | 430 | sun and moon, special days |
+| 403 | sea: waves, strongest winds / sea level now and 48 h max | 431 | UV index (in season) |
+| 404 | temperature map (Finland hollow, NOS style) | 600 | space and radio index |
+| 405 | 5-day table per place (NOS style) | 601 | aurora: Kp, solar wind, Kp bars, chance per city |
+| 406 | yesterday: extremes, min / max / precipitation | 603 | space weather: NOAA scales, X-ray flux plot, neutron monitor |
+| 407 | snow depth: places, deepest snow | 610 | HF bands per region, now/+6/+12/+18 h |
+| 408 | lakes and rivers: water temperature / ice thickness | 611 | tropo map: now, +12, +24, +36 h |
+| 409 | warnings | 867 | radiation (Yle's list of towns) |
+| 410 | soundings: T850/T500, freezing level, inversion, moist layers | 899 | data sources, music |
+| 411 | winter navigation: restrictions by ice class / icebreakers (in season) | | |
 
 The carousel runs the front page and then one page per enabled slide in the configured order
 (seconds per subpage = the slide's duration). Type a page number, use ← → (pages), ↑ ↓
