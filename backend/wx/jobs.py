@@ -26,6 +26,8 @@ Output layout (all JSON, relative to DATA_DIR):
   sea/fi.json            wave buoys + sea level / water temperature (FMI)
   lightning/fi.json      lightning strikes in the last hour (FMI)
   airquality/fi.json     hourly air quality index per station (FMI)
+  uv/obs.json            today's measured UV index at FMI's UV stations, 10-min slots
+  uv/fc.json             MET Norway clear-sky UV index, hourly ~2.5 days, per Finnish place + UV station
   radiation/fi.json      external dose rate per station, 24 h median/max + network median (STUK via FMI)
   geo/<letter>.json      GeoNames cities for the place search, by first letter of the folded name
   sky/passes.json        visible ISS / Tiangong passes for 21 days, per Finnish place + central Finland
@@ -33,6 +35,7 @@ Output layout (all JSON, relative to DATA_DIR):
   health.json            job freshness (written by the runner)
 """
 
+import json
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -675,6 +678,37 @@ def job_radiation() -> dict:
     return {"stations": len(data["stations"]), "time": data["time"]}
 
 
+def job_uv() -> dict:
+    data = fmi.uv_obs()
+    write_json("uv/obs.json", data)  # may be empty at night or in winter
+    return {"stations": len(data["stations"])}
+
+
+def job_uvfc() -> dict:
+    pts = [(p.id, p.lat, p.lon) for p in places_mod.places() if p.country == "FI"]
+    pts += [(f"st-{k}", la, lo) for k, (_, la, lo) in fmi.UV_STATIONS.items()]
+    out, failed = {}, 0
+    for pid, la, lo in pts:
+        try:
+            out[pid] = metno.uv(la, lo)
+        except Exception as e:
+            log.warning("uv forecast %s: %s", pid, e)
+            failed += 1
+    if not out:
+        raise RuntimeError("no uv forecasts")
+    # MET's series starts at the current hour: keep today's earlier hours from the previous run,
+    # so "today" still means the whole day in the afternoon
+    try:
+        prev = json.loads((settings.DATA_DIR / "uv/fc.json").read_text())["points"]
+    except (OSError, ValueError, KeyError):
+        prev = {}
+    midnight = fmi.local_midnight(utcnow())
+    for pid, cur in out.items():
+        out[pid] = metno.merge_uv(prev.get(pid), cur, midnight)
+    write_json("uv/fc.json", {"source": "metno", "updated": iso(utcnow()), "points": out})
+    return {"points": len(out), "failed": failed}
+
+
 JOBS: list[Job] = [
     Job("places", 24 * 3600, job_places),
     Job("geonames", 7 * 24 * 3600, job_geonames),
@@ -700,6 +734,8 @@ JOBS: list[Job] = [
     Job("lightning", 5 * 60, job_lightning),
     Job("airquality", 30 * 60, job_airquality),
     Job("radiation", 20 * 60, job_radiation),
+    Job("uv", 20 * 60, job_uv),
+    Job("uvfc", 3 * 3600, job_uvfc),
     Job("tropo", 5 * 60, job_tropo),
     Job("hf", 60 * 60, job_hf),
 ]

@@ -8,6 +8,8 @@ import { currentFor, placeTz } from '../../lib/wx';
 import { loadBasemap } from '../../map/basemap';
 import type { RegionalRow } from '../../slides/Regional.svelte';
 import type { WarningsData } from '../../slides/Warnings.svelte';
+import type { UvData } from '../../slides/Uv.svelte';
+import { uvLevel, uvRound } from '../../lib/uv';
 import { C } from '../codes';
 import { code, codeLegend, condWord, dec, dir, dm, hm, pad, rpad, tt, wd, wrap } from '../fmt';
 import { outline, rasterize, separate, toBitmap } from '../maps';
@@ -313,4 +315,49 @@ const legend: PageDef = {
   },
 };
 
-export const WEATHER_PAGES: PageDef[] = [forecastText, observations, tempMap, extended, warnings, legend];
+/** WHO categories in teletext colours: no orange, so high and very high share red; extreme is magenta. */
+const UV_TT = [C.Green, C.Yellow, C.Red, C.Red, C.Magenta];
+
+const uvPage: PageDef = {
+  num: 431,
+  slide: 'uv',
+  section: 400,
+  title: { fi: 'UV-indeksi', en: 'UV index' },
+  async build(e) {
+    const d = await e.prep<UvData>('uv');
+    if (!d) return null;
+    const L = frame({ title: fi(e) ? 'UV-indeksi' : 'UV index', bar: C.Blue });
+    const tz = 'Europe/Helsinki';
+    L.text(3, 1, fi(e) ? 'Päivän suurin pilvettömällä säällä' : 'Daily max under a clear sky', C.Cyan);
+    const heads = [fi(e) ? 'Tän' : 'Tdy', fi(e) ? 'Huo' : 'Tmw', ...d.dates.slice(2).map((x) => wd(e.lang, `${x}T12:00:00Z`, tz))];
+    heads.forEach((h, i) => L.right(5, 17 + i * 5, h, C.Cyan));
+    L.right(5, 39, fi(e) ? 'Suojaudu' : 'Protect', C.Cyan);
+    d.rows.slice(0, 8).forEach((r, i) => {
+      const row = 6 + i;
+      L.text(row, 1, pad(r.name, 12), C.White);
+      r.days.forEach((x, j) => L.right(row, 17 + j * 5, x ? String(uvRound(x.max)) : '-', x ? UV_TT[uvLevel(x.max)] : C.White));
+      const p = r.days[0]?.protect;
+      L.right(row, 39, p ? `${String(p[0]).padStart(2, '0')}-${String(p[1]).padStart(2, '0')}` : '-', C.White);
+    });
+    let row = 6 + Math.min(8, d.rows.length) + 1;
+    if (d.stations.length) {
+      L.text(row, 1, fi(e) ? 'Mitattu tänään' : 'Measured today', C.Cyan);
+      L.right(row, 24, fi(e) ? 'nyt' : 'now', C.Cyan);
+      L.right(row, 30, 'max', C.Cyan);
+      L.right(row, 37, fi(e) ? 'klo' : 'at', C.Cyan);
+      row++;
+      for (const s of d.stations.slice(0, 21 - row + 1)) {
+        L.text(row, 1, pad(s.name, 18), C.White);
+        L.right(row, 24, s.now == null ? '-' : String(uvRound(s.now)), s.now == null ? C.White : UV_TT[uvLevel(s.now)]);
+        L.right(row, 30, String(uvRound(s.max)), UV_TT[uvLevel(s.max)]);
+        if (s.max > 0) L.right(row, 37, hm(e.lang, s.maxTime, tz), C.White);
+        row++;
+      }
+    }
+    L.text(22, 1, fi(e) ? 'Suojaudu, kun indeksi on 3 tai yli' : 'Protect yourself at index 3 or more', C.Yellow);
+    footer(L, fi(e) ? 'MET Norway, Ilmatieteen laitos' : 'MET Norway, FMI', [fi(e) ? 'Sää' : 'Weather', 400]);
+    return [L];
+  },
+};
+
+export const WEATHER_PAGES: PageDef[] = [forecastText, observations, tempMap, extended, warnings, legend, uvPage];

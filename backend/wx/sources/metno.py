@@ -62,3 +62,52 @@ def parse_nowcast(d: dict) -> dict:
         if r is not None:
             steps.append([st["time"], round(r, 1)])
     return {"coverage": props.get("meta", {}).get("radar_coverage"), "updated": props.get("meta", {}).get("updated_at"), "steps": steps}
+
+
+# The clear-sky UV index is only in the "complete" product (hourly part, ~2.5 days)
+COMPLETE_URL = "https://api.met.no/weatherapi/locationforecast/2.0/complete"
+
+
+def uv(lat: float, lon: float) -> dict:
+    return parse_uv(net.get_json(COMPLETE_URL, {"lat": f"{lat:.4f}", "lon": f"{lon:.4f}"}))
+
+
+def parse_uv(d: dict) -> dict:
+    """{start, uv: [hourly clear-sky UV index]} over the contiguous hourly steps."""
+    from datetime import datetime, timedelta
+
+    start = None
+    vals: list[float] = []
+    for step in d["properties"]["timeseries"]:
+        v = step["data"]["instant"]["details"].get("ultraviolet_index_clear_sky")
+        if v is None or "next_1_hours" not in step["data"]:
+            break
+        t = datetime.fromisoformat(step["time"].replace("Z", "+00:00"))
+        if start is None:
+            start = t
+        elif t != start + timedelta(hours=len(vals)):
+            break
+        vals.append(round(v, 1))
+    return {"start": start.strftime("%Y-%m-%dT%H:%M:%SZ") if start else None, "uv": vals}
+
+
+def merge_uv(prev: dict | None, cur: dict, since) -> dict:
+    """Prepend prev's hourly values from `since` (UTC datetime) up to cur's start."""
+    from datetime import datetime, timedelta
+
+    if not prev or not prev.get("start") or not cur.get("start"):
+        return cur
+    p0 = datetime.fromisoformat(prev["start"].replace("Z", "+00:00"))
+    c0 = datetime.fromisoformat(cur["start"].replace("Z", "+00:00"))
+    head: list[float] = []
+    t = max(p0, since)
+    while t < c0:
+        i = int((t - p0).total_seconds() // 3600)
+        if i >= len(prev["uv"]):
+            return cur  # gap: don't stitch
+        head.append(prev["uv"][i])
+        t += timedelta(hours=1)
+    if not head:
+        return cur
+    start = c0 - timedelta(hours=len(head))
+    return {"start": start.strftime("%Y-%m-%dT%H:%M:%SZ"), "uv": head + cur["uv"]}

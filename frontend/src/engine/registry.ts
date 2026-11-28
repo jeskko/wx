@@ -48,6 +48,8 @@ import { loadWorldGrid } from '../map/raster';
 import { laea } from '../map/laea';
 import AirQuality, { type AirQualityData, type AqRow } from '../slides/AirQuality.svelte';
 import Radiation, { type RadiationData, type RadRow } from '../slides/Radiation.svelte';
+import Uv, { type UvData, type UvRow, type UvStationRow } from '../slides/Uv.svelte';
+import { localDate, uvDays, uvTodayCurve } from '../lib/uv';
 import { loadBasemap, loadWorldBasemap } from '../map/basemap';
 import { Grid, type GridFile } from '../map/grid';
 import { loadFields, loadTropo } from '../map/raster';
@@ -904,6 +906,64 @@ const radiation: SlideDef<RadiationData> = {
   },
 };
 
+// short names for FMI's UV stations
+const UV_SHORT: Record<string, string> = {
+  '100908': 'Utö',
+  '100968': 'Helsinki-Vantaa',
+  '101004': 'Helsinki',
+  '101104': 'Jokioinen',
+  '101756': 'Sotkamo',
+  '101932': 'Sodankylä',
+  '102035': 'Utsjoki',
+};
+
+const uvSlide: SlideDef<UvData> = {
+  id: 'uv',
+  title: 'slide.uv',
+  scope: 'global',
+  component: Uv,
+  async prepare({ lang, places, now }) {
+    const TZ = 'Europe/Helsinki';
+    const [obs, fc, pf] = await Promise.all([soft(api.uvObs()), soft(api.uvFc()), soft(api.places())]);
+    if (!fc || !pf || now.getTime() - Date.parse(fc.updated) > 12 * 3600_000) return null;
+    const today = localDate(now, TZ);
+    const [y, m, d] = today.split('-').map(Number);
+    const dates = [0, 1, 2].map((i) => new Date(Date.UTC(y, m - 1, d + i, 12)).toISOString().slice(0, 10));
+    const fi = places.filter((p) => p.country === 'FI');
+    const extra = AQ_DEFAULT.map((id) => pf.places.find((p) => p.id === id)).filter((p): p is Place => !!p && !fi.some((q) => q.id === p.id));
+    const rows: UvRow[] = [];
+    for (const p of [...fi, ...extra]) {
+      const pt = fc.points[p.id];
+      if (!pt?.start || !pt.uv.length) continue;
+      const days = uvDays(pt.start, pt.uv, TZ);
+      rows.push({ id: p.id, name: p.name[lang], days: dates.map((dt, i) => days.find((x) => x.date === dt && (i === 0 || x.midday)) ?? null) });
+      if (rows.length >= 8) break;
+    }
+    const fresh = obs && localDate(Date.parse(obs.start) + 3600_000, TZ) === today && now.getTime() - Date.parse(obs.updated) < 3 * 3600_000;
+    const stations: UvStationRow[] = fresh
+      ? [...obs.stations].reverse().map((s) => {
+          const pt = fc.points[`st-${s.id}`];
+          return {
+            id: s.id,
+            name: UV_SHORT[s.id] ?? s.name,
+            now: s.now,
+            max: s.max,
+            maxTime: s.maxTime,
+            values: s.values,
+            clear: pt?.start ? uvTodayCurve(pt.start, pt.uv, TZ, today) : [],
+          };
+        })
+      : [];
+    // nothing to show in the dark half of the year: every value rounds to 0
+    const top = Math.max(0, ...rows.flatMap((r) => r.days.map((x) => x?.max ?? 0)), ...stations.map((s) => s.max));
+    if (!rows.length || top < 0.5) return null;
+    // the hourly forecast is ~55 h long: in the morning the third day's midday isn't in it yet
+    const n = rows.some((r) => r.days[2]) ? 3 : 2;
+    for (const r of rows) r.days = r.days.slice(0, n);
+    return { rows, dates: dates.slice(0, n), stations, step: obs?.step ?? 10 };
+  },
+};
+
 /** A world region map: ECMWF fields for the next 48 h. Skipped while the data is stale. */
 function regionSlide(r: WorldRegion): SlideDef<WorldMapData> {
   return {
@@ -962,7 +1022,7 @@ const capital: SlideDef<CapitalData> = {
 };
 
 export const SLIDES: Record<string, SlideDef<any>> = Object.fromEntries(
-  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
+  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
     (s) => [s.id, s],
   ),
 );

@@ -459,3 +459,76 @@ def radiation() -> dict:
     )
     out = summarize_radiation(parse_multipointcoverage(latest), parse_multipointcoverage(hourly), now=now)
     return {"source": "stuk", "updated": iso(now), **out}
+
+
+# ---------------------------------------------------------------- UV index
+
+UV_PARAM = "UVB_U"  # erythemally weighted UV irradiance, on the UV index scale (1-min mean)
+UV_STEP_MIN = 10
+
+# FMI's broadband UV meters (fmisid -> name, lat, lon); the forecast job asks MET Norway for the
+# clear-sky UV index at these points too, so the slide can compare measured and clear sky
+UV_STATIONS = {
+    "100908": ("Parainen Utö", 59.7791, 21.3748),
+    "100968": ("Helsinki-Vantaa lentoasema", 60.3294, 24.9727),
+    "101004": ("Helsinki Kumpula", 60.2031, 24.9613),
+    "101104": ("Jokioinen Ilmala", 60.814, 23.4983),
+    "101756": ("Sotkamo Kuolaniemi", 64.112, 28.3364),
+    "101932": ("Sodankylä Tähtelä", 67.3666, 26.629),
+    "102035": ("Utsjoki Kevo", 69.7564, 27.0068),
+}
+
+
+def local_midnight(now: datetime, tz: str = "Europe/Helsinki") -> datetime:
+    from zoneinfo import ZoneInfo
+
+    loc = now.astimezone(ZoneInfo(tz))
+    return loc.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+
+
+def summarize_uv(series: list[Series], start: datetime, now: datetime) -> list[dict]:
+    """Today's UV index per station in 10-min slots from local midnight, the latest value and the day's max."""
+    n = int((now - start).total_seconds() // (UV_STEP_MIN * 60)) + 1
+    out = []
+    for s in series:
+        vals: list[float | None] = [None] * n
+        for ts, row in s.rows:
+            v = row.get(UV_PARAM)
+            i = int((ts - start).total_seconds() // (UV_STEP_MIN * 60))
+            if v is not None and 0 <= i < n:
+                vals[i] = round(max(0.0, v), 1)
+        got = [(i, v) for i, v in enumerate(vals) if v is not None]
+        if not got:
+            continue
+        li, lv = got[-1]
+        last_t = start + timedelta(minutes=li * UV_STEP_MIN)
+        mi, mv = max(got, key=lambda x: (x[1], -x[0]))
+        out.append(
+            {
+                "id": s.fmisid,
+                "name": s.name,
+                "lat": round(s.lat, 4),
+                "lon": round(s.lon, 4),
+                "now": lv if now - last_t < timedelta(minutes=40) else None,
+                "time": iso(last_t),
+                "max": mv,
+                "maxTime": iso(start + timedelta(minutes=mi * UV_STEP_MIN)),
+                "values": vals,
+            }
+        )
+    out.sort(key=lambda x: x["lat"])
+    return out
+
+
+def uv_obs() -> dict:
+    now = datetime.now(timezone.utc)
+    start = local_midnight(now)
+    xml = _wfs(
+        "fmi::observations::radiation::multipointcoverage",
+        bbox=FI_BBOX,
+        starttime=_fmt(start),
+        timestep=str(UV_STEP_MIN),
+        parameters=UV_PARAM,
+    )
+    stations = summarize_uv(parse_multipointcoverage(xml), start, now)
+    return {"source": "fmi", "updated": iso(now), "start": iso(start), "step": UV_STEP_MIN, "stations": stations}

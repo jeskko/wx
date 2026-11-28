@@ -94,3 +94,19 @@ def test_radiation(fixture_bytes):
     assert any(s["name"] == "Kotka" for s in st)
     assert 20 <= len(r["series"]) <= 25
     assert r["time"].startswith("2026-11-28T16")
+
+
+def test_uv_midsummer(fixture_bytes):
+    from datetime import datetime, timezone
+
+    start = datetime(2026, 6, 20, 21, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 6, 21, 12, 0, tzinfo=timezone.utc)
+    assert fmi.local_midnight(now) == start
+    st = fmi.summarize_uv(parse_multipointcoverage(fixture_bytes("fmi_uv.xml")), start, now)
+    by = {s["name"]: s for s in st}
+    assert "Helsinki Kumpula" in by and "Sodankylä Tähtelä" in by
+    k = by["Helsinki Kumpula"]
+    assert len(k["values"]) == 15 * 6 + 1
+    assert 4 < k["max"] < 9 and k["maxTime"] > "2026-06-21T08"
+    assert by["Sodankylä Tähtelä"]["max"] < k["max"]
+    assert [s["lat"] for s in st] == sorted(s["lat"] for s in st)

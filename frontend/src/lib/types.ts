@@ -273,6 +273,34 @@ export interface RadiationFile {
   series: [string, number][];
 }
 
+export interface UvObsStation {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  /** latest value if recent, else null */
+  now: number | null;
+  time: string;
+  max: number;
+  maxTime: string;
+  /** today's values in `step`-minute slots from local midnight */
+  values: (number | null)[];
+}
+
+export interface UvObsFile {
+  updated: string;
+  /** local midnight (UTC ISO) */
+  start: string;
+  step: number;
+  stations: UvObsStation[];
+}
+
+/** MET Norway clear-sky UV index, hourly from `start`; keys are place ids and st-<fmisid> */
+export interface UvFcFile {
+  updated: string;
+  points: Record<string, { start: string | null; uv: number[] }>;
+}
+
 export interface CapitalsFile {
   updated: string;
   capitals: Record<string, { metar: Metar | null; daily: Day[]; now: Step | null }>;

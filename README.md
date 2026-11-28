@@ -48,6 +48,7 @@ Once per loop:
 | `traffic` | Liikennetiedotteet / Traffic Announcements: active Digitraffic announcements (accidents, closures, congestion …) on a map + list; recent accidents and closures also run in the ticker. The feed is Finnish only; English uses our own translations of the fixed feature vocabulary |
 | `sea` | Merisää / Sea Conditions: coastal winds, wave buoys, sea level and water temperature |
 | `airquality` | FMI air quality index on a map + table |
+| `uv` | UV-indeksi / UV Index: MET Norway's clear-sky UV index per place (daily max today, tomorrow and the day after when the forecast covers its midday; hours at index 3+ today) and FMI's measured UV index today at its UV stations against the clear-sky curve; WHO colours. Skipped while every value rounds to 0 (roughly October to February) |
 | `radiation` | Säteilytilanne / Radiation: STUK's external dose rate network (~250 stations) on a map, nearest station to each place with its 24 h max, network median for 24 h; a ring marks a station more than 0.1 µSv/h above its own 24 h median |
 | `aurora` | Aurora summary: Kp now/forecast, solar wind, FMI magnetometer traffic lights, chance per city |
 | `auroramap` | OVATION auroral oval over the Nordics |
@@ -160,6 +161,8 @@ Environment: `WX_DATA_DIR` (default `out/wx/data`), `WX_STATE_DIR` (default `var
 | sea | 30 min | `sea/fi.json`: FMI wave buoys (Hs, direction, water temp) + mareographs (sea level vs. theoretical mean, trend) |
 | lightning | 5 min | `lightning/fi.json`: FMI lightning strikes of the last hour |
 | airquality | 30 min | `airquality/fi.json`: FMI hourly air quality index + PM2.5/PM10/NO2/O3 per station |
+| uv | 20 min | `uv/obs.json`: FMI UV index (`UVB_U`) at its UV stations today, 10-min slots from local midnight, latest value and the day's max |
+| uvfc | 3 h | `uv/fc.json`: MET Norway clear-sky UV index (locationforecast `complete`), hourly for ~2.5 days, per Finnish place and UV station; today's earlier hours are kept from the previous run |
 | radiation | 20 min | `radiation/fi.json`: STUK (via FMI open data, CC BY 4.0) latest 10-min dose rate per station, its 24 h median and max from hourly values, and the network's hourly median |
 | grid | 60 min | `grid/fi.json`: 24 h of HARMONIE wind/cloud/precip/temperature on a 50 km map-space grid |
 | fields | 30 min (re-bakes only on a new model run, every 3 h) | `fields/fi/index.json` + hourly PNGs: HARMONIE cloud/precipitation/temperature at 5 km from FMI's download service (NetCDF, read with `wx/netcdf3.py`), packed in RGB |

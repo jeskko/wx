@@ -69,6 +69,7 @@ const front: PageDef = {
     entry(L, 18, 2, 14, titleOf(419, e.lang), 419);
     entry(L, 18, 21, 14, titleOf(867, e.lang), 867);
     entry(L, 19, 2, 14, titleOf(899, e.lang), 899);
+    entry(L, 19, 21, 14, titleOf(431, e.lang), 431);
     L.text(21, 1, fi(e) ? 'Sivut vaihtuvat itsestään. Näppäile' : 'Pages change by themselves. Type a', C.Cyan);
     L.text(22, 1, fi(e) ? 'sivunumero tai käytä värinäppäimiä.' : 'page number or use the colour keys.', C.Cyan);
     return [L];
@@ -101,6 +102,7 @@ const weatherIndex = sectionIndex(
     [428, { fi: 'Lentosää METAR', en: 'METAR reports' }],
     [429, { fi: 'Lentopaikkaennusteet TAF', en: 'TAF forecasts' }],
     [430, { fi: 'Aurinko ja kuu', en: 'Sun and moon' }],
+    [431, { fi: 'UV-indeksi', en: 'UV index' }],
   ],
   C.Blue,
 );
