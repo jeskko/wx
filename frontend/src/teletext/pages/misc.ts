@@ -1,11 +1,12 @@
-// Aviation (428/429, raw messages as on Yle), almanac (430) and the credits page (899).
+// Aviation (428/429, raw messages as on Yle), almanac (430), radiation (867, Yle's list of towns) and the credits page (899).
 
 import type { Metar } from '../../lib/types';
 import type { AlmanacData } from '../../slides/Almanac.svelte';
 import type { TafRow } from '../../slides/Taf.svelte';
+import { isElevated, type RadiationData } from '../../slides/Radiation.svelte';
 import type { Track } from '../../engine/audio';
 import { C } from '../codes';
-import { dm, hm, pad, rpad, wd, wrap } from '../fmt';
+import { dec, dm, hm, pad, rpad, wd, wrap } from '../fmt';
 import type { Layout } from '../page';
 import { footer, frame, type Env, type PageDef } from '../service';
 
@@ -115,8 +116,75 @@ const almanac: PageDef = {
   },
 };
 
+// Yle 867/2's towns; the station is the one named after the town unless given
+const RAD_TOWNS: [string, string?][] = [
+  ['Helsinki', 'Helsinki Kumpula'],
+  ['Ivalo'],
+  ['Joensuu'],
+  ['Jyväskylä'],
+  ['Kajaani'],
+  ['Kotka'],
+  ['Kuopio'],
+  ['Lahti'],
+  ['Lappeenranta'],
+  ['Loviisa'],
+  ['Oulu', 'Oulu Raksila'],
+  ['Rauma'],
+  ['Rovaniemi'],
+  ['Seinäjoki'],
+  ['Tampere'],
+  ['Turku'],
+];
+
+const radiation: PageDef = {
+  num: 867,
+  slide: 'radiation',
+  section: 100,
+  title: { fi: 'Säteily', en: 'Radiation' },
+  async build(e) {
+    const d = await e.prep<RadiationData>('radiation');
+    if (!d) return null;
+    const L = frame({ title: fi(e) ? 'Säteilytilanne' : 'Radiation', bar: C.Blue });
+    L.text(3, 1, `${wd(e.lang, d.time, 'Europe/Helsinki')} ${dm(e.lang, d.time, 'Europe/Helsinki')} ${fi(e) ? 'klo' : 'at'} ${hm(e.lang, d.time, 'Europe/Helsinki')}`, C.White);
+    L.text(4, 1, fi(e) ? 'Taustasäteily normaalisti 0,05-0,30' : 'Background normally 0.05-0.30', C.Cyan);
+    L.text(5, 1, fi(e) ? 'Asema' : 'Station', C.Cyan);
+    L.right(5, 28, fi(e) ? 'mikroSv/h' : 'microSv/h', C.Cyan);
+    L.right(5, 38, fi(e) ? 'vrk max' : '24h max', C.Cyan);
+    let row = 6;
+    for (const [town, station] of RAD_TOWNS) {
+      const s = d.stations.find((x) => x.name === (station ?? town));
+      if (!s) continue;
+      const up = isElevated(s);
+      L.text(row, 1, town, C.White);
+      L.right(row, 28, dec(e.lang, s.dr, 2), up ? C.Red : C.Yellow);
+      L.right(row, 38, dec(e.lang, s.max, 2), C.White);
+      row++;
+    }
+    const all = [...d.stations].sort((a, b) => a.dr - b.dr);
+    const med = all[Math.floor(all.length / 2)].dr;
+    const up = d.stations.filter(isElevated);
+    if (up.length) {
+      // as many names as fit, then "+N"
+      let line = `${fi(e) ? 'Koholla' : 'Raised'}: ${up[0].name}`;
+      let i = 1;
+      for (; i < up.length; i++) {
+        const next = `${line}, ${up[i].name}`;
+        if (next.length + ` +${up.length - i - 1}`.length > 38) break;
+        line = next;
+      }
+      if (i < up.length) line += ` +${up.length - i}`;
+      L.text(22, 1, line.slice(0, 38), C.Red);
+    } else {
+      L.text(22, 1, fi(e) ? `${all.length} asemaa, mediaani ${dec(e.lang, med, 2)} mikroSv/h` : `${all.length} stations, median ${dec(e.lang, med, 2)} microSv/h`, C.Cyan);
+    }
+    footer(L, 'STUK', [fi(e) ? 'Etusivu' : 'Index', 100]);
+    return [L];
+  },
+};
+
 const SOURCES: [string, string][] = [
   ['Ilmatieteen laitos (FMI)', 'CC BY 4.0'],
+  ['STUK (via FMI)', 'CC BY 4.0'],
   ['SMHI, DMI', 'CC BY 4.0'],
   ['Keskkonnaagentuur', 'open data'],
   ['Vedurstofa Islands', 'open data'],
@@ -125,7 +193,7 @@ const SOURCES: [string, string][] = [
   ['MET Norway', 'CC BY 4.0'],
   ['NOAA AWC (METAR, TAF)', 'public domain'],
   ['NOAA SWPC', 'public domain'],
-  ['NASA / SDO', 'free with credit'],
+  ['NASA / SDO', 'free w/ credit'],
   ['VOACAP / DVOACAP', 'PD / MIT'],
   ['CelesTrak', 'open data'],
   ['Natural Earth', 'public domain'],
@@ -164,4 +232,4 @@ const credits: PageDef = {
   },
 };
 
-export const MISC_PAGES: PageDef[] = [metar, taf, almanac, credits];
+export const MISC_PAGES: PageDef[] = [metar, taf, almanac, radiation, credits];

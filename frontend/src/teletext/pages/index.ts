@@ -67,7 +67,8 @@ const front: PageDef = {
     L.right(13, 39, '600', C.White, { bg: C.Blue });
     [601, 603, 610, 611].forEach((n, i) => entry(L, 15 + (i % 2), i < 2 ? 2 : 21, 14, titleOf(n, e.lang), n));
     entry(L, 18, 2, 14, titleOf(419, e.lang), 419);
-    entry(L, 18, 21, 14, titleOf(899, e.lang), 899);
+    entry(L, 18, 21, 14, titleOf(867, e.lang), 867);
+    entry(L, 19, 2, 14, titleOf(899, e.lang), 899);
     L.text(21, 1, fi(e) ? 'Sivut vaihtuvat itsestään. Näppäile' : 'Pages change by themselves. Type a', C.Cyan);
     L.text(22, 1, fi(e) ? 'sivunumero tai käytä värinäppäimiä.' : 'page number or use the colour keys.', C.Cyan);
     return [L];
