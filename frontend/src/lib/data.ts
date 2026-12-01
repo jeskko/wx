@@ -10,7 +10,7 @@ import type { ElectionsFile } from './flagdays';
 import type { CamsFile, CapitalsFile, AirQualityFile, RadiationFile, DailyFile, LakesFile, SoundingFile, TrainsFile, WinterNavFile, UvFcFile, UvObsFile, AuroraFile, AviationFile, ForecastFile, LightningFile, ObsFile, PlacesFile, SeaFile, WarningsFile } from './types';
 import type { NowcastFile } from './nowcast';
 import type { GridFile } from '../map/grid';
-import type { FieldsIndex, TropoIndex, WorldIndex } from '../map/raster';
+import type { FieldsIndex, PressureIndex, TropoIndex, WorldIndex } from '../map/raster';
 import type { HfFile } from '../slides/Hf.svelte';
 import type { SpaceFile } from './space';
 import type { RadarIndex } from '../slides/RadarMap.svelte';
@@ -90,6 +90,7 @@ export const api = {
   grid: () => load<GridFile>('grid/fi.json', 1800),
   fields: () => load<FieldsIndex>('fields/fi/index.json', 1800),
   tropo: () => load<TropoIndex>('tropo/nordic/index.json', 1800),
+  pressure: () => load<PressureIndex>('pressure/nordic/index.json', 1800),
   hf: () => load<HfFile>('hf.json', 1800),
   space: () => load<SpaceFile>('space.json', 600),
   roads: () => load<RoadsFile>('roads/fi.json', 600),

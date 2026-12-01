@@ -31,6 +31,7 @@ import AuroraMap, { type AuroraMapData } from '../slides/AuroraMap.svelte';
 import AuroraGlobe, { type AuroraGlobeData } from '../slides/AuroraGlobe.svelte';
 import CloudMap, { type CloudData } from '../slides/CloudMap.svelte';
 import TropoMap, { type TropoData } from '../slides/TropoMap.svelte';
+import PressureMap, { type PressureData } from '../slides/PressureMap.svelte';
 import Hf, { type HfData } from '../slides/Hf.svelte';
 import Vhf, { type VhfData } from '../slides/Vhf.svelte';
 import Sun, { type SunData } from '../slides/Sun.svelte';
@@ -59,7 +60,7 @@ import Uv, { type UvData, type UvRow, type UvStationRow } from '../slides/Uv.sve
 import { localDate, uvDays, uvTodayCurve } from '../lib/uv';
 import { loadBasemap, loadWorldBasemap } from '../map/basemap';
 import { Grid, type GridFile } from '../map/grid';
-import { loadFields, loadTropo } from '../map/raster';
+import { loadFields, loadPressure, loadTropo } from '../map/raster';
 import type { MapLabel } from '../map/MapView.svelte';
 import { tempRgb } from '../map/render';
 import { temp as fmtTemp } from '../lib/format';
@@ -584,6 +585,29 @@ const tropoMap: SlideDef<TropoData> = {
       .filter((p): p is Place => !!p)
       .map((p) => ({ name: p.name[lang], lat: p.lat, lon: p.lon }));
     return { base, grid, labels, points, origin: idx.origin };
+  },
+};
+
+// sea-level pressure: map labels and the places listed beside the map
+const PRESSURE_LABELS: [string, 'left' | 'right'][] = [
+  ['oulu', 'right'], ['helsinki', 'right'], ['stockholm', 'left'], ['oslo', 'left'], ['copenhagen', 'right'], ['tromso', 'left'],
+];
+const PRESSURE_POINTS = ['helsinki', 'oulu', 'rovaniemi', 'stockholm', 'oslo', 'tallinn'];
+
+const pressureMap: SlideDef<PressureData> = {
+  id: 'pressure',
+  title: 'slide.pressure',
+  scope: 'global',
+  component: PressureMap,
+  async prepare({ lang, now }) {
+    const [base, idx, labels, pf] = await Promise.all([loadBasemap('nordic'), soft(api.pressure()), labelsFor(PRESSURE_LABELS, lang), soft(api.places())]);
+    if (!idx || now.getTime() - Date.parse(idx.updated) > 12 * 3600_000) return null;
+    const loaded = await soft(loadPressure(idx, now.getTime()), 15000);
+    if (!loaded || loaded.grid.times.length < 12) return null;
+    const points = PRESSURE_POINTS.map((id) => pf?.places.find((p) => p.id === id))
+      .filter((p): p is Place => !!p)
+      .map((p) => ({ name: p.name[lang], lat: p.lat, lon: p.lon }));
+    return { base, grid: loaded.grid, centres: loaded.centres, labels, points, origin: idx.origin };
   },
 };
 
@@ -1142,7 +1166,7 @@ const capital: SlideDef<CapitalData> = {
 };
 
 export const SLIDES: Record<string, SlideDef<any>> = Object.fromEntries(
-  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, yesterdaySlide, snowSlide, lakesSlide, soundingSlide, winterNavSlide, trainsSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
+  [current, next36, chart, extended, warnings, radarMap, cloudMap, tempMap, regional, windMap, pressureMap, roadMap, traffic, sea, airQuality, radiation, uvSlide, yesterdaySlide, snowSlide, lakesSlide, soundingSlide, winterNavSlide, trainsSlide, aurora, auroraMap, auroraGlobe, sunSlide, spaceWeather, hfSlide, tropoMap, vhfSlide, aviation, taf, almanac, sky, ...REGIONS.map(regionSlide), capital, credits].map(
     (s) => [s.id, s],
   ),
 );

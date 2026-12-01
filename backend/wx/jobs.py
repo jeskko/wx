@@ -15,6 +15,7 @@ Output layout (all JSON, relative to DATA_DIR):
   grid/fi.json           24 h of wind/cloud/precip/temperature on a 50 km map-space grid
   fields/fi/index.json   24 h of HARMONIE cloud/precip/temperature at 5 km as hourly RGB PNGs
   tropo/nordic/index.json 48 h VHF/UHF tropo (ducting) index from HARMONIE model levels, 3-hourly PNGs
+  pressure/nordic/index.json 48 h HARMONIE sea-level pressure, hourly 20 km PNGs + high/low centres
   space.json             the Sun (active regions on SDO images space/hmi.jpg + space/aia193.jpg), sunspot
                          number, solar cycle, GOES X-rays/flares/protons, NOAA R/S/G scales, Oulu neutron
                          monitor (NMDB)
@@ -53,7 +54,7 @@ from . import places as places_mod
 from . import net, settings
 from .proj import EXTENTS
 from .sources import marine, rail, syke
-from .sources import aviation, cap, digitraffic, elections, fields, fmi, geonames, grid, hf, metno, nordic, radar, satellites, space, swpc, tropo, world
+from .sources import aviation, cap, digitraffic, elections, fields, fmi, geonames, grid, hf, metno, nordic, pressure, radar, satellites, space, swpc, tropo, world
 from .store import iso, utcnow, write_bytes, write_json
 
 log = logging.getLogger(__name__)
@@ -582,6 +583,51 @@ def job_hf() -> dict:
     return {"ssn": data["ssn"], "open_now": open_now, "drap_event": bool(data["drap"] and data["drap"]["event"])}
 
 
+PRESSURE_EXTENT = "nordic"
+PRESSURE_HOURS = 48
+
+
+def job_pressure() -> dict:
+    """Re-bake when a new HARMONIE run is out (one ~20 MB download for all hours)."""
+    import json
+
+    rel = f"pressure/{PRESSURE_EXTENT}"
+    folder = settings.DATA_DIR / rel
+    origin = fields.latest_origin()
+    try:
+        old = json.loads((folder / "index.json").read_text())
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(old["updated"].replace("Z", "+00:00"))
+        if old.get("origin") == iso(origin) and age < timedelta(hours=4):
+            return {"skipped": "same run", "origin": iso(origin)}
+    except (OSError, ValueError, KeyError):
+        pass
+    baker = pressure.Baker(EXTENTS[PRESSURE_EXTENT])
+    start, end = pressure.window(origin, datetime.now(timezone.utc), PRESSURE_HOURS)
+    nc = pressure.download(origin, start, end, baker.bbox)
+    frames = baker.frames(nc)
+    if len(frames) < 12:
+        raise RuntimeError(f"only {len(frames)} frames")
+    names = []
+    for t, png, _ in frames:
+        name = f"{origin:%Y%m%dT%H}_{t:%Y%m%dT%HZ}.png"
+        write_bytes(f"{rel}/{name}", png)
+        names.append(name)
+    write_json(
+        f"{rel}/index.json",
+        {
+            "updated": iso(utcnow()),
+            "source": "fmi-harmonie",
+            "origin": iso(origin),
+            **baker.meta(),
+            "times": [iso(t) for t, _, _ in frames],
+            "files": names,
+            "centres": [c for _, _, c in frames],
+        },
+    )
+    _prune(folder, set(names))
+    return {"frames": len(frames), "origin": iso(origin), "bytes": len(nc), "centres": sum(len(c) for _, _, c in frames)}
+
+
 TROPO_EXTENT = "nordic"
 TROPO_HOURS = 48
 TROPO_STEP_H = 3
@@ -768,6 +814,7 @@ JOBS: list[Job] = [
     Job("radar", 5 * 60, job_radar),
     Job("grid", 60 * 60, job_grid),
     Job("fields", 30 * 60, job_fields),
+    Job("pressure", 30 * 60, job_pressure),
     Job("world", 60 * 60, job_world),
     Job("capitals", 60 * 60, job_capitals),
     Job("roads", 15 * 60, job_roads),

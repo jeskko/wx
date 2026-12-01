@@ -154,6 +154,79 @@ export async function loadTropo(index: TropoIndex, fromMs: number, extent = 'nor
   return grid;
 }
 
+// ---------------------------------------------------------------- sea-level pressure (HARMONIE)
+// See backend/wx/sources/pressure.py: R*256+G = (hPa − 900) × 100, B = 255 no data.
+
+export interface PressureCentre {
+  kind: 'H' | 'L';
+  /** map position, metres (EPSG:3067); may be up to 300 km off the map */
+  x: number;
+  y: number;
+  hpa: number;
+}
+
+export interface PressureIndex extends FieldsIndex {
+  /** high/low centres per time */
+  centres: PressureCentre[][];
+}
+
+export function decodePressureFrame(rgba: Uint8ClampedArray, nx: number, ny: number): Float32Array {
+  const p = new Float32Array(nx * ny);
+  for (let j = 0; j < ny; j++) {
+    const row = ny - 1 - j; // image is north row first
+    for (let i = 0; i < nx; i++) {
+      const o = (row * nx + i) * 4;
+      p[j * nx + i] = rgba[o + 2] === 255 ? NaN : 900 + (rgba[o] * 256 + rgba[o + 1]) / 100;
+    }
+  }
+  return p;
+}
+
+let pressureCache: { key: string; grid: Grid; centres: PressureCentre[][] } | null = null;
+
+/** Pressure frames from 3 h before `fromMs` on (for the tendency) as a Grid with field 'p'. */
+export async function loadPressure(
+  index: PressureIndex,
+  fromMs: number,
+  extent = 'nordic',
+): Promise<{ grid: Grid; centres: PressureCentre[][] } | null> {
+  const all = index.times.map((t, i) => ({ t, f: index.files[i], c: index.centres[i] ?? [] }));
+  const first = Math.max(0, all.findIndex(({ t }) => Date.parse(t) > fromMs - 3 * 3600_000) - 1);
+  const keep = all.slice(first);
+  if (keep.length < 6) return null;
+  const key = `${index.origin}:${keep[0].t}`;
+  if (pressureCache?.key === key) return pressureCache;
+
+  const imgs = await Promise.all(keep.map(({ f }) => loadImage(`${DATA_BASE}pressure/${extent}/${f}`)));
+  const cv = document.createElement('canvas');
+  cv.width = index.nx;
+  cv.height = index.ny;
+  const c2d = cv.getContext('2d', { willReadFrequently: true })!;
+  const frames = imgs.map((img) => {
+    c2d.clearRect(0, 0, index.nx, index.ny);
+    c2d.drawImage(img, 0, 0);
+    return decodePressureFrame(c2d.getImageData(0, 0, index.nx, index.ny).data, index.nx, index.ny);
+  });
+  const [x0, y0] = index.extent;
+  const half = index.step / 2;
+  const grid = new Grid(
+    {
+      extent: [x0 + half, y0 + half, index.extent[2] - half, index.extent[3] - half],
+      step: index.step,
+      nx: index.nx,
+      ny: index.ny,
+      times: keep.map(({ t }) => t),
+    },
+    (name: FieldName, ti: number) => {
+      if (name !== 'p') throw new Error(`no ${name} in pressure`);
+      return frames[ti];
+    },
+    ['p'],
+  );
+  pressureCache = { key, grid, centres: keep.map(({ c }) => c) };
+  return pressureCache;
+}
+
 // ---------------------------------------------------------------- world views (ECMWF)
 
 export interface WorldView {
