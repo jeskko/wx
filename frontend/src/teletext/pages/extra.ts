@@ -1,6 +1,7 @@
 // Pages for the newer data: sea (403), yesterday (406), snow (407), lakes and rivers (408),
 // soundings (410, numbers only: a skew-T doesn't fit Level 1.5 mosaics honestly), winter
-// navigation (411) and trains (426). Text tables in Yle's style.
+// navigation (411), air pressure (412, a mosaic isobar map) and trains (426). Text tables in
+// Yle's style.
 
 import type { SeaData } from '../../slides/Sea.svelte';
 import type { YesterdayData } from '../../slides/Yesterday.svelte';
@@ -9,8 +10,12 @@ import type { LakesData } from '../../slides/Lakes.svelte';
 import type { SoundingData } from '../../slides/Sounding.svelte';
 import { iceClass, type WinterNavData } from '../../slides/WinterNav.svelte';
 import type { TrainsData } from '../../slides/Trains.svelte';
+import { ISOBAR_STEP, type PressureData } from '../../slides/PressureMap.svelte';
+import { loadBasemap } from '../../map/basemap';
+import { forward } from '../../map/proj';
 import { C } from '../codes';
-import { dec, dir, dm, hm, pad, tt, wd, wrap } from '../fmt';
+import { dec, dir, dm, hm, pad, rpad, tt, wd, wrap } from '../fmt';
+import { rasterize, toBitmap } from '../maps';
 import type { Layout } from '../page';
 import { footer, frame, type Env, type PageDef } from '../service';
 
@@ -322,4 +327,93 @@ const trains: PageDef = {
   },
 };
 
-export const EXTRA_PAGES: PageDef[] = [sea, yesterday, snow, lakes, soundings, winterNav, trains];
+// Air pressure: isobars every 8 hPa (4 hPa is a solid block around a deep low at ~40 km per
+// pixel), white over the sea and cut out of the solid green land, M/K centres as text; subpages now,
+// +12, +24, +36 h. The 3-hour tendency is in the table only: a second colour field under the
+// isobars would cost an attribute cell at every crossing.
+const STEP = 2 * ISOBAR_STEP;
+
+const pressure: PageDef = {
+  num: 412,
+  slide: 'pressure',
+  section: 400,
+  title: { fi: 'Ilmanpaine', en: 'Pressure' },
+  async build(e) {
+    const d = await e.prep<PressureData>('pressure');
+    if (!d) return null;
+    const base = await loadBasemap('nordic');
+    const g = d.grid;
+    // the slide's whole map, columns 1-27 (column 0 holds each row's first attribute), rows 3-20
+    const m = rasterize(base, { extent: base.extent, maxW: 54, maxH: 54 });
+    const top = 3;
+    const left = 1;
+    const end = g.times[g.times.length - 1];
+    const offsets = [0, 12, 24, 36].filter((h) => e.now.getTime() + h * 3600_000 <= end);
+    const letter = fi(e) ? { H: 'K', L: 'M' } : { H: 'H', L: 'L' };
+    return offsets.map((h, si) => {
+      const tm = e.now.getTime() + h * 3600_000;
+      const tf = g.timeIndex(tm);
+      const L = frame({ title: fi(e) ? 'Ilmanpaine' : 'Air pressure', count: [si + 1, offsets.length] });
+      const p = new Float32Array(m.w * m.h);
+      for (let y = 0; y < m.h; y++)
+        for (let x = 0; x < m.w; x++) {
+          const [ex, ny] = m.toMap(x, y);
+          p[y * m.w + x] = g.sample('p', tf, ex, ny);
+        }
+      // a pixel is on an isobar when a multiple of 4 hPa lies between it and its right or lower neighbour
+      const band = (v: number) => Math.floor(v / STEP);
+      const iso = (x: number, y: number) => {
+        const v = p[y * m.w + x];
+        if (Number.isNaN(v)) return false;
+        for (const [dx, dy] of [[1, 0], [0, 1]]) {
+          if (x + dx >= m.w || y + dy >= m.h) continue;
+          const u = p[(y + dy) * m.w + x + dx];
+          if (!Number.isNaN(u) && band(u) !== band(v)) return true;
+        }
+        return false;
+      };
+      // land solid green with the isobars cut out of it, isobars white over the sea; hold
+      // mosaics keep the colour changes at the coast from opening gaps
+      const bm = toBitmap(m, (k, x, y) => (k ? (iso(x, y) ? 0 : C.Green) : iso(x, y) ? C.White : 0));
+      L.blit(bm, top, left);
+      for (let r = top; r < top + Math.ceil(m.h / 3); r++) L.hold.add(r);
+      // centres on the map as text: "M961"
+      const i0 = Math.round(tf);
+      for (const c of d.centres[i0] ?? []) {
+        const [x, y] = m.fromMap(c.x, c.y);
+        if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue;
+        const s = `${letter[c.kind]}${Math.round(c.hpa)}`;
+        const col = Math.max(2, Math.min(27 - s.length, left + Math.round(x / 2) - 1));
+        const r = top + Math.floor(y / 3);
+        for (let k = col - 1; k <= col + s.length && k <= 27; k++) L.rows[r][k] = { ...L.rows[r][k], code: 0x20, mosaic: false };
+        L.text(r, col, s, c.kind === 'L' ? C.Red : C.Cyan);
+      }
+      // time and the places on the right
+      // (not double height: that would hide the map row below)
+      L.text(4, 29, h === 0 ? (fi(e) ? 'NYT' : 'NOW') : `+${h} h`, C.Yellow);
+      L.text(5, 29, `${wd(e.lang, tm, TZ)} ${hm(e.lang, Math.round(tm / 3600_000) * 3600_000, TZ)}`, C.White);
+      d.points.slice(0, 6).forEach((pt, k) => {
+        const [ex, ny] = forward(pt.lat, pt.lon);
+        const v = g.sample('p', tf, ex, ny);
+        const dp = v - g.sample('p', tf - 3, ex, ny);
+        const r = 8 + k * 2;
+        L.text(r, 29, pad(pt.name, 11), C.Cyan);
+        if (Number.isNaN(v)) return;
+        L.text(r + 1, 29, rpad(String(Math.round(v)), 4), C.White);
+        if (!Number.isNaN(dp)) {
+          const sgn = dp >= 0.05 ? '+' : dp <= -0.05 ? '-' : ' ';
+          L.text(r + 1, 34, `${sgn}${dec(e.lang, Math.abs(dp), 1)}`, dp < -0.7 ? C.Red : dp > 0.7 ? C.Cyan : C.White);
+        }
+      });
+      L.text(20, 29, fi(e) ? 'hPa, muutos' : 'hPa, change', C.White);
+      L.text(21, 29, fi(e) ? '3 tunnissa' : 'in 3 hours', C.White);
+      L.text(22, 2, `${letter.L} ${fi(e) ? 'matala' : 'low'}`, C.Red);
+      L.text(22, 12, `${letter.H} ${fi(e) ? 'korkea' : 'high'}`, C.Cyan);
+      L.text(22, 22, fi(e) ? 'väli 8 hPa' : '8 hPa step', C.White);
+      footer(L, `HARMONIE ${dm(e.lang, d.origin, TZ)} ${hm(e.lang, d.origin, TZ)}`, WEATHER(e));
+      return L;
+    });
+  },
+};
+
+export const EXTRA_PAGES: PageDef[] = [sea, yesterday, snow, lakes, soundings, winterNav, pressure, trains];

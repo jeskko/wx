@@ -121,6 +121,7 @@ explained on page 419) and the public-domain [Bedstead](https://bjh21.me.uk/beds
 | 409 | warnings | 867 | radiation (Yle's list of towns) |
 | 410 | soundings: T850/T500, freezing level, inversion, moist layers | 899 | data sources, music |
 | 411 | winter navigation: restrictions by ice class / icebreakers (in season) | | |
+| 412 | air pressure: isobar map (8 hPa), M/K centres, pressure and 3 h change per place; now/+12/+24/+36 h | | |
 
 The carousel runs the front page and then one page per enabled slide in the configured order
 (seconds per subpage = the slide's duration). Type a page number, use ← → (pages), ↑ ↓

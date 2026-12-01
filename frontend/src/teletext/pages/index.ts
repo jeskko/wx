@@ -107,6 +107,7 @@ const weatherIndex = sectionIndex(
     [409, { fi: 'Säävaroitukset', en: 'Weather warnings' }],
     [410, { fi: 'Luotaukset', en: 'Soundings' }],
     [411, { fi: 'Talvimerenkulku', en: 'Winter navigation' }],
+    [412, { fi: 'Ilmanpaine', en: 'Air pressure' }],
     [419, { fi: 'Lyhenteet', en: 'Abbreviations' }],
     [426, { fi: 'Junaliikenne', en: 'Trains' }],
     [428, { fi: 'Lentosää METAR', en: 'METAR reports' }],
