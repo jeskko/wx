@@ -5,7 +5,7 @@
   import Ticker from './components/Ticker.svelte';
   import Teletext from './teletext/Teletext.svelte';
   import { MusicPlayer, loadPlaylist, type MusicState } from './engine/audio';
-  import { loadConfig, saveConfig, slideOnFor, type Config } from './engine/config';
+  import { loadConfig, saveConfig, slideOnFor, slideUrl, type Config } from './engine/config';
   import { SLIDES } from './engine/registry';
   import type { SlideCtx, SlideDef } from './engine/types';
   import { t } from './i18n';
@@ -33,6 +33,7 @@
     ctx: SlideCtx;
     data: unknown;
     duration: number;
+    place: Place;
   }
   let shown = $state<Shown | null>(null);
   let keyCounter = 0;
@@ -74,6 +75,10 @@
     return seq;
   });
 
+  /** One slide only (a ?slide= link): hold it, refresh its data now and then, no progress bar. */
+  const single = $derived(sequence.length === 1);
+  const SINGLE_REFRESH_S = 300;
+
   /** Teletext mode runs its own page carousel (teletext/Teletext.svelte). */
   const teletext = $derived(config.theme === 'teletext');
 
@@ -98,9 +103,9 @@
           console.warn('slide', item.id, e);
         }
         if (data != null) {
-          shown = { key: ++keyCounter, def, ctx, data, duration: item.duration };
+          shown = { key: ++keyCounter, def, ctx, data, duration: item.duration, place: item.place };
           error = null;
-          schedule(item.duration);
+          schedule(single ? Math.max(item.duration, SINGLE_REFRESH_S) : item.duration);
           return;
         }
       }
@@ -145,6 +150,22 @@
   async function toggleMusic() {
     if (!player.available) player.configure(await loadPlaylist(config.music.playlists), config.music.streamUrl, config.music.volume);
     player.toggle();
+  }
+
+  // link to the slide on screen
+  let linkToast = $state<string | null>(null);
+  let linkTimer = 0;
+  async function copySlideLink() {
+    if (!shown) return;
+    const url = slideUrl(config, shown.def.id, shown.def.scope, shown.place);
+    try {
+      await navigator.clipboard.writeText(url);
+      linkToast = t(config.lang, 'linkCopied');
+      clearTimeout(linkTimer);
+      linkTimer = window.setTimeout(() => (linkToast = null), 2500);
+    } catch {
+      prompt('URL', url);
+    }
   }
 
   // --- kiosk helpers
@@ -196,6 +217,10 @@
       case 'f':
       case 'F':
         toggleFullscreen();
+        break;
+      case 'l':
+      case 'L':
+        if (!teletext) void copySlideLink();
         break;
       case 's':
       case 'S':
@@ -270,11 +295,13 @@
             <shown.def.component ctx={shown.ctx} data={shown.data} />
           </div>
         {/key}
-        <div class="progress" class:paused>
-          {#key shown.key}
-            <div class="bar" style:animation-duration={`${shown.duration}s`}></div>
-          {/key}
-        </div>
+        {#if !single}
+          <div class="progress" class:paused>
+            {#key shown.key}
+              <div class="bar" style:animation-duration={`${shown.duration}s`}></div>
+            {/key}
+          </div>
+        {/if}
       {:else}
         <div class="msg">{error ?? t(config.lang, 'loading')}</div>
       {/if}
@@ -302,11 +329,16 @@
       {#if musicWanted && musicState === 'playing'}
         <button title="N" onclick={skipTrack}>⏭</button>
       {/if}
+      {#if !teletext && shown}
+        <button title={t(config.lang, 'slideLink')} aria-label={t(config.lang, 'slideLink')} onclick={() => void copySlideLink()}>🔗</button>
+      {/if}
       <button title="F" onclick={toggleFullscreen}>⛶</button>
       <button title={t(config.lang, 'settings')} onclick={() => (showSettings = true)}>⚙</button>
     </div>
   {/if}
-  {#if nowPlaying}
+  {#if linkToast}
+    <div class="nowplaying">{linkToast}</div>
+  {:else if nowPlaying}
     <div class="nowplaying">♫ {nowPlaying}</div>
   {/if}
   {#if musicState === 'blocked' && !config.kiosk}

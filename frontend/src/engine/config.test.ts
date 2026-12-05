@@ -26,6 +26,31 @@ describe('config', () => {
   });
 });
 
+describe('single-slide links', () => {
+  const geo = { id: 'geo-656130', name: { fi: 'Pietarsaari', en: 'Jakobstad' }, lat: 63.67, lon: 22.7, country: 'FI', region: 'custom', icao: null, tz: 'Europe/Helsinki' };
+  const parse = (url: string) => {
+    const u = new URL(url);
+    let c = merge(DEFAULT_CONFIG, decodeConfig(new URLSearchParams(u.hash.slice(1)).get('c') ?? ''));
+    c = merge(c, fromQuery(u.searchParams));
+    return c;
+  };
+  it('round-trip a global, place, search-place and capital slide', async () => {
+    const { slideUrl } = await import('./config');
+    const base = merge(DEFAULT_CONFIG, { lang: 'en', theme: 'retro' });
+    const g = parse(slideUrl(base, 'pressure', 'global', null, 'https://wx.fi'));
+    expect(g.slides.filter((s) => s.enabled).map((s) => s.id)).toEqual(['pressure']);
+    expect([g.lang, g.theme]).toEqual(['en', 'retro']);
+    const pl = parse(slideUrl(base, 'current', 'place', { ...geo, id: 'oulu' } as never, 'https://wx.fi'));
+    expect(pl.places).toEqual(['oulu']);
+    const cu = parse(slideUrl(base, 'next36', 'place', geo as never, 'https://wx.fi'));
+    expect(cu.places).toEqual(['geo-656130']);
+    expect(cu.custom.map((p) => p.id)).toEqual(['geo-656130']);
+    const cap = parse(slideUrl(base, 'capital', 'capital', { ...geo, id: 'cap-tokyo' } as never, 'https://wx.fi'));
+    expect(cap.capitals).toEqual(['tokyo']);
+    expect(cap.slides.filter((s) => s.enabled).map((s) => s.id)).toEqual(['capital']);
+  });
+});
+
 describe('per-place slide matrix', () => {
   it('validates the off map and drops unknown slides', async () => {
     const { slideOnFor } = await import('./config');

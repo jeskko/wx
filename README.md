@@ -209,6 +209,9 @@ npm run shots -- https://wx.fi/ shots   # Playwright smoke test: screenshot ever
 
 URL options: `?place=oulu,helsinki&lang=en&theme=modern&slides=current,aurora&kiosk=1&music=0&playlist=synth&decode=metar,taf`,
 or a full config as `#c=<base64url JSON>` (the settings dialog has "Copy share link").
+A single slide: `?slide=pressure` (or `?slide=current&place=oulu`, `?slide=capital&capitals=tokyo`) holds that
+slide on screen without a progress bar and re-loads its data every 5 minutes; the 🔗 corner button (or the L key)
+copies such a link for the slide being shown, with the viewer's language and theme.
 Themes: `retro`, `modern` (default) and `teletext` (https://wx.fi/?theme=teletext, see Teletext mode).
 Keys: ← → browse, space pause, M music on/off, N next track, F fullscreen, S settings (teletext mode adds its own, see above).
 The corner buttons (GitHub link, ♫, ⏭, ⛶, ⚙) are hidden in kiosk mode; music starts on its own when the

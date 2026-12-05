@@ -6,6 +6,8 @@ const fi = {
   noData: 'Tietoja ei saatavilla',
   stale: 'vanhentunutta tietoa',
   settings: 'Asetukset',
+  slideLink: 'Kopioi linkki tähän sivuun (L)',
+  linkCopied: 'Linkki kopioitu',
 
   'slide.current': 'Sää nyt',
   'slide.regional': 'Säähavainnot',
@@ -129,6 +131,8 @@ const en: Record<Key, string> = {
   noData: 'No data available',
   stale: 'stale data',
   settings: 'Settings',
+  slideLink: 'Copy a link to this slide (L)',
+  linkCopied: 'Link copied',
 
   'slide.current': 'Current Conditions',
   'slide.regional': 'Regional Observations',

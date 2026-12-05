@@ -3,6 +3,8 @@
 // URL examples:
 //   /?place=oulu,helsinki&lang=en
 //   /?kiosk=1&slides=current,next36,extended&theme=retro   (theme=teletext: Teksti-TV mode)
+//   /?slide=pressure   (just this slide, held on screen and refreshed; see slideUrl)
+//   /?slide=current&place=oulu   /?slide=capital&capitals=tokyo
 //   /?playlist=synth,synthwave   (music playlists, see music/playlists.json)
 //   /?decode=metar,taf   (METAR / TAF in plain language)
 //   /#c=eyJwbGFjZXMiOlsib3VsdSJdfQ   (full config, base64url JSON; see encodeConfig)
@@ -235,7 +237,8 @@ export function fromQuery(q: URLSearchParams): Partial<Config> {
     p.decodeMetar = all || ds.includes('metar');
     p.decodeTaf = all || ds.includes('taf');
   }
-  const slides = q.get('slides');
+  // ?slide=<id> is ?slides= with one id: the player then holds that slide (see App.svelte)
+  const slides = q.get('slides') ?? q.get('slide');
   if (slides) {
     const ids = slides.split(',').map((s) => s.trim());
     p.slides = [
@@ -243,6 +246,8 @@ export function fromQuery(q: URLSearchParams): Partial<Config> {
       ...DEFAULT_SLIDES.filter((d) => !ids.includes(d.id)).map((d) => ({ ...d, enabled: false })),
     ];
   }
+  const caps = q.get('capitals') ?? q.get('capital');
+  if (caps) p.capitals = caps.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   if (q.has('kiosk')) p.kiosk = q.get('kiosk') !== '0';
   if (q.has('music') || q.has('playlist'))
     p.music = {
@@ -292,4 +297,28 @@ export function saveConfig(c: Config): void {
 
 export function shareUrl(c: Config, origin = window.location.origin): string {
   return `${origin}/#c=${encodeConfig(c)}`;
+}
+
+/**
+ * A link that shows one slide only: for a place slide the place, for a capital slide the
+ * capital. A place from the place search has no id the recipient knows, so it travels in the
+ * #c= part. Language and theme are the sender's, so the link shows what they saw.
+ */
+export function slideUrl(
+  c: Config,
+  slideId: string,
+  scope: 'place' | 'global' | 'capital',
+  place: Place | null,
+  origin = window.location.origin,
+): string {
+  const q = new URLSearchParams({ slide: slideId });
+  let hash = '';
+  if (scope === 'place' && place) {
+    if (place.id.startsWith('geo-')) hash = `#c=${encodeConfig({ custom: [place], places: [place.id] })}`;
+    else q.set('place', place.id);
+  }
+  if (scope === 'capital' && place) q.set('capitals', place.id.replace(/^cap-/, ''));
+  q.set('lang', c.lang);
+  q.set('theme', c.theme);
+  return `${origin}/?${q}${hash}`;
 }
