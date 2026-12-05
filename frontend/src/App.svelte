@@ -5,7 +5,7 @@
   import Ticker from './components/Ticker.svelte';
   import Teletext from './teletext/Teletext.svelte';
   import { MusicPlayer, loadPlaylist, type MusicState } from './engine/audio';
-  import { loadConfig, saveConfig, slideOnFor, slideUrl, type Config } from './engine/config';
+  import { loadConfig, pageParam, pageUrl, saveConfig, slideOnFor, slideUrl, type Config } from './engine/config';
   import { SLIDES } from './engine/registry';
   import type { SlideCtx, SlideDef } from './engine/types';
   import { t } from './i18n';
@@ -152,12 +152,18 @@
     player.toggle();
   }
 
-  // link to the slide on screen
+  // link to the slide (or teletext page) on screen
+  const pinnedPage = pageParam(new URLSearchParams(window.location.search));
+  let ttPage = $state<number | null>(null);
   let linkToast = $state<string | null>(null);
   let linkTimer = 0;
   async function copySlideLink() {
-    if (!shown) return;
-    const url = slideUrl(config, shown.def.id, shown.def.scope, shown.place);
+    let url: string;
+    if (teletext) {
+      if (ttPage == null) return;
+      url = pageUrl(config, ttPage);
+    } else if (shown) url = slideUrl(config, shown.def.id, shown.def.scope, shown.place);
+    else return;
     try {
       await navigator.clipboard.writeText(url);
       linkToast = t(config.lang, 'linkCopied');
@@ -220,7 +226,7 @@
         break;
       case 'l':
       case 'L':
-        if (!teletext) void copySlideLink();
+        void copySlideLink();
         break;
       case 's':
       case 'S':
@@ -283,7 +289,7 @@
 <div class="viewport">
   {#if teletext}
     {#if started}
-      <Teletext {config} places={places.length ? places : allPlaces.slice(0, 1)} />
+      <Teletext {config} places={places.length ? places : allPlaces.slice(0, 1)} page={pinnedPage} onpage={(n) => (ttPage = n)} />
     {/if}
   {:else}
   <div class="stage" style:transform={`translate(-50%, -50%) scale(${scale})`}>
@@ -329,7 +335,7 @@
       {#if musicWanted && musicState === 'playing'}
         <button title="N" onclick={skipTrack}>⏭</button>
       {/if}
-      {#if !teletext && shown}
+      {#if teletext ? ttPage != null : shown}
         <button title={t(config.lang, 'slideLink')} aria-label={t(config.lang, 'slideLink')} onclick={() => void copySlideLink()}>🔗</button>
       {/if}
       <button title="F" onclick={toggleFullscreen}>⛶</button>

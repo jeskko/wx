@@ -51,6 +51,20 @@ describe('single-slide links', () => {
   });
 });
 
+describe('teletext page links', () => {
+  it('?page= picks teletext unless a theme is given, and is range-checked', async () => {
+    const { pageParam, pageUrl } = await import('./config');
+    expect(fromQuery(new URLSearchParams('page=412')).theme).toBe('teletext');
+    expect(fromQuery(new URLSearchParams('page=412&theme=retro')).theme).toBe('retro');
+    expect(pageParam(new URLSearchParams('page=412'))).toBe(412);
+    expect(pageParam(new URLSearchParams('page=99'))).toBeNull();
+    expect(pageParam(new URLSearchParams('page=4x2'))).toBeNull();
+    const u = new URL(pageUrl(merge(DEFAULT_CONFIG, { lang: 'en' }), 611, 'https://wx.fi'));
+    expect(merge(DEFAULT_CONFIG, fromQuery(u.searchParams))).toMatchObject({ theme: 'teletext', lang: 'en' });
+    expect(pageParam(u.searchParams)).toBe(611);
+  });
+});
+
 describe('per-place slide matrix', () => {
   it('validates the off map and drops unknown slides', async () => {
     const { slideOnFor } = await import('./config');

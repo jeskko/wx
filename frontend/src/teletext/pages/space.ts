@@ -251,8 +251,9 @@ const tropo: PageDef = {
       L.blit(bm, top, 0);
       for (let r = top; r < top + Math.ceil(m.h / 3); r++) L.hold.add(r);
       // time + legend on the right
-      L.text(4, 28, h === 0 ? (fi(e) ? 'NYT' : 'NOW') : `+${h} h`, C.Yellow, { dh: true });
-      L.text(6, 28, `${wd(e.lang, tm, TZ)} ${hm(e.lang, Math.round(tm / 3600_000) * 3600_000, TZ)}`, C.White);
+      // (not double height: that would hide the map row below)
+      L.text(4, 28, h === 0 ? (fi(e) ? 'NYT' : 'NOW') : `+${h} h`, C.Yellow);
+      L.text(5, 28, `${wd(e.lang, tm, TZ)} ${hm(e.lang, Math.round(tm / 3600_000) * 3600_000, TZ)}`, C.White);
       LEVELS.forEach((w, k) => {
         if (k < 2) return;
         L.mosaicCell(8 + k, 28, 0x7f, TROPO_C[k] as C);

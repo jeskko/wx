@@ -5,6 +5,7 @@
 //   /?kiosk=1&slides=current,next36,extended&theme=retro   (theme=teletext: Teksti-TV mode)
 //   /?slide=pressure   (just this slide, held on screen and refreshed; see slideUrl)
 //   /?slide=current&place=oulu   /?slide=capital&capitals=tokyo
+//   /?page=412   (a teletext page; implies theme=teletext; see pageUrl)
 //   /?playlist=synth,synthwave   (music playlists, see music/playlists.json)
 //   /?decode=metar,taf   (METAR / TAF in plain language)
 //   /#c=eyJwbGFjZXMiOlsib3VsdSJdfQ   (full config, base64url JSON; see encodeConfig)
@@ -218,6 +219,12 @@ export function decodeConfig(s: string): Partial<Config> | null {
   }
 }
 
+/** ?page=<100-899>: a teletext page to show instead of the carousel. */
+export function pageParam(q: URLSearchParams): number | null {
+  const n = Number(q.get('page'));
+  return Number.isInteger(n) && n >= 100 && n <= 899 ? n : null;
+}
+
 /** Parse simple query parameters into a partial config. */
 export function fromQuery(q: URLSearchParams): Partial<Config> {
   const p: Partial<Config> = {};
@@ -225,6 +232,7 @@ export function fromQuery(q: URLSearchParams): Partial<Config> {
   if (lang === 'fi' || lang === 'en') p.lang = lang;
   const theme = q.get('theme');
   if (THEMES.includes(theme as Theme)) p.theme = theme as Theme;
+  else if (pageParam(q) != null) p.theme = 'teletext';
   const place = q.get('place') ?? q.get('places');
   if (place) p.places = place.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
   const ap = q.get('airports');
@@ -321,4 +329,9 @@ export function slideUrl(
   q.set('lang', c.lang);
   q.set('theme', c.theme);
   return `${origin}/?${q}${hash}`;
+}
+
+/** A link to one teletext page. */
+export function pageUrl(c: Config, page: number, origin = window.location.origin): string {
+  return `${origin}/?page=${page}&lang=${c.lang}`;
 }

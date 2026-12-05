@@ -131,7 +131,7 @@ const en: Record<Key, string> = {
   noData: 'No data available',
   stale: 'stale data',
   settings: 'Settings',
-  slideLink: 'Copy a link to this slide (L)',
+  slideLink: 'Copy a link to this slide or page (L)',
   linkCopied: 'Link copied',
 
   'slide.current': 'Current Conditions',

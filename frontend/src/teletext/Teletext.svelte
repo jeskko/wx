@@ -13,11 +13,24 @@
   import { frame, makeEnv } from './service';
   import { loadFont, paint } from './render';
 
-  let { config, places }: { config: Config; places: Place[] } = $props();
+  let {
+    config,
+    places,
+    page = null,
+    onpage,
+  }: {
+    config: Config;
+    places: Place[];
+    /** ?page= link: show this page instead of the carousel, come back to it after browsing */
+    page?: number | null;
+    /** the page on screen, for the link button */
+    onpage?: (num: number) => void;
+  } = $props();
   const L = $derived(config.lang);
 
   const IDLE_MS = 120_000; // manual selection returns to the carousel after this
   const CACHE_MS = 90_000;
+  const PINNED_REFRESH_MS = 300_000;
 
   let canvas: HTMLCanvasElement | undefined = $state();
   let box = $state({ w: 800, h: 600 });
@@ -138,8 +151,12 @@
     manual = true;
     clearTimeout(idleTimer);
     idleTimer = window.setTimeout(() => {
-      manual = false;
       hold = false;
+      if (page) {
+        void goto(page, false);
+        return;
+      }
+      manual = false;
       // carry on from the page shown, or from the start
       seqPos = seq.findIndex((s) => s.num === pageNum);
       void next();
@@ -301,6 +318,8 @@
     untrack(draw);
   });
 
+  $effect(() => onpage?.(pageNum));
+
   // redraw on any state change
   $effect(() => {
     void [subs, subIdx, pageNum, typed, rolling, wanted, hold, now, flashOn, L];
@@ -341,10 +360,25 @@
     }, 125);
     window.addEventListener('resize', resize);
     seqPos = -1;
-    untrack(() => void next());
+    let refresh = 0;
+    untrack(() => {
+      if (!page) return void next();
+      // a pinned page: never runs the carousel; rebuilt every 5 minutes so it stays current
+      manual = true;
+      void goto(page, false);
+      const pinned = page;
+      refresh = window.setInterval(async () => {
+        if (pageNum !== pinned || hold || typed || wanted != null) return;
+        cache.delete(pinned);
+        const keep = subIdx;
+        if (await goto(pinned, true)) subIdx = Math.min(keep, subs.length - 1);
+        else scheduleSub();
+      }, PINNED_REFRESH_MS);
+    });
     return () => {
       alive = false;
       clearInterval(tick);
+      clearInterval(refresh);
       clearTimeout(subTimer);
       clearTimeout(idleTimer);
       window.removeEventListener('resize', resize);

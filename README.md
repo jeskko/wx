@@ -212,6 +212,8 @@ or a full config as `#c=<base64url JSON>` (the settings dialog has "Copy share l
 A single slide: `?slide=pressure` (or `?slide=current&place=oulu`, `?slide=capital&capitals=tokyo`) holds that
 slide on screen without a progress bar and re-loads its data every 5 minutes; the 🔗 corner button (or the L key)
 copies such a link for the slide being shown, with the viewer's language and theme.
+In teletext mode `?page=412` (theme teletext implied) holds that page instead of running the carousel, rebuilds it
+every 5 minutes and returns to it 2 minutes after browsing elsewhere; the same button copies a link to the page shown.
 Themes: `retro`, `modern` (default) and `teletext` (https://wx.fi/?theme=teletext, see Teletext mode).
 Keys: ← → browse, space pause, M music on/off, N next track, F fullscreen, S settings (teletext mode adds its own, see above).
 The corner buttons (GitHub link, ♫, ⏭, ⛶, ⚙) are hidden in kiosk mode; music starts on its own when the
