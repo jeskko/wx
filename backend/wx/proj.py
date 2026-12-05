@@ -54,4 +54,7 @@ EXTENTS = {
     "fi": (-280000.0, 6560000.0, 1120000.0, 7840000.0),
     # Fennoscandia for the aurora oval
     "nordic": (-900000.0, 6150000.0, 1500000.0, 8050000.0),
+    # Fennoscandia down to northern Germany: the HARMONIE domain's southern edge (~51 N) is the
+    # bottom-left corner (tropo and pressure maps)
+    "nordic-wide": (-1000000.0, 5850000.0, 1500000.0, 8050000.0),
 }

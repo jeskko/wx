@@ -341,7 +341,7 @@ const pressure: PageDef = {
   async build(e) {
     const d = await e.prep<PressureData>('pressure');
     if (!d) return null;
-    const base = await loadBasemap('nordic');
+    const base = await loadBasemap('nordic-wide');
     const g = d.grid;
     // the slide's whole map, columns 1-27 (column 0 holds each row's first attribute), rows 3-20
     const m = rasterize(base, { extent: base.extent, maxW: 54, maxH: 54 });

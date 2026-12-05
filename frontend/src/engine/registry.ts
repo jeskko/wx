@@ -477,12 +477,18 @@ const NORDIC_LABELS: [string, 'left' | 'right'][] = [
   ['trondheim', 'left'], ['helsinki', 'right'], ['stockholm', 'left'], ['oslo', 'left'],
 ];
 
+// map-label-only cities (not places with forecasts), for the maps that reach northern Germany
+const LABEL_CITIES: Record<string, { lat: number; lon: number; name: Record<Lang, string> }> = {
+  berlin: { lat: 52.52, lon: 13.405, name: { fi: 'Berliini', en: 'Berlin' } },
+  hamburg: { lat: 53.551, lon: 9.994, name: { fi: 'Hampuri', en: 'Hamburg' } },
+  gdansk: { lat: 54.352, lon: 18.646, name: { fi: 'Gdańsk', en: 'Gdańsk' } },
+};
+
 async function labelsFor(ids: [string, 'left' | 'right'][], lang: Lang): Promise<MapLabel[]> {
   const pf = await soft(api.places());
-  if (!pf) return [];
   const out: MapLabel[] = [];
   for (const [id, side] of ids) {
-    const p = pf.places.find((x) => x.id === id);
+    const p = pf?.places.find((x) => x.id === id) ?? LABEL_CITIES[id];
     if (p) out.push({ lat: p.lat, lon: p.lon, text: p.name[lang], side });
   }
   return out;
@@ -567,7 +573,7 @@ const cloudMap: SlideDef<CloudData> = {
 // VHF/UHF tropo: map labels and the places listed beside the map
 const TROPO_LABELS: [string, 'left' | 'right'][] = [
   ['oulu', 'right'], ['trondheim', 'left'], ['helsinki', 'right'], ['stockholm', 'left'], ['oslo', 'left'],
-  ['tallinn', 'right'], ['riga', 'right'], ['copenhagen', 'left'], ['vaasa', 'left'],
+  ['tallinn', 'right'], ['riga', 'right'], ['copenhagen', 'right'], ['vaasa', 'left'], ['berlin', 'right'], ['hamburg', 'right'],
 ];
 const TROPO_POINTS = ['helsinki', 'turku', 'oulu', 'stockholm', 'tallinn', 'copenhagen'];
 
@@ -577,7 +583,7 @@ const tropoMap: SlideDef<TropoData> = {
   scope: 'global',
   component: TropoMap,
   async prepare({ lang, now }) {
-    const [base, idx, labels, pf] = await Promise.all([loadBasemap('nordic'), soft(api.tropo()), labelsFor(TROPO_LABELS, lang), soft(api.places())]);
+    const [base, idx, labels, pf] = await Promise.all([loadBasemap('nordic-wide'), soft(api.tropo()), labelsFor(TROPO_LABELS, lang), soft(api.places())]);
     if (!idx || now.getTime() - Date.parse(idx.updated) > 12 * 3600_000) return null;
     const grid = await soft(loadTropo(idx, now.getTime()), 15000);
     if (!grid || grid.times.length < 4) return null;
@@ -591,6 +597,7 @@ const tropoMap: SlideDef<TropoData> = {
 // sea-level pressure: map labels and the places listed beside the map
 const PRESSURE_LABELS: [string, 'left' | 'right'][] = [
   ['oulu', 'right'], ['helsinki', 'right'], ['stockholm', 'left'], ['oslo', 'left'], ['copenhagen', 'right'], ['tromso', 'left'],
+  ['berlin', 'right'], ['riga', 'right'],
 ];
 const PRESSURE_POINTS = ['helsinki', 'oulu', 'rovaniemi', 'stockholm', 'oslo', 'tallinn'];
 
@@ -600,7 +607,7 @@ const pressureMap: SlideDef<PressureData> = {
   scope: 'global',
   component: PressureMap,
   async prepare({ lang, now }) {
-    const [base, idx, labels, pf] = await Promise.all([loadBasemap('nordic'), soft(api.pressure()), labelsFor(PRESSURE_LABELS, lang), soft(api.places())]);
+    const [base, idx, labels, pf] = await Promise.all([loadBasemap('nordic-wide'), soft(api.pressure()), labelsFor(PRESSURE_LABELS, lang), soft(api.places())]);
     if (!idx || now.getTime() - Date.parse(idx.updated) > 12 * 3600_000) return null;
     const loaded = await soft(loadPressure(idx, now.getTime()), 15000);
     if (!loaded || loaded.grid.times.length < 12) return null;

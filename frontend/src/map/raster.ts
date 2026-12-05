@@ -116,7 +116,7 @@ export function decodeTropoFrame(rgba: Uint8ClampedArray, nx: number, ny: number
 let tropoCache: { key: string; grid: Grid } | null = null;
 
 /** All tropo frames from the one before `fromMs` on, as a Grid with fields 'tropo' and 'ductTop'. */
-export async function loadTropo(index: TropoIndex, fromMs: number, extent = 'nordic'): Promise<Grid | null> {
+export async function loadTropo(index: TropoIndex, fromMs: number, extent = 'nordic-wide'): Promise<Grid | null> {
   const all = index.times.map((t, i) => ({ t, f: index.files[i] }));
   const first = Math.max(0, all.findIndex(({ t }) => Date.parse(t) > fromMs) - 1);
   const keep = all.slice(first);
@@ -188,7 +188,7 @@ let pressureCache: { key: string; grid: Grid; centres: PressureCentre[][] } | nu
 export async function loadPressure(
   index: PressureIndex,
   fromMs: number,
-  extent = 'nordic',
+  extent = 'nordic-wide',
 ): Promise<{ grid: Grid; centres: PressureCentre[][] } | null> {
   const all = index.times.map((t, i) => ({ t, f: index.files[i], c: index.centres[i] ?? [] }));
   const first = Math.max(0, all.findIndex(({ t }) => Date.parse(t) > fromMs - 3 * 3600_000) - 1);

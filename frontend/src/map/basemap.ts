@@ -37,7 +37,8 @@ const cache = new Map<ExtentName, Promise<Basemap>>();
 export function loadBasemap(name: ExtentName): Promise<Basemap> {
   let p = cache.get(name);
   if (!p) {
-    p = (name === 'fi' ? import('./basemap-fi.json') : import('./basemap-nordic.json')).then((m) => m.default as unknown as Basemap);
+    const mod = name === 'fi' ? import('./basemap-fi.json') : name === 'nordic' ? import('./basemap-nordic.json') : import('./basemap-nordic-wide.json');
+    p = mod.then((m) => m.default as unknown as Basemap);
     cache.set(name, p);
   }
   return p;

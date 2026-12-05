@@ -46,12 +46,14 @@ export function inverse(e: number, nm: number): [number, number] {
   return [(phi * 180) / Math.PI, (lam * 180) / Math.PI];
 }
 
-export type ExtentName = 'fi' | 'nordic';
+export type ExtentName = 'fi' | 'nordic' | 'nordic-wide';
 export type Extent = [number, number, number, number]; // xmin, ymin, xmax, ymax (m)
 
 export const EXTENTS: Record<ExtentName, Extent> = {
   fi: [-280000, 6560000, 1120000, 7840000],
   nordic: [-900000, 6150000, 1500000, 8050000],
+  // down to northern Germany: the HARMONIE domain (tropo, pressure)
+  'nordic-wide': [-1000000, 5850000, 1500000, 8050000],
 };
 
 export type Forward = (lat: number, lon: number) => [number, number];

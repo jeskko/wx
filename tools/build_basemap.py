@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 from wx import proj  # noqa: E402
 
-TOLERANCE = {"fi": 1200.0, "nordic": 3000.0}  # Douglas-Peucker, metres
+TOLERANCE = {"fi": 1200.0, "nordic": 3000.0, "nordic-wide": 3000.0}  # Douglas-Peucker, metres
 
 
 # ------------------------------------------------------------------ geometry helpers

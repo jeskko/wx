@@ -14,8 +14,8 @@ Output layout (all JSON, relative to DATA_DIR):
   nowcast/<place>.json   MET Norway radar nowcast, 5-min precipitation for the next 90 min
   grid/fi.json           24 h of wind/cloud/precip/temperature on a 50 km map-space grid
   fields/fi/index.json   24 h of HARMONIE cloud/precip/temperature at 5 km as hourly RGB PNGs
-  tropo/nordic/index.json 48 h VHF/UHF tropo (ducting) index from HARMONIE model levels, 3-hourly PNGs
-  pressure/nordic/index.json 48 h HARMONIE sea-level pressure, hourly 20 km PNGs + high/low centres
+  tropo/nordic-wide/index.json 48 h VHF/UHF tropo (ducting) index from HARMONIE model levels, 3-hourly PNGs
+  pressure/nordic-wide/index.json 48 h HARMONIE sea-level pressure, hourly 20 km PNGs + high/low centres
   space.json             the Sun (active regions on SDO images space/hmi.jpg + space/aia193.jpg), sunspot
                          number, solar cycle, GOES X-rays/flares/protons, NOAA R/S/G scales, Oulu neutron
                          monitor (NMDB)
@@ -583,7 +583,7 @@ def job_hf() -> dict:
     return {"ssn": data["ssn"], "open_now": open_now, "drap_event": bool(data["drap"] and data["drap"]["event"])}
 
 
-PRESSURE_EXTENT = "nordic"
+PRESSURE_EXTENT = "nordic-wide"
 PRESSURE_HOURS = 48
 
 
@@ -628,7 +628,7 @@ def job_pressure() -> dict:
     return {"frames": len(frames), "origin": iso(origin), "bytes": len(nc), "centres": sum(len(c) for _, _, c in frames)}
 
 
-TROPO_EXTENT = "nordic"
+TROPO_EXTENT = "nordic-wide"
 TROPO_HOURS = 48
 TROPO_STEP_H = 3
 TROPO_BUDGET_S = 100  # per bake tick; the whole bake must finish within the unit's 240 s timeout
@@ -643,7 +643,7 @@ def job_tropo() -> dict:
     t0 = time.monotonic()
     rel = f"tropo/{TROPO_EXTENT}"
     folder = settings.DATA_DIR / rel
-    build_path = settings.STATE_DIR / "tropo_build.json"
+    build_path = settings.STATE_DIR / f"tropo_build_{TROPO_EXTENT}.json"  # a build is for one extent
     published = None
     try:
         published = json.loads((folder / "index.json").read_text())

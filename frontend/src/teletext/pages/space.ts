@@ -226,10 +226,10 @@ const tropo: PageDef = {
   async build(e) {
     const d = await e.prep<TropoData>('tropo');
     if (!d) return null;
-    const base = await loadBasemap('nordic');
+    const base = await loadBasemap('nordic-wide');
     const g = d.grid;
     // the area the slide shows, fitted into columns 0-27, rows 3-22
-    const m = rasterize(base, { extent: [-450_000, 6_150_000, 1_000_000, 7_800_000], maxW: 54, maxH: 60 });
+    const m = rasterize(base, { extent: [-650_000, 5_850_000, 1_000_000, 7_800_000], maxW: 54, maxH: 60 });
     const coast = outline(m, 1);
     const offsets = [0, 12, 24, 36].filter((h) => e.now.getTime() + h * 3600_000 <= g.times[g.times.length - 1]);
     const LEVELS = fi(e) ? ['normaali', 'hieman parempi', 'parantunut', 'kanavoituu', 'voimakas'] : ['normal', 'slightly up', 'enhanced', 'ducting', 'strong duct'];
