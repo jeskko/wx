@@ -141,7 +141,19 @@ export function esChance(band: EsBand, d: number, midLon: number, t: Date): numb
 // ITU-R P.843: the sporadic meteor rate varies sinusoidally through the day (maximum near local dawn,
 // when the observer faces the Earth's orbital motion) with a seasonal factor (northern maximum in
 // July–August). Shower activity follows the IMO profile ZHR(t) = ZHRmax·10^(−B·|t − tmax|), here
-// with B expressed per day; the useful rate scales with the sine of the radiant altitude.
+// with B expressed per day. The visual sin(altitude) correction does not suit radio: forward scatter
+// over 1000–2000 km works well with a low radiant (trails lie across the path), so radiantWeight()
+// gives full weight from about 8° to 60°, a ramp near the horizon and somewhat less when overhead.
+// Checked against MSK144 reception in Taivalkoski around the 2026 Geminids: plenty of midday decodes
+// with the radiant only a few degrees up at the path midpoint.
+
+/** Radio (forward scatter) weight of a shower by radiant altitude in degrees, 0…1. */
+export function radiantWeight(alt: number): number {
+  if (alt <= 0) return 0;
+  if (alt < 8) return alt / 8;
+  if (alt <= 60) return 1;
+  return 1 - (0.4 * (alt - 60)) / 30;
+}
 
 export interface Shower {
   fi: string;
@@ -209,7 +221,7 @@ export function meteorNow(t: Date, lat: number, lon: number): MeteorNow {
   const showers = METEOR_SHOWERS.map((s) => {
     const zhr = showerZhr(s, t);
     const alt = zhr ? horizontal({ ra: s.ra * D, dec: s.dec * D }, t, lat, lon).alt : -90;
-    return { s, zhr, alt, contrib: zhr * Math.max(0, Math.sin(alt * D)) };
+    return { s, zhr, alt, contrib: zhr * radiantWeight(alt) };
   })
     .filter((x) => x.contrib >= 1 || x.zhr >= 5)
     .sort((a, b) => b.contrib - a.contrib || b.zhr - a.zhr);

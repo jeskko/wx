@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ES_BANDS, auroraLevel, esChance, esGamma, esPathLength, foEsCurve, meteorNow, pctExceeding, requiredFoEs, showerZhr, METEOR_SHOWERS } from './vhf';
+import { ES_BANDS, auroraLevel, esChance, esGamma, esPathLength, foEsCurve, meteorNow, pctExceeding, radiantWeight, requiredFoEs, showerZhr, METEOR_SHOWERS } from './vhf';
 
 describe('ITU-R P.534 sporadic-E formulas', () => {
   it('reproduces Fig. 1 magnitudes', () => {
@@ -82,5 +82,15 @@ describe('radio aurora rule of thumb', () => {
     // thirds: 4.67 ("5−") shows as 5 and is classified as 5
     expect(auroraLevel(4.67)).toBe(2);
     expect(auroraLevel(3.33)).toBe(0);
+  });
+});
+
+describe('radiant weight for forward scatter', () => {
+  it('is zero below the horizon, full at low-to-mid heights, reduced overhead', () => {
+    expect(radiantWeight(-3)).toBe(0);
+    expect(radiantWeight(4)).toBeCloseTo(0.5, 6);
+    expect(radiantWeight(10)).toBe(1);
+    expect(radiantWeight(60)).toBe(1);
+    expect(radiantWeight(90)).toBeCloseTo(0.6, 6);
   });
 });
