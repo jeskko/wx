@@ -64,6 +64,15 @@ describe('meteor scatter', () => {
     expect(showerZhr(q, new Date('2026-01-10T12:00:00Z'))).toBe(0);
     const gem = METEOR_SHOWERS.find((s) => s.en === 'Geminids')!;
     expect(showerZhr(gem, new Date('2026-12-15T12:00:00Z'))).toBeLessThan(showerZhr(gem, new Date('2026-12-14T12:00:00Z')));
+    // slow rise, fast fall: two days before the peak is stronger than two days after
+    expect(showerZhr(gem, new Date('2026-12-12T12:00:00Z'))).toBeGreaterThan(20);
+    expect(showerZhr(gem, new Date('2026-12-16T12:00:00Z'))).toBeLessThan(5);
+  });
+  it('lists an active shower even while its radiant is below the horizon', () => {
+    const m = meteorNow(new Date('2026-12-12T13:00:00Z'), 55.5, 16.5);
+    const gem = m.showers.find((x) => x.s.en === 'Geminids')!;
+    expect(gem).toBeDefined();
+    expect(gem.alt).toBeLessThan(5);
   });
 });
 

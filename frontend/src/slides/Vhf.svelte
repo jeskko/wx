@@ -89,7 +89,7 @@
         {#each met.showers.slice(0, 3) as x (x.s.en)}
           <li>
             <b>{x.s[L]}</b>{x.s.day ? (L === 'fi' ? ' (päiväparvi)' : ' (daytime shower)') : ''}<br />
-            <small>ZHR {num(L, Math.round(x.zhr))} · {L === 'fi' ? 'radiantti' : 'radiant'} {num(L, Math.round(x.alt))}°</small>
+            <small>ZHR {num(L, Math.round(x.zhr))} · {#if x.alt > 0}{L === 'fi' ? 'radiantti' : 'radiant'} {num(L, Math.round(x.alt))}°{:else}{L === 'fi' ? 'radiantti horisontin alla' : 'radiant below horizon'}{/if}</small>
           </li>
         {/each}
       </ul>

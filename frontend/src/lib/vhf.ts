@@ -149,8 +149,10 @@ export interface Shower {
   /** month-day of maximum (UTC; varies by about a day from year to year) */
   peak: string;
   zhr: number;
-  /** IMO-style slope, log10 ZHR per day from the peak */
+  /** IMO-style slope, log10 ZHR per day from the peak (after the peak, and before it unless bRise is set) */
   b: number;
+  /** slope before the peak, for showers that rise and fall at different rates */
+  bRise?: number;
   /** radiant at maximum, degrees */
   ra: number;
   dec: number;
@@ -168,7 +170,7 @@ export const METEOR_SHOWERS: Shower[] = [
   { fi: 'Perseidit', en: 'Perseids', peak: '08-12', zhr: 100, b: 0.3, ra: 48, dec: 58 },
   { fi: 'Orionidit', en: 'Orionids', peak: '10-21', zhr: 20, b: 0.15, ra: 95, dec: 16 },
   { fi: 'Leonidit', en: 'Leonids', peak: '11-17', zhr: 15, b: 0.5, ra: 152, dec: 22 },
-  { fi: 'Geminidit', en: 'Geminids', peak: '12-14', zhr: 150, b: 0.5, ra: 112, dec: 33 },
+  { fi: 'Geminidit', en: 'Geminids', peak: '12-14', zhr: 150, b: 0.81, bRise: 0.39, ra: 112, dec: 33 },
   { fi: 'Ursidit', en: 'Ursids', peak: '12-22', zhr: 10, b: 0.9, ra: 217, dec: 76 },
 ];
 
@@ -178,9 +180,10 @@ export function showerZhr(s: Shower, t: Date): number {
   let best = Infinity;
   for (const yy of [y - 1, y, y + 1]) {
     const pk = Date.parse(`${yy}-${s.peak}T12:00:00Z`);
-    best = Math.min(best, Math.abs(t.getTime() - pk) / 86400_000);
+    const d = (t.getTime() - pk) / 86400_000;
+    best = Math.min(best, (d < 0 ? (s.bRise ?? s.b) : s.b) * Math.abs(d));
   }
-  const z = s.zhr * 10 ** (-s.b * best);
+  const z = s.zhr * 10 ** -best;
   return z < 1 ? 0 : z;
 }
 
@@ -196,7 +199,7 @@ export function sporadicRate(t: Date, lon: number): number {
 export interface MeteorNow {
   index: number;
   sporadic: number;
-  /** showers contributing now, strongest first */
+  /** active showers (ZHR ≥ 5, or contributing now), strongest contribution first; radiant may be below the horizon */
   showers: { s: Shower; zhr: number; alt: number; contrib: number }[];
   level: 0 | 1 | 2 | 3;
 }
@@ -208,8 +211,8 @@ export function meteorNow(t: Date, lat: number, lon: number): MeteorNow {
     const alt = zhr ? horizontal({ ra: s.ra * D, dec: s.dec * D }, t, lat, lon).alt : -90;
     return { s, zhr, alt, contrib: zhr * Math.max(0, Math.sin(alt * D)) };
   })
-    .filter((x) => x.contrib >= 1)
-    .sort((a, b) => b.contrib - a.contrib);
+    .filter((x) => x.contrib >= 1 || x.zhr >= 5)
+    .sort((a, b) => b.contrib - a.contrib || b.zhr - a.zhr);
   const index = sporadic + showers.reduce((a, x) => a + x.contrib, 0);
   const level = index >= 60 ? 3 : index >= 22 ? 2 : index >= 9 ? 1 : 0;
   return { index, sporadic, showers, level };
