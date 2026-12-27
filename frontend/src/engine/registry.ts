@@ -33,6 +33,7 @@ import CloudMap, { type CloudData } from '../slides/CloudMap.svelte';
 import TropoMap, { type TropoData } from '../slides/TropoMap.svelte';
 import PressureMap, { type PressureData } from '../slides/PressureMap.svelte';
 import Hf, { type HfData } from '../slides/Hf.svelte';
+import { liveMuf } from '../lib/hf';
 import Vhf, { type VhfData } from '../slides/Vhf.svelte';
 import Sun, { type SunData } from '../slides/Sun.svelte';
 import SpaceWeather, { type SpaceWxData } from '../slides/SpaceWeather.svelte';
@@ -624,13 +625,13 @@ const hfSlide: SlideDef<HfData> = {
   scope: 'global',
   component: Hf,
   async prepare({ now }) {
-    const [hf, a] = await Promise.all([soft(api.hf()), soft(api.aurora())]);
+    const [hf, a, live] = await Promise.all([soft(api.hf()), soft(api.aurora()), soft(api.hfNow())]);
     if (!hf || !hf.times.length) return null;
     // the hour we are in (times are whole UTC hours); need at least 12 hours ahead
     const start = Math.max(0, hf.times.findIndex((t) => Date.parse(t) > now.getTime()) - 1);
     if (hf.times.length - start < 12 || now.getTime() - Date.parse(hf.updated) > 6 * 3600_000) return null;
     const past = (a?.kp?.observed ?? []).filter((r) => Date.parse(r.time) <= now.getTime());
-    return { hf, start, kp: past.length ? past[past.length - 1].kp : null };
+    return { hf, start, kp: past.length ? past[past.length - 1].kp : null, live: liveMuf(live, now) };
   },
 };
 

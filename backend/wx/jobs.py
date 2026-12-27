@@ -20,6 +20,7 @@ Output layout (all JSON, relative to DATA_DIR):
                          number, solar cycle, GOES X-rays/flares/protons, NOAA R/S/G scales, Oulu neutron
                          monitor (NMDB)
   hf.json                24 h HF band conditions (VOACAP) from central Finland to world regions + D-RAP
+  hf-now.json            observed MUF on the same paths, from the newest NOAA GloTEC ionosphere map
   world/index.json       ECMWF temperature/precip/wind rasters per world view (world/<view>/<time>.png)
   world/capitals.json    capitals: latest METAR + 3-day MET Norway forecast
   cams/fi/index.json     road weather cameras near each Finnish place (+ cams/fi/<preset>.jpg)
@@ -54,7 +55,7 @@ from . import places as places_mod
 from . import net, settings
 from .proj import EXTENTS
 from .sources import marine, rail, syke
-from .sources import aviation, cap, digitraffic, elections, fields, fmi, geonames, grid, hf, metno, nordic, pressure, radar, satellites, space, swpc, tropo, world
+from .sources import aviation, cap, digitraffic, elections, fields, fmi, geonames, glotec, grid, hf, metno, nordic, pressure, radar, satellites, space, swpc, tropo, world
 from .store import iso, utcnow, write_bytes, write_json
 
 log = logging.getLogger(__name__)
@@ -583,6 +584,14 @@ def job_hf() -> dict:
     return {"ssn": data["ssn"], "open_now": open_now, "drap_event": bool(data["drap"] and data["drap"]["event"])}
 
 
+def job_glotec() -> dict:
+    # the E and F1 layers still come from VOACAP: same sunspot number as the forecast on the slide
+    ssn = json.loads((settings.DATA_DIR / "hf.json").read_text())["ssn"]
+    data = glotec.fetch(ssn)
+    write_json("hf-now.json", data)
+    return {"map": data["time"], "mufs": sum(r["muf"] is not None for r in data["regions"])}
+
+
 PRESSURE_EXTENT = "nordic-wide"
 PRESSURE_HOURS = 48
 
@@ -834,4 +843,5 @@ JOBS: list[Job] = [
     Job("uvfc", 3 * 3600, job_uvfc),
     Job("tropo", 5 * 60, job_tropo),
     Job("hf", 60 * 60, job_hf),
+    Job("glotec", 15 * 60, job_glotec),
 ]

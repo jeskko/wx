@@ -12,6 +12,7 @@ import type { NowcastFile } from './nowcast';
 import type { GridFile } from '../map/grid';
 import type { FieldsIndex, PressureIndex, TropoIndex, WorldIndex } from '../map/raster';
 import type { HfFile } from '../slides/Hf.svelte';
+import type { HfNowFile } from './hf';
 import type { SpaceFile } from './space';
 import type { RadarIndex } from '../slides/RadarMap.svelte';
 import type { RoadsFile } from '../slides/RoadMap.svelte';
@@ -92,6 +93,7 @@ export const api = {
   tropo: () => load<TropoIndex>('tropo/nordic-wide/index.json', 1800),
   pressure: () => load<PressureIndex>('pressure/nordic-wide/index.json', 1800),
   hf: () => load<HfFile>('hf.json', 1800),
+  hfNow: () => load<HfNowFile>('hf-now.json', 600),
   space: () => load<SpaceFile>('space.json', 600),
   roads: () => load<RoadsFile>('roads/fi.json', 600),
   nowcast: (id: string) => load<NowcastFile>(`nowcast/${id}.json`, 300),

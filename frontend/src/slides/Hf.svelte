@@ -1,4 +1,6 @@
 <script lang="ts" module>
+  import type { HfNow } from '../lib/hf';
+
   export interface HfRegion {
     id: string;
     name: { fi: string; en: string };
@@ -21,6 +23,8 @@
     /** index into hf.times of the current hour */
     start: number;
     kp: number | null;
+    /** MUF with the ionosphere as observed now, where there are observations */
+    live: HfNow | null;
   }
 </script>
 
@@ -48,6 +52,7 @@
 
   const i = $derived(data.start + k);
   const at = $derived(new Date(data.hf.times[i]));
+  const storm = $derived(data.kp != null && data.kp >= 5);
   const drapNote = $derived.by(() => {
     const d = data.hf.drap;
     if (!d?.event) return null;
@@ -65,7 +70,13 @@
         <tr>
           <th class="rg">{L === 'fi' ? 'Suomesta' : 'From Finland to'}</th>
           {#each data.hf.bands as b (b.id)}<th>{b.id.replace('m', ' m')}</th>{/each}
-          <th class="muf">MUF</th>
+          {#if data.live}
+            <th class="muf two" colspan="2">
+              MUF, MHz<small><span>{L === 'fi' ? 'ennuste' : 'forecast'}</span><span>{L === 'fi' ? 'nyt' : 'now'}</span></small>
+            </th>
+          {:else}
+            <th class="muf">MUF</th>
+          {/if}
         </tr>
       </thead>
       <tbody>
@@ -75,7 +86,11 @@
             {#each r.levels[i].split('') as c, bi (bi)}
               <td class="cell"><span style:background={COLORS[+c]} class:closed={c === '0'}></span></td>
             {/each}
-            <td class="muf">{r.muf[i] == null ? '–' : num(L, r.muf[i]!, 0)}<small> MHz</small></td>
+            <td class="muf">{r.muf[i] == null ? '–' : num(L, r.muf[i]!, 0)}{#if !data.live}<small> MHz</small>{/if}</td>
+            {#if data.live}
+              {@const m = data.live.muf[r.id]}
+              <td class="muf live">{#if m == null}–{:else}{num(L, m, 0)}{/if}</td>
+            {/if}
           </tr>
         {/each}
       </tbody>
@@ -94,23 +109,34 @@
       <dt>{L === 'fi' ? 'Auringonpilkkuluku' : 'Sunspot number'}</dt>
       <dd>{num(L, data.hf.ssn, 0)}</dd>
       {#if data.kp != null}
-        <dt>{L === 'fi' ? 'Magneettinen aktiivisuus' : 'Geomagnetic activity'}</dt>
-        <dd>Kp {num(L, data.kp, 0)}</dd>
+        <dt>{L === 'fi' ? 'Kp-indeksi' : 'Kp index'}</dt>
+        <dd>{num(L, data.kp, 0)}</dd>
       {/if}
     </dl>
     {#if drapNote}
       <p class="alert">⚠ {drapNote}</p>
-    {:else if data.kp != null && data.kp >= 5}
+    {:else if storm}
       <p class="alert">
         ⚠ {L === 'fi'
-          ? 'Magneettimyrsky heikentää yhteyksiä erityisesti napa-alueen yli (Japani, Pohjois-Amerikka).'
-          : 'A geomagnetic storm degrades paths, especially over the polar region (Japan, North America).'}
+          ? 'Magneettimyrsky heikentää yhteyksiä etenkin napa-alueen yli (Japani, Pohjois-Amerikka).'
+          : 'A geomagnetic storm degrades paths, most of all over the pole (Japan, North America).'}
       </p>
     {/if}
     <p class="note">
-      {L === 'fi'
-        ? `VOACAP-ennuste Keski-Suomesta · ${data.hf.tx.power_w}\u00a0W, yksinkertaiset antennit · tehokkaammalla asemalla yhteydet aukeavat useammin`
-        : `VOACAP prediction from central Finland · ${data.hf.tx.power_w}\u00a0W, simple antennas · bigger stations will do better`}
+      {#if data.live}
+        {L === 'fi'
+          ? `MUF nyt: NOAA:n GloTEC-ionosfäärikartasta klo ${time(L, new Date(data.live.time), tz)}, –\u00a0ei havaintoja`
+          : `MUF now: from NOAA's GloTEC ionosphere map at ${time(L, new Date(data.live.time), tz)}, –\u00a0no observations`}<br />
+      {/if}
+      <!-- an alert needs the room -->
+      {#if !(data.live && (drapNote || storm))}
+        {L === 'fi'
+          ? `VOACAP-ennuste Keski-Suomesta · ${data.hf.tx.power_w}\u00a0W, yksinkertaiset antennit`
+          : `VOACAP prediction from central Finland · ${data.hf.tx.power_w}\u00a0W, simple antennas`}
+      {/if}
+      {#if !data.live}
+        {L === 'fi' ? ' · tehokkaammalla asemalla yhteydet aukeavat useammin' : ' · bigger stations will do better'}
+      {/if}
     </p>
   </div>
 </div>
@@ -132,7 +158,7 @@
     border-spacing: 5px 6px;
   }
   th {
-    font-size: 21px;
+    font-size: 19px;
     font-weight: 600;
     color: var(--c-accent);
     white-space: nowrap;
@@ -169,6 +195,20 @@
     color: var(--c-value);
     font-variant-numeric: tabular-nums;
   }
+  th.two {
+    text-align: center;
+  }
+  th.two small {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--c-label);
+  }
+  td.live {
+    color: var(--c-accent);
+  }
   td.muf small {
     font-size: 15px;
     color: var(--c-label);
@@ -191,6 +231,7 @@
     font-variant-numeric: tabular-nums;
   }
   .bar {
+    flex: none;
     height: 10px;
     background: var(--progress-track);
     border-radius: 3px;
@@ -240,7 +281,8 @@
   }
   .alert {
     margin: 4px 0 0;
-    font-size: 19px;
+    font-size: 18px;
+    line-height: 1.2;
     color: #ffd35a;
   }
   .note {
