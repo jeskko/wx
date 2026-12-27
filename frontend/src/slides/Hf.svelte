@@ -125,8 +125,8 @@
     <p class="note">
       {#if data.live}
         {L === 'fi'
-          ? `MUF nyt: NOAA:n GloTEC-ionosfäärikartasta klo ${time(L, new Date(data.live.time), tz)}, –\u00a0ei havaintoja`
-          : `MUF now: from NOAA's GloTEC ionosphere map at ${time(L, new Date(data.live.time), tz)}, –\u00a0no observations`}<br />
+          ? `MUF nyt: NOAA:n GloTEC-kartasta klo ${time(L, new Date(data.live.time), tz)}. Viiva: reitiltä ei tietoa.`
+          : `MUF now: from NOAA's GloTEC map at ${time(L, new Date(data.live.time), tz)}. Dash: no data for the path.`}<br />
       {/if}
       <!-- an alert needs the room -->
       {#if !(data.live && (drapNote || storm))}
